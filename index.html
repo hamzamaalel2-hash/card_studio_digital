@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Digital Business Card</title>
+<title>Digital Business Card | CARTE DIGITAL</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -26,7 +26,7 @@ body{
   padding:30px 15px;
   display:flex;
   justify-content:center;
-  align-items:center;
+  align-items:flex-start;
   background:var(--bg);
   font-family:Arial,sans-serif;
   color:var(--text);
@@ -43,6 +43,7 @@ body{
   box-shadow:0 15px 50px rgba(0,0,0,.35);
   overflow:hidden;
   position:relative;
+  margin:auto;
 }
 
 .card::before{
@@ -83,7 +84,7 @@ body{
 .job{
   color:var(--accent);
   font-size:14px;
-  margin-bottom:25px;
+  margin-bottom:20px;
   overflow-wrap:anywhere;
 }
 
@@ -98,6 +99,8 @@ body{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:11px;
+  position:relative;
+  z-index:1;
 }
 
 .btn{
@@ -137,15 +140,66 @@ body{
   font-weight:bold;
   cursor:pointer;
   transition:.25s;
+  position:relative;
+  z-index:1;
 }
 
 .contact:hover{filter:brightness(1.15);transform:translateY(-2px)}
 
+.cv-section{
+  text-align:left;
+  margin-top:25px;
+  padding:17px 13px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:rgba(255,255,255,.025);
+  position:relative;
+  z-index:1;
+}
+
+.cv-section h2{
+  color:var(--title);
+  font-size:17px;
+  margin-bottom:12px;
+  padding-bottom:9px;
+  border-bottom:1px solid var(--accent);
+}
+
+.cv-content{
+  color:var(--text);
+  font-size:14px;
+  line-height:1.8;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+}
+
+.cv-list{
+  list-style:none;
+}
+
+.cv-list li{
+  padding:9px 0;
+  border-bottom:1px solid rgba(212,175,55,.2);
+  font-size:14px;
+  line-height:1.7;
+  overflow-wrap:anywhere;
+}
+
+.cv-list li:last-child{border-bottom:none}
+
+.cv-list li::before{
+  content:"✦";
+  color:var(--accent);
+  margin-right:9px;
+}
+
 .footer{
-  margin-top:24px;
+  margin-top:25px;
   color:var(--accent);
   font-size:10px;
   letter-spacing:3px;
+  position:relative;
+  z-index:1;
 }
 
 #message{
@@ -164,16 +218,28 @@ body{
 <body>
 
 <div class="card" id="card" style="display:none">
+
   <img id="photo" class="photo" alt="Photo">
+
   <div class="name" id="full_name"></div>
   <div class="business" id="business_name"></div>
   <div class="job" id="job_title"></div>
+
   <div class="gold-line"></div>
+
+  <!-- ACTION BUTTONS -->
   <div class="buttons" id="buttons"></div>
+
+  <!-- BUSINESS CONTACT -->
   <button class="contact" id="saveContact" style="display:none">
     👤 Ajouter aux contacts
   </button>
-  <div class="footer">DIGITAL BUSINESS CARD</div>
+
+  <!-- CV CONTENT -->
+  <div id="cvContent"></div>
+
+  <div class="footer">CARTE DIGITAL</div>
+
 </div>
 
 <div id="message">Chargement de la carte...</div>
@@ -182,7 +248,10 @@ body{
 const SUPABASE_URL="https://qgrrgvqeveqcusvzaump.supabase.co";
 const SUPABASE_KEY="sb_publishable_MZaIjhV4gLUkOV4E9iZb0w_Y12deY0J";
 
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const db=window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
 let clientData=null;
 
@@ -198,6 +267,7 @@ const defaultColors={
 };
 
 function applyColors(data){
+
   const root=document.documentElement;
 
   const variables={
@@ -212,6 +282,7 @@ function applyColors(data){
   };
 
   Object.entries(variables).forEach(([field,variable])=>{
+
     const value=data[field] || defaultColors[field];
 
     if(/^#[0-9A-Fa-f]{6}$/.test(value)){
@@ -219,36 +290,52 @@ function applyColors(data){
     }else{
       root.style.setProperty(variable,defaultColors[field]);
     }
+
   });
 }
 
 function addButton(label,icon,url){
+
   if(!url)return;
 
   const a=document.createElement("a");
+
   a.className="btn";
   a.href=url;
-  a.target="_blank";
-  a.rel="noopener noreferrer";
   a.textContent=icon+" "+label;
+
+  if(url.startsWith("http://") || url.startsWith("https://")){
+    a.target="_blank";
+    a.rel="noopener noreferrer";
+  }
 
   document.getElementById("buttons").appendChild(a);
 }
 
 function phoneLink(value){
-  return value?"tel:"+value.replace(/[^\d+]/g,""):"";
+
+  return value
+    ? "tel:"+value.replace(/[^\d+]/g,"")
+    : "";
 }
 
 function whatsappLink(value){
+
   if(!value)return "";
+
   const number=value.replace(/\D/g,"");
-  return number?"https://wa.me/"+number:"";
+
+  return number
+    ? "https://wa.me/"+number
+    : "";
 }
 
 function makeContact(){
+
   if(!clientData)return;
 
   const d=clientData;
+
   const lines=[
     "BEGIN:VCARD",
     "VERSION:3.0",
@@ -267,18 +354,141 @@ function makeContact(){
   );
 
   const url=URL.createObjectURL(blob);
+
   const a=document.createElement("a");
+
   a.href=url;
   a.download=(d.full_name||"contact")+".vcf";
   a.click();
+
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
+/* CV DATA DISPLAY */
+
+function formatItem(item){
+
+  if(typeof item==="string"){
+    return item;
+  }
+
+  if(item && typeof item==="object"){
+
+    return Object.entries(item)
+      .map(([key,value])=>{
+
+        if(value===null || value===undefined || value===""){
+          return "";
+        }
+
+        return key.replace(/_/g," ")+": "+value;
+
+      })
+      .filter(Boolean)
+      .join(" | ");
+  }
+
+  return String(item ?? "");
+}
+
+function renderSection(title,value){
+
+  if(!value || (Array.isArray(value) && value.length===0)){
+    return;
+  }
+
+  const section=document.createElement("section");
+  section.className="cv-section";
+
+  const heading=document.createElement("h2");
+  heading.textContent=title;
+
+  section.appendChild(heading);
+
+  if(Array.isArray(value)){
+
+    const list=document.createElement("ul");
+    list.className="cv-list";
+
+    value.forEach(item=>{
+
+      const text=formatItem(item);
+
+      if(!text.trim())return;
+
+      const li=document.createElement("li");
+      li.textContent=text;
+
+      list.appendChild(li);
+
+    });
+
+    if(!list.children.length)return;
+
+    section.appendChild(list);
+
+  }else{
+
+    const content=document.createElement("div");
+    content.className="cv-content";
+    content.textContent=String(value);
+
+    section.appendChild(content);
+  }
+
+  document.getElementById("cvContent").appendChild(section);
+}
+
+function renderCV(data){
+
+  const cv=document.getElementById("cvContent");
+
+  cv.innerHTML="";
+
+  renderSection(
+    "À PROPOS",
+    data.professional_summary
+  );
+
+  renderSection(
+    "EXPÉRIENCES PROFESSIONNELLES",
+    data.experiences
+  );
+
+  renderSection(
+    "FORMATION & ÉTUDES",
+    data.education
+  );
+
+  renderSection(
+    "COMPÉTENCES",
+    data.skills
+  );
+
+  renderSection(
+    "LANGUES",
+    data.languages
+  );
+
+  renderSection(
+    "CERTIFICATIONS",
+    data.certifications
+  );
+}
+
+/* LOAD CLIENT CARD */
+
 async function loadCard(){
-  const slug=new URLSearchParams(window.location.search).get("id");
+
+  const slug=new URLSearchParams(
+    window.location.search
+  ).get("id");
 
   if(!slug){
-    document.getElementById("message").textContent="Lien de carte invalide.";
+
+    document.getElementById("message").textContent=
+      "Lien de carte invalide.";
+
     return;
   }
 
@@ -289,49 +499,192 @@ async function loadCard(){
     .eq("is_published",true)
     .maybeSingle();
 
-  if(error||!data){
+  if(error || !data){
+
     console.error(error);
+
     document.getElementById("message").textContent=
       "Carte introuvable ou non publiée.";
+
     return;
   }
 
   clientData=data;
 
-  // Appliquer les couleurs propres à ce client
+  /* COLORS */
+
   applyColors(data);
 
-  document.getElementById("full_name").textContent=data.full_name||"";
-  document.getElementById("business_name").textContent=data.business_name||"";
-  document.getElementById("job_title").textContent=data.job_title||"";
+  /* CARD TYPE */
+
+  const cardType=data.card_type || "business";
+
+  const isBusiness=
+    cardType==="business" || cardType==="both";
+
+  const isCV=
+    cardType==="cv" || cardType==="both";
+
+  /* HEADER */
+
+  document.getElementById("full_name").textContent=
+    data.full_name || "";
+
+  document.getElementById("business_name").textContent=
+    isBusiness ? (data.business_name || "") : "";
+
+  document.getElementById("business_name").style.display=
+    isBusiness && data.business_name ? "block" : "none";
+
+  document.getElementById("job_title").textContent=
+    data.job_title || "";
 
   if(data.photo_url){
+
     const photo=document.getElementById("photo");
+
     photo.src=data.photo_url;
     photo.style.display="block";
+
   }
 
-  addButton("Téléphone","📞",phoneLink(data.phone));
-  addButton("WhatsApp","🟢",whatsappLink(data.whatsapp));
-  addButton("Instagram","📸",data.instagram);
-  addButton("Facebook","🔵",data.facebook);
-  addButton("TikTok","🎵",data.tiktok);
-  addButton("Localisation","📍",data.maps_url);
-  addButton("Google Review","⭐",data.review_url);
-  addButton("Email","✉️",data.email?"mailto:"+data.email:"");
-  addButton("Site Web","🌐",data.website);
+  /* BUSINESS BUTTONS */
 
-  if(data.full_name||data.business_name||data.phone||data.email||data.website){
-    document.getElementById("saveContact").style.display="block";
-    document.getElementById("saveContact").onclick=makeContact;
+  if(isBusiness){
+
+    addButton(
+      "Téléphone",
+      "📞",
+      phoneLink(data.phone)
+    );
+
+    addButton(
+      "WhatsApp",
+      "🟢",
+      whatsappLink(data.whatsapp)
+    );
+
+    addButton(
+      "Instagram",
+      "📸",
+      data.instagram
+    );
+
+    addButton(
+      "Facebook",
+      "🔵",
+      data.facebook
+    );
+
+    addButton(
+      "TikTok",
+      "🎵",
+      data.tiktok
+    );
+
+    addButton(
+      "Localisation",
+      "📍",
+      data.maps_url
+    );
+
+    addButton(
+      "Google Review",
+      "⭐",
+      data.review_url
+    );
+
+    addButton(
+      "Email",
+      "✉️",
+      data.email ? "mailto:"+data.email : ""
+    );
+
+    addButton(
+      "Site Web",
+      "🌐",
+      data.website
+    );
+
   }
 
-  document.getElementById("message").style.display="none";
-  document.getElementById("card").style.display="block";
+  /* CV BUTTONS */
+
+  if(isCV){
+
+    addButton(
+      "Appeler",
+      "📞",
+      phoneLink(data.phone)
+    );
+
+    addButton(
+      "WhatsApp",
+      "🟢",
+      whatsappLink(data.whatsapp)
+    );
+
+    addButton(
+      "Email",
+      "✉️",
+      data.email ? "mailto:"+data.email : ""
+    );
+
+    addButton(
+      "Télécharger CV PDF",
+      "📄",
+      data.cv_pdf_url
+    );
+
+    addButton(
+      "LinkedIn",
+      "💼",
+      data.linkedin_url
+    );
+
+    addButton(
+      "Portfolio",
+      "🌐",
+      data.portfolio_url
+    );
+
+    /* DISPLAY CV SECTIONS */
+
+    renderCV(data);
+
+  }
+
+  /* SAVE CONTACT */
+
+  if(
+    data.full_name ||
+    data.business_name ||
+    data.phone ||
+    data.email ||
+    data.website
+  ){
+
+    document.getElementById("saveContact").style.display=
+      "block";
+
+    document.getElementById("saveContact").onclick=
+      makeContact;
+
+  }
+
+  /* SHOW CARD */
+
+  document.getElementById("message").style.display=
+    "none";
+
+  document.getElementById("card").style.display=
+    "block";
 }
 
 loadCard();
+
 </script>
 
 </body>
 </html>
+
