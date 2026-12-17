@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -193,6 +195,53 @@ body{
   content:"✦";
   color:var(--accent);
   margin-right:9px;
+}
+
+/* EDUCATION / DIPLOMAS */
+
+.education-list{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:14px;
+}
+
+.education-item{
+  padding:12px;
+  border:1px solid rgba(212,175,55,.3);
+  border-radius:11px;
+  background:rgba(0,0,0,.22);
+}
+
+.education-title{
+  color:var(--title);
+  font-size:15px;
+  font-weight:bold;
+  margin-bottom:7px;
+  overflow-wrap:anywhere;
+}
+
+.education-info{
+  color:var(--text);
+  font-size:13px;
+  line-height:1.7;
+  margin-bottom:10px;
+  overflow-wrap:anywhere;
+}
+
+.education-image-link{
+  display:block;
+  margin-top:10px;
+  cursor:zoom-in;
+}
+
+.education-image{
+  display:block;
+  width:100%;
+  max-height:320px;
+  object-fit:contain;
+  border-radius:8px;
+  background:#181818;
+  border:1px solid rgba(212,175,55,.3);
 }
 
 /* PORTFOLIO PROJECTS */
@@ -491,6 +540,115 @@ function renderSection(title,value){
   document.getElementById("cvContent").appendChild(section);
 }
 
+/* EDUCATION / DIPLOMAS DISPLAY */
+
+function renderEducation(value){
+
+  if(!value || (Array.isArray(value) && value.length===0)){
+    return;
+  }
+
+  const entries=Array.isArray(value) ? value : [value];
+
+  const section=document.createElement("section");
+  section.className="cv-section";
+
+  const heading=document.createElement("h2");
+  heading.textContent="FORMATION & ÉTUDES";
+
+  section.appendChild(heading);
+
+  const list=document.createElement("div");
+  list.className="education-list";
+
+  entries.forEach(item=>{
+
+    if(!item)return;
+
+    if(typeof item==="string"){
+
+      const oldItem=document.createElement("div");
+      oldItem.className="education-item";
+
+      const text=document.createElement("div");
+      text.className="education-info";
+      text.textContent=item;
+
+      oldItem.appendChild(text);
+      list.appendChild(oldItem);
+
+      return;
+    }
+
+    if(typeof item!=="object")return;
+
+    const title=String(item.title || "").trim();
+    const institution=String(item.institution || "").trim();
+    const year=String(item.year || "").trim();
+    const imageUrl=String(item.image_url || "").trim();
+
+    if(!title && !institution && !year && !imageUrl)return;
+
+    const entry=document.createElement("article");
+    entry.className="education-item";
+
+    if(title){
+
+      const titleElement=document.createElement("h3");
+      titleElement.className="education-title";
+      titleElement.textContent=title;
+
+      entry.appendChild(titleElement);
+    }
+
+    const info=[];
+
+    if(institution)info.push(institution);
+    if(year)info.push(year);
+
+    if(info.length){
+
+      const infoElement=document.createElement("div");
+      infoElement.className="education-info";
+      infoElement.textContent=info.join(" • ");
+
+      entry.appendChild(infoElement);
+    }
+
+    if(imageUrl && /^https?:\/\//i.test(imageUrl)){
+
+      const link=document.createElement("a");
+      link.className="education-image-link";
+      link.href=imageUrl;
+      link.target="_blank";
+      link.rel="noopener noreferrer";
+
+      const image=document.createElement("img");
+      image.className="education-image";
+      image.src=imageUrl;
+      image.alt=title || "Diplôme";
+      image.loading="lazy";
+
+      image.onerror=()=>{
+        console.error("Impossible de charger le diplôme:",imageUrl);
+        link.style.display="none";
+      };
+
+      link.appendChild(image);
+      entry.appendChild(link);
+    }
+
+    list.appendChild(entry);
+
+  });
+
+  if(!list.children.length)return;
+
+  section.appendChild(list);
+
+  document.getElementById("cvContent").appendChild(section);
+}
+
 function renderCV(data){
 
   const cv=document.getElementById("cvContent");
@@ -499,7 +657,7 @@ function renderCV(data){
 
   renderSection("À PROPOS",data.professional_summary);
   renderSection("EXPÉRIENCES PROFESSIONNELLES",data.experiences);
-  renderSection("FORMATION & ÉTUDES",data.education);
+  renderEducation(data.education);
   renderSection("COMPÉTENCES",data.skills);
   renderSection("LANGUES",data.languages);
   renderSection("CERTIFICATIONS",data.certifications);
