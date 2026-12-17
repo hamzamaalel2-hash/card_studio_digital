@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -144,7 +143,10 @@ body{
   z-index:1;
 }
 
-.contact:hover{filter:brightness(1.15);transform:translateY(-2px)}
+.contact:hover{
+  filter:brightness(1.15);
+  transform:translateY(-2px);
+}
 
 .cv-section{
   text-align:left;
@@ -193,6 +195,59 @@ body{
   margin-right:9px;
 }
 
+/* PORTFOLIO PROJECTS */
+
+.portfolio-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:14px;
+}
+
+.portfolio-project{
+  overflow:hidden;
+  border:1px solid rgba(212,175,55,.35);
+  border-radius:11px;
+  background:rgba(0,0,0,.22);
+}
+
+.portfolio-image{
+  width:100%;
+  height:185px;
+  display:block;
+  object-fit:cover;
+  background:#181818;
+}
+
+.portfolio-project-body{
+  padding:12px;
+}
+
+.portfolio-project-title{
+  color:var(--title);
+  font-size:15px;
+  font-weight:bold;
+  margin-bottom:7px;
+  overflow-wrap:anywhere;
+}
+
+.portfolio-project-description{
+  color:var(--text);
+  font-size:13px;
+  line-height:1.7;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.portfolio-project-link{
+  display:inline-block;
+  margin-top:10px;
+  color:var(--accent);
+  font-size:13px;
+  font-weight:bold;
+  text-decoration:underline;
+  overflow-wrap:anywhere;
+}
+
 .footer{
   margin-top:25px;
   color:var(--accent);
@@ -227,15 +282,12 @@ body{
 
   <div class="gold-line"></div>
 
-  <!-- ACTION BUTTONS -->
   <div class="buttons" id="buttons"></div>
 
-  <!-- BUSINESS CONTACT -->
   <button class="contact" id="saveContact" style="display:none">
     👤 Ajouter aux contacts
   </button>
 
-  <!-- CV CONTENT -->
   <div id="cvContent"></div>
 
   <div class="footer">CARTE DIGITAL</div>
@@ -445,35 +497,108 @@ function renderCV(data){
 
   cv.innerHTML="";
 
-  renderSection(
-    "À PROPOS",
-    data.professional_summary
-  );
+  renderSection("À PROPOS",data.professional_summary);
+  renderSection("EXPÉRIENCES PROFESSIONNELLES",data.experiences);
+  renderSection("FORMATION & ÉTUDES",data.education);
+  renderSection("COMPÉTENCES",data.skills);
+  renderSection("LANGUES",data.languages);
+  renderSection("CERTIFICATIONS",data.certifications);
+}
 
-  renderSection(
-    "EXPÉRIENCES PROFESSIONNELLES",
-    data.experiences
-  );
+/* PORTFOLIO DISPLAY */
 
-  renderSection(
-    "FORMATION & ÉTUDES",
-    data.education
-  );
+function renderPortfolio(data){
 
-  renderSection(
-    "COMPÉTENCES",
-    data.skills
-  );
+  const projects=data.portfolio_projects;
 
-  renderSection(
-    "LANGUES",
-    data.languages
-  );
+  if(!Array.isArray(projects) || projects.length===0)return;
 
-  renderSection(
-    "CERTIFICATIONS",
-    data.certifications
-  );
+  const section=document.createElement("section");
+  section.className="cv-section";
+
+  const heading=document.createElement("h2");
+  heading.textContent="PORTFOLIO / MES PROJETS";
+  section.appendChild(heading);
+
+  const grid=document.createElement("div");
+  grid.className="portfolio-grid";
+
+  projects.forEach(project=>{
+
+    if(!project || typeof project!=="object")return;
+
+    const title=String(project.title || project.name || "").trim();
+    const description=String(project.description || "").trim();
+    const imageUrl=String(project.image_url || project.image || "").trim();
+    const projectUrl=String(project.url || project.project_url || "").trim();
+
+    if(!title && !description && !imageUrl && !projectUrl)return;
+
+    const card=document.createElement("article");
+    card.className="portfolio-project";
+
+    if(imageUrl){
+
+      const image=document.createElement("img");
+
+      image.className="portfolio-image";
+      image.src=imageUrl;
+      image.alt=title || "Projet portfolio";
+      image.loading="lazy";
+
+      image.onerror=()=>{
+        image.style.display="none";
+      };
+
+      card.appendChild(image);
+    }
+
+    const body=document.createElement("div");
+    body.className="portfolio-project-body";
+
+    if(title){
+
+      const projectTitle=document.createElement("h3");
+
+      projectTitle.className="portfolio-project-title";
+      projectTitle.textContent=title;
+
+      body.appendChild(projectTitle);
+    }
+
+    if(description){
+
+      const projectDescription=document.createElement("p");
+
+      projectDescription.className="portfolio-project-description";
+      projectDescription.textContent=description;
+
+      body.appendChild(projectDescription);
+    }
+
+    if(projectUrl && /^https?:\/\//i.test(projectUrl)){
+
+      const link=document.createElement("a");
+
+      link.className="portfolio-project-link";
+      link.href=projectUrl;
+      link.target="_blank";
+      link.rel="noopener noreferrer";
+      link.textContent="Voir le projet ↗";
+
+      body.appendChild(link);
+    }
+
+    card.appendChild(body);
+    grid.appendChild(card);
+
+  });
+
+  if(!grid.children.length)return;
+
+  section.appendChild(grid);
+
+  document.getElementById("cvContent").appendChild(section);
 }
 
 /* LOAD CLIENT CARD */
@@ -552,59 +677,15 @@ async function loadCard(){
 
   if(isBusiness){
 
-    addButton(
-      "Téléphone",
-      "📞",
-      phoneLink(data.phone)
-    );
-
-    addButton(
-      "WhatsApp",
-      "🟢",
-      whatsappLink(data.whatsapp)
-    );
-
-    addButton(
-      "Instagram",
-      "📸",
-      data.instagram
-    );
-
-    addButton(
-      "Facebook",
-      "🔵",
-      data.facebook
-    );
-
-    addButton(
-      "TikTok",
-      "🎵",
-      data.tiktok
-    );
-
-    addButton(
-      "Localisation",
-      "📍",
-      data.maps_url
-    );
-
-    addButton(
-      "Google Review",
-      "⭐",
-      data.review_url
-    );
-
-    addButton(
-      "Email",
-      "✉️",
-      data.email ? "mailto:"+data.email : ""
-    );
-
-    addButton(
-      "Site Web",
-      "🌐",
-      data.website
-    );
+    addButton("Téléphone","📞",phoneLink(data.phone));
+    addButton("WhatsApp","🟢",whatsappLink(data.whatsapp));
+    addButton("Instagram","📸",data.instagram);
+    addButton("Facebook","🔵",data.facebook);
+    addButton("TikTok","🎵",data.tiktok);
+    addButton("Localisation","📍",data.maps_url);
+    addButton("Google Review","⭐",data.review_url);
+    addButton("Email","✉️",data.email ? "mailto:"+data.email : "");
+    addButton("Site Web","🌐",data.website);
 
   }
 
@@ -612,45 +693,15 @@ async function loadCard(){
 
   if(isCV){
 
-    addButton(
-      "Appeler",
-      "📞",
-      phoneLink(data.phone)
-    );
-
-    addButton(
-      "WhatsApp",
-      "🟢",
-      whatsappLink(data.whatsapp)
-    );
-
-    addButton(
-      "Email",
-      "✉️",
-      data.email ? "mailto:"+data.email : ""
-    );
-
-    addButton(
-      "Télécharger CV PDF",
-      "📄",
-      data.cv_pdf_url
-    );
-
-    addButton(
-      "LinkedIn",
-      "💼",
-      data.linkedin_url
-    );
-
-    addButton(
-      "Portfolio",
-      "🌐",
-      data.portfolio_url
-    );
-
-    /* DISPLAY CV SECTIONS */
+    addButton("Appeler","📞",phoneLink(data.phone));
+    addButton("WhatsApp","🟢",whatsappLink(data.whatsapp));
+    addButton("Email","✉️",data.email ? "mailto:"+data.email : "");
+    addButton("Télécharger CV PDF","📄",data.cv_pdf_url);
+    addButton("LinkedIn","💼",data.linkedin_url);
+    addButton("Portfolio","🌐",data.portfolio_url);
 
     renderCV(data);
+    renderPortfolio(data);
 
   }
 
@@ -687,4 +738,3 @@ loadCard();
 
 </body>
 </html>
-
