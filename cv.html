@@ -1,0 +1,1132 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>Carte CV Digitale | CARTE DIGITAL</title>
+<meta name="description" content="Transformez votre CV en une présentation digitale professionnelle, moderne et accessible partout.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#080808;
+  --card:#111111;
+  --gold:#D4AF37;
+  --gold2:#F1D477;
+  --white:#F7F5EF;
+  --muted:#A5A5A5;
+  --border:rgba(212,175,55,.2);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+.container{
+  width:min(1160px,90%);
+  margin:auto;
+}
+
+/* NAVBAR */
+
+header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(8,8,8,.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+
+.nav{
+  height:82px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:1.5px;
+}
+
+.logo span{
+  color:var(--gold);
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:30px;
+  color:#ccc;
+  font-size:14px;
+}
+
+.nav-links a:hover{
+  color:var(--gold);
+}
+
+.nav-btn{
+  padding:12px 21px;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  border-radius:30px;
+  font-size:13px;
+  font-weight:700;
+  transition:.3s;
+}
+
+.nav-btn:hover{
+  background:var(--gold);
+  color:#080808;
+}
+
+.menu-btn{
+  display:none;
+  background:none;
+  border:0;
+  color:white;
+  font-size:28px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+  position:relative;
+  padding:95px 0 105px;
+  overflow:hidden;
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  width:500px;
+  height:500px;
+  background:rgba(212,175,55,.09);
+  filter:blur(120px);
+  border-radius:50%;
+  top:-100px;
+  right:-180px;
+  pointer-events:none;
+}
+
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  align-items:center;
+  gap:70px;
+  position:relative;
+}
+
+.tag{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  color:var(--gold2);
+  border:1px solid var(--border);
+  background:rgba(212,175,55,.07);
+  padding:9px 15px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1px;
+  margin-bottom:25px;
+}
+
+.tag-dot{
+  width:7px;
+  height:7px;
+  background:var(--gold);
+  border-radius:50%;
+  box-shadow:0 0 12px var(--gold);
+}
+
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(38px,5vw,65px);
+  line-height:1.13;
+  margin-bottom:25px;
+}
+
+h1 span{
+  color:var(--gold);
+}
+
+.hero-text{
+  color:var(--muted);
+  font-size:16px;
+  line-height:1.9;
+  max-width:540px;
+  margin-bottom:32px;
+}
+
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+}
+
+.btn-primary{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:15px 25px;
+  border-radius:8px;
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  color:#090909;
+  font-size:14px;
+  font-weight:800;
+  transition:.3s;
+}
+
+.btn-primary:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 30px rgba(212,175,55,.2);
+}
+
+.btn-secondary{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:15px 25px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,.2);
+  color:white;
+  font-size:14px;
+  font-weight:700;
+  transition:.3s;
+}
+
+.btn-secondary:hover{
+  border-color:var(--gold);
+  color:var(--gold);
+}
+
+/* PHONE MOCKUP */
+
+.phone-area{
+  display:flex;
+  justify-content:center;
+  position:relative;
+}
+
+.phone-glow{
+  position:absolute;
+  width:310px;
+  height:430px;
+  background:rgba(212,175,55,.13);
+  filter:blur(90px);
+  top:50px;
+}
+
+.phone{
+  position:relative;
+  width:300px;
+  background:#050505;
+  border:7px solid #252525;
+  border-radius:39px;
+  padding:10px;
+  box-shadow:0 35px 90px rgba(0,0,0,.7),0 0 0 1px #555;
+  transform:rotate(2deg);
+}
+
+.phone-screen{
+  background:#101010;
+  border-radius:27px;
+  overflow:hidden;
+  min-height:570px;
+}
+
+.phone-top{
+  height:25px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.notch{
+  width:80px;
+  height:17px;
+  background:#050505;
+  border-radius:20px;
+}
+
+.cv-cover{
+  text-align:center;
+  padding:22px 17px 18px;
+  background:linear-gradient(150deg,#242016,#111111 65%);
+  border-bottom:1px solid var(--border);
+}
+
+.avatar{
+  width:76px;
+  height:76px;
+  border-radius:50%;
+  margin:0 auto 13px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#F1D477,#9B7723);
+  color:#111;
+  font-size:25px;
+  font-weight:800;
+  border:3px solid #F1D477;
+}
+
+.cv-cover h3{
+  font-size:19px;
+  margin-bottom:5px;
+}
+
+.cv-cover p{
+  color:var(--gold2);
+  font-size:11px;
+}
+
+.cv-buttons{
+  display:flex;
+  justify-content:center;
+  gap:7px;
+  margin-top:16px;
+}
+
+.cv-buttons span{
+  font-size:10px;
+  background:rgba(212,175,55,.13);
+  border:1px solid var(--border);
+  color:var(--gold2);
+  padding:7px 10px;
+  border-radius:20px;
+}
+
+.cv-content{
+  padding:17px;
+}
+
+.cv-section{
+  margin-bottom:17px;
+}
+
+.cv-section h4{
+  color:var(--gold2);
+  font-size:11px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  margin-bottom:9px;
+  padding-bottom:7px;
+  border-bottom:1px solid var(--border);
+}
+
+.cv-section p{
+  color:#bbb;
+  font-size:10px;
+  line-height:1.7;
+}
+
+.cv-item{
+  margin-bottom:10px;
+}
+
+.cv-item strong{
+  display:block;
+  font-size:11px;
+  margin-bottom:3px;
+}
+
+.cv-item small{
+  display:block;
+  color:var(--gold);
+  font-size:9px;
+  margin-bottom:3px;
+}
+
+.skills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+
+.skills span{
+  font-size:9px;
+  color:#ddd;
+  background:#242424;
+  border:1px solid #333;
+  padding:6px 9px;
+  border-radius:20px;
+}
+
+/* TRUST STRIP */
+
+.trust{
+  border-top:1px solid rgba(255,255,255,.07);
+  border-bottom:1px solid rgba(255,255,255,.07);
+  padding:25px 0;
+  background:#0d0d0d;
+}
+
+.trust-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  text-align:center;
+}
+
+.trust-item strong{
+  display:block;
+  color:var(--gold);
+  font-size:14px;
+  margin-bottom:6px;
+}
+
+.trust-item span{
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* GENERAL SECTIONS */
+
+section.content-section{
+  padding:95px 0;
+}
+
+.section-heading{
+  text-align:center;
+  max-width:680px;
+  margin:0 auto 55px;
+}
+
+.eyebrow{
+  color:var(--gold);
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:12px;
+  font-weight:800;
+  margin-bottom:15px;
+}
+
+.section-heading h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,4vw,43px);
+  margin-bottom:17px;
+}
+
+.section-heading p{
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.8;
+}
+
+/* BENEFITS */
+
+.benefits-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.benefit-card{
+  padding:30px 25px;
+  border:1px solid rgba(255,255,255,.09);
+  background:linear-gradient(145deg,#151515,#0d0d0d);
+  border-radius:14px;
+  transition:.3s;
+}
+
+.benefit-card:hover{
+  transform:translateY(-6px);
+  border-color:var(--border);
+}
+
+.benefit-icon{
+  width:49px;
+  height:49px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:12px;
+  background:rgba(212,175,55,.1);
+  color:var(--gold);
+  font-size:22px;
+  margin-bottom:20px;
+}
+
+.benefit-card h3{
+  font-size:17px;
+  margin-bottom:12px;
+}
+
+.benefit-card p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+/* FEATURES */
+
+.features{
+  background:#0d0d0d;
+}
+
+.features-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+
+.feature{
+  display:flex;
+  gap:17px;
+  padding:23px;
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:12px;
+  background:#111;
+}
+
+.check{
+  flex-shrink:0;
+  width:27px;
+  height:27px;
+  border-radius:50%;
+  background:rgba(212,175,55,.13);
+  color:var(--gold);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+}
+
+.feature h3{
+  font-size:15px;
+  margin-bottom:7px;
+}
+
+.feature p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+
+/* HOW IT WORKS */
+
+.steps{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+
+.step{
+  text-align:center;
+  padding:25px;
+}
+
+.step-number{
+  width:55px;
+  height:55px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 20px;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  color:var(--gold);
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+}
+
+.step h3{
+  font-size:17px;
+  margin-bottom:10px;
+}
+
+.step p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+/* CTA */
+
+.cta{
+  padding:75px 25px;
+  margin-bottom:90px;
+  text-align:center;
+  border:1px solid var(--border);
+  border-radius:20px;
+  background:
+    radial-gradient(ellipse at top,rgba(212,175,55,.13),transparent 65%),
+    #111;
+}
+
+.cta h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(29px,4vw,42px);
+  margin-bottom:15px;
+}
+
+.cta p{
+  max-width:550px;
+  margin:0 auto 28px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.8;
+}
+
+/* FOOTER */
+
+footer{
+  border-top:1px solid rgba(255,255,255,.08);
+  padding:28px 0;
+}
+
+.footer-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+footer p{
+  color:#777;
+  font-size:12px;
+}
+
+footer a{
+  color:var(--gold);
+  font-size:13px;
+}
+
+/* MOBILE */
+
+@media(max-width:850px){
+  .hero-grid{
+    grid-template-columns:1fr;
+    gap:60px;
+  }
+
+  .hero-copy{
+    text-align:center;
+  }
+
+  .hero-text{
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  .hero-actions{
+    justify-content:center;
+  }
+
+  .benefits-grid{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .phone{
+    transform:none;
+  }
+}
+
+@media(max-width:600px){
+  .nav{
+    height:70px;
+  }
+
+  .menu-btn{
+    display:block;
+  }
+
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:70px;
+    left:0;
+    width:100%;
+    padding:25px;
+    background:#101010;
+    border-bottom:1px solid var(--border);
+    flex-direction:column;
+    gap:22px;
+  }
+
+  .nav-links.active{
+    display:flex;
+  }
+
+  .nav-btn{
+    display:none;
+  }
+
+  .hero{
+    padding:65px 0 75px;
+  }
+
+  .hero-grid{
+    gap:50px;
+  }
+
+  .hero-text{
+    font-size:14px;
+  }
+
+  .benefits-grid,
+  .features-grid,
+  .steps{
+    grid-template-columns:1fr;
+  }
+
+  .trust-grid{
+    grid-template-columns:1fr;
+    gap:22px;
+  }
+
+  section.content-section{
+    padding:70px 0;
+  }
+
+  .phone{
+    width:285px;
+  }
+
+  .footer-inner{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .cta{
+    margin-bottom:60px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+
+    <a href="index.html" class="logo">
+      CARTE <span>DIGITAL</span>
+    </a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu">
+      ☰
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Accueil</a>
+      <a href="#avantages">Avantages</a>
+      <a href="#fonctionnalites">Fonctionnalités</a>
+      <a href="#fonctionnement">Comment ça marche</a>
+    </nav>
+
+    <a href="index.html#contact" class="nav-btn">
+      Commander
+    </a>
+
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="container hero-grid">
+
+    <div class="hero-copy">
+
+      <div class="tag">
+        <span class="tag-dot"></span>
+        CARTE CV DIGITALE
+      </div>
+
+      <h1>
+        Votre parcours mérite une
+        <span>présentation exceptionnelle.</span>
+      </h1>
+
+      <p class="hero-text">
+        Transformez votre CV classique en une présentation digitale
+        professionnelle. Présentez vos expériences, vos compétences,
+        vos diplômes et vos réalisations dans une seule page moderne,
+        accessible partout et à tout moment.
+      </p>
+
+      <div class="hero-actions">
+        <a href="index.html#contact" class="btn-primary">
+          Créer ma Carte CV
+        </a>
+
+        <a href="#demo" class="btn-secondary">
+          Voir un exemple
+        </a>
+      </div>
+
+    </div>
+
+    <!-- EXEMPLE TELEPHONE -->
+
+    <div class="phone-area" id="demo">
+
+      <div class="phone-glow"></div>
+
+      <div class="phone">
+
+        <div class="phone-screen">
+
+          <div class="phone-top">
+            <div class="notch"></div>
+          </div>
+
+          <div class="cv-cover">
+
+            <div class="avatar">FB</div>
+
+            <h3>Foulen Ben Foulen</h3>
+            <p>Développeur Web & Designer</p>
+
+            <div class="cv-buttons">
+              <span>Contacter</span>
+              <span>Télécharger CV</span>
+            </div>
+
+          </div>
+
+          <div class="cv-content">
+
+            <div class="cv-section">
+              <h4>À propos</h4>
+              <p>
+                Professionnel passionné par le digital,
+                la création et les nouvelles technologies.
+                Motivé par les projets innovants.
+              </p>
+            </div>
+
+            <div class="cv-section">
+              <h4>Expériences</h4>
+
+              <div class="cv-item">
+                <strong>Développeur Web</strong>
+                <small>2023 – 2026</small>
+                <p>Création de sites web et solutions digitales.</p>
+              </div>
+
+              <div class="cv-item">
+                <strong>Designer Graphique</strong>
+                <small>2021 – 2023</small>
+                <p>Création visuelle et identité de marque.</p>
+              </div>
+            </div>
+
+            <div class="cv-section">
+              <h4>Formation</h4>
+              <div class="cv-item">
+                <strong>Licence en Informatique</strong>
+                <small>2020 – 2023</small>
+              </div>
+            </div>
+
+            <div class="cv-section">
+              <h4>Compétences</h4>
+              <div class="skills">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+                <span>Design</span>
+                <span>Communication</span>
+              </div>
+            </div>
+
+            <div class="cv-section">
+              <h4>Langues</h4>
+              <p>Arabe · Français · Anglais</p>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TRUST -->
+
+<section class="trust">
+  <div class="container trust-grid">
+
+    <div class="trust-item">
+      <strong>Un seul lien</strong>
+      <span>Votre parcours au même endroit</span>
+    </div>
+
+    <div class="trust-item">
+      <strong>Accessible partout</strong>
+      <span>Sur smartphone, tablette et ordinateur</span>
+    </div>
+
+    <div class="trust-item">
+      <strong>Présentation moderne</strong>
+      <span>Une image professionnelle</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- BENEFITS -->
+
+<section class="content-section" id="avantages">
+
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">Pourquoi choisir une Carte CV ?</div>
+
+      <h2>Plus qu'un CV. Une véritable identité professionnelle.</h2>
+
+      <p>
+        Donnez à votre parcours une présentation claire,
+        moderne et facile à partager avec les recruteurs,
+        les entreprises et vos contacts professionnels.
+      </p>
+    </div>
+
+    <div class="benefits-grid">
+
+      <article class="benefit-card">
+        <div class="benefit-icon">✦</div>
+        <h3>Design professionnel</h3>
+        <p>
+          Une présentation élégante qui met en valeur
+          votre profil et attire l'attention.
+        </p>
+      </article>
+
+      <article class="benefit-card">
+        <div class="benefit-icon">↗</div>
+        <h3>Partage facile</h3>
+        <p>
+          Partagez votre Carte CV avec un simple lien,
+          par WhatsApp, email ou réseaux sociaux.
+        </p>
+      </article>
+
+      <article class="benefit-card">
+        <div class="benefit-icon">▣</div>
+        <h3>Accessible à tout moment</h3>
+        <p>
+          Votre profil professionnel reste accessible
+          depuis un téléphone ou un ordinateur.
+        </p>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURES -->
+
+<section class="content-section features" id="fonctionnalites">
+
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">Votre profil en détail</div>
+
+      <h2>Tout votre parcours dans une seule page</h2>
+
+      <p>
+        Présentez les informations essentielles de votre parcours
+        dans une structure organisée et professionnelle.
+      </p>
+    </div>
+
+    <div class="features-grid">
+
+      <div class="feature">
+        <div class="check">✓</div>
+        <div>
+          <h3>Présentation personnelle</h3>
+          <p>Photo, nom, profession et description de votre profil.</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="check">✓</div>
+        <div>
+          <h3>Expériences professionnelles</h3>
+          <p>Vos postes, entreprises, périodes et responsabilités.</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="check">✓</div>
+        <div>
+          <h3>Formation et diplômes</h3>
+          <p>Vos études, établissements et diplômes obtenus.</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="check">✓</div>
+        <div>
+          <h3>Compétences et langues</h3>
+          <p>Vos compétences techniques et linguistiques.</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="check">✓</div>
+        <div>
+          <h3>Certificats et réalisations</h3>
+          <p>Présentez vos certificats et vos projets importants.</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="check">✓</div>
+        <div>
+          <h3>Contact et téléchargement</h3>
+          <p>Liens de contact, réseaux professionnels et CV PDF.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section class="content-section" id="fonctionnement">
+
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">Simple et pratique</div>
+
+      <h2>Comment obtenir votre Carte CV ?</h2>
+
+      <p>
+        Une démarche simple pour transformer votre parcours
+        en une présentation digitale professionnelle.
+      </p>
+    </div>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-number">01</div>
+        <h3>Envoyez vos informations</h3>
+        <p>
+          Préparez votre photo, vos expériences,
+          vos formations et vos informations professionnelles.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">02</div>
+        <h3>Création de votre Carte CV</h3>
+        <p>
+          Votre profil est organisé dans une page digitale
+          avec une présentation moderne et élégante.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">03</div>
+        <h3>Recevez votre lien</h3>
+        <p>
+          Partagez votre Carte CV avec les recruteurs,
+          les entreprises et vos contacts.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+
+<div class="container">
+  <section class="cta" id="contact">
+
+    <div class="eyebrow">Votre prochain niveau professionnel</div>
+
+    <h2>Votre parcours mérite d'être remarqué.</h2>
+
+    <p>
+      Passez à une présentation digitale moderne
+      et donnez une nouvelle dimension à votre CV.
+    </p>
+
+    <a href="index.html#contact" class="btn-primary">
+      Demander ma Carte CV
+    </a>
+
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+
+    <a href="index.html" class="logo">
+      CARTE <span>DIGITAL</span>
+    </a>
+
+    <p>© 2026 CARTE DIGITAL. Tous droits réservés.</p>
+
+    <a href="index.html">Retour à l'accueil</a>
+
+  </div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+  menuBtn.textContent = navLinks.classList.contains("active") ? "×" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
+    menuBtn.textContent = "☰";
+  });
+});
+</script>
+
+</body>
+</html>
