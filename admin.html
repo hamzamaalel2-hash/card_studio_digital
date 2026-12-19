@@ -94,13 +94,13 @@ body{padding:10px}
 <div class="nav">
 <button id="navBusiness" class="active" onclick="showPanel('business')">📇 Carte Visite Digitale</button>
 <button id="navCV" onclick="showPanel('cv')">📄 Carte CV</button>
+<button id="navRestaurant" onclick="showPanel('restaurant')">🍽️ Restaurant Digital Card</button>
 <button id="navOrders" onclick="showPanel('orders')">📩 Demandes / Commandes</button>
 </div>
 </div>
 
 <!-- BUSINESS PANEL -->
 <div id="businessPanel" class="panel active">
-
 <div class="card">
 <div class="service-heading">
 <div>
@@ -112,12 +112,10 @@ body{padding:10px}
 <button onclick="newCard('business')">+ Ajouter une Carte Visite</button>
 <div id="businessClients">Chargement...</div>
 </div>
-
 </div>
 
 <!-- CV PANEL -->
 <div id="cvPanel" class="panel">
-
 <div class="card">
 <div class="service-heading">
 <div>
@@ -129,7 +127,21 @@ body{padding:10px}
 <button onclick="newCard('cv')">+ Ajouter une Carte CV</button>
 <div id="cvClients">Chargement...</div>
 </div>
+</div>
 
+<!-- RESTAURANT PANEL -->
+<div id="restaurantPanel" class="panel">
+<div class="card">
+<div class="service-heading">
+<div>
+<h2>🍽️ Restaurant Digital Card</h2>
+<p class="hint">Gestion des cartes digitales pour restaurants et cafés.</p>
+</div>
+<span class="badge">RESTAURANT</span>
+</div>
+<button onclick="newCard('restaurant')">+ Ajouter une carte Restaurant</button>
+<div id="restaurantClients">Chargement...</div>
+</div>
 </div>
 
 <!-- ORDERS PANEL -->
@@ -157,12 +169,13 @@ body{padding:10px}
 <select id="card_type" onchange="updateCardTypeFields()">
 <option value="business">Business Card</option>
 <option value="cv">CV</option>
+<option value="restaurant">Restaurant Digital Card</option>
 </select>
 
 <p class="hint">Les anciennes cartes de type "both" restent compatibles.</p>
 
-<label>Nom complet *</label>
-<input id="full_name" placeholder="Nom du client">
+<label>Nom complet / Nom du restaurant *</label>
+<input id="full_name" placeholder="Nom du client ou du restaurant">
 
 <label>Fonction / Profession</label>
 <input id="job_title" placeholder="Ex: Développeur web">
@@ -215,6 +228,42 @@ body{padding:10px}
 
 <label>Site web</label>
 <input id="website" placeholder="https://...">
+</div>
+
+<!-- RESTAURANT FIELDS -->
+<div class="section" id="restaurantFields" hidden>
+<h2>🍽️ Informations Restaurant</h2>
+
+<label>Nom du restaurant / café</label>
+<input id="restaurant_name" placeholder="Ex : Café Restaurant">
+
+<p class="hint">Les réseaux sociaux, Google Maps, Google Review, téléphone, email et site web se remplissent dans les champs ci-dessus.</p>
+
+<div class="section">
+<h3>💬 Réclamation WhatsApp</h3>
+<p class="hint">Le visiteur pourra ouvrir WhatsApp avec un message prérempli. Il devra lui-même appuyer sur Envoyer.</p>
+
+<label>Message prérempli</label>
+<textarea id="whatsapp_complaint_message" placeholder="Bonjour, je souhaite faire une réclamation concernant..."></textarea>
+</div>
+
+<div class="section">
+<h3>📶 Connexion Wi-Fi</h3>
+<p class="hint">Le QR Code permettra au visiteur de scanner les informations Wi-Fi. Le mot de passe ne sera pas affiché en texte sur la carte.</p>
+
+<label>Nom du réseau Wi-Fi (SSID)</label>
+<input id="wifi_ssid" placeholder="Nom du réseau">
+
+<label>Mot de passe Wi-Fi</label>
+<input id="wifi_password" type="password" placeholder="Mot de passe Wi-Fi">
+
+<label>Sécurité Wi-Fi</label>
+<select id="wifi_security">
+<option value="WPA">WPA / WPA2 / WPA3</option>
+<option value="WEP">WEP</option>
+<option value="nopass">Réseau sans mot de passe</option>
+</select>
+</div>
 </div>
 
 <!-- CV FIELDS -->
@@ -402,11 +451,15 @@ let portfolioTouched=false;
 let educationEntries=[];
 let editorType="business";
 
-function el(id){return document.getElementById(id)}
+function el(id){
+return document.getElementById(id);
+}
 
 function setStatus(message){
 el("status").textContent=message;
 }
+
+/* NAVIGATION */
 
 function showPanel(panel){
 document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
@@ -416,10 +469,17 @@ if(panel==="business"){
 el("businessPanel").classList.add("active");
 el("navBusiness").classList.add("active");
 }
+
 if(panel==="cv"){
 el("cvPanel").classList.add("active");
 el("navCV").classList.add("active");
 }
+
+if(panel==="restaurant"){
+el("restaurantPanel").classList.add("active");
+el("navRestaurant").classList.add("active");
+}
+
 if(panel==="orders"){
 el("ordersPanel").classList.add("active");
 el("navOrders").classList.add("active");
@@ -429,6 +489,8 @@ cancelEditor(false);
 window.scrollTo({top:0,behavior:"smooth"});
 }
 
+/* COLORS */
+
 function resetColors(){
 colorFields.forEach(f=>el(f).value=defaultColors[f]);
 }
@@ -436,6 +498,7 @@ colorFields.forEach(f=>el(f).value=defaultColors[f]);
 function ensureLegacyBothOption(allowBoth){
 const select=el("card_type");
 let option=select.querySelector('option[value="both"]');
+
 if(allowBoth){
 if(!option){
 option=document.createElement("option");
@@ -448,10 +511,14 @@ option.remove();
 }
 }
 
+/* CARD TYPE FIELDS */
+
 function updateCardTypeFields(){
 const type=el("card_type").value;
+
 el("businessFields").hidden=type==="cv";
-el("cvFields").hidden=type==="business";
+el("cvFields").hidden=type==="business"||type==="restaurant";
+el("restaurantFields").hidden=type!=="restaurant";
 }
 
 function linesToArray(value){
@@ -460,11 +527,14 @@ return value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
 
 function arrayToLines(value){
 if(!Array.isArray(value))return value||"";
+
 return value.map(item=>{
 if(typeof item==="string")return item;
+
 if(item&&typeof item==="object"){
 return Object.entries(item).map(([k,v])=>k+": "+v).join(" | ");
 }
+
 return String(item);
 }).join("\n");
 }
@@ -473,14 +543,17 @@ return String(item);
 
 async function loginAdmin(){
 el("loginStatus").textContent="Connexion...";
+
 const {error}=await db.auth.signInWithPassword({
 email:el("loginEmail").value.trim(),
 password:el("loginPassword").value
 });
+
 if(error){
 el("loginStatus").textContent="Erreur : "+error.message;
 return;
 }
+
 await showApp();
 }
 
@@ -505,7 +578,10 @@ el("editor").scrollIntoView({behavior:"smooth",block:"start"});
 
 function cancelEditor(scroll=true){
 el("editor").style.display="none";
-if(scroll)window.scrollTo({top:0,behavior:"smooth"});
+
+if(scroll){
+window.scrollTo({top:0,behavior:"smooth"});
+}
 }
 
 function newCard(type){
@@ -514,6 +590,13 @@ ensureLegacyBothOption(false);
 
 el("client_id").value="";
 [...fields,...cvTextFields].forEach(f=>el(f).value="");
+
+/* Restaurant fields */
+el("restaurant_name").value="";
+el("wifi_ssid").value="";
+el("wifi_password").value="";
+el("wifi_security").value="WPA";
+el("whatsapp_complaint_message").value="";
 
 el("card_type").value=editorType;
 updateCardTypeFields();
@@ -538,9 +621,17 @@ el("education_year").value="";
 el("education_image_file").value="";
 
 el("is_published").checked=true;
-el("formTitle").textContent=editorType==="cv"?"Nouvelle Carte CV":"Nouvelle Carte Visite";
-el("editorDescription").textContent=editorType==="cv"
+
+el("formTitle").textContent=
+editorType==="cv"?"Nouvelle Carte CV":
+editorType==="restaurant"?"Nouvelle Restaurant Digital Card":
+"Nouvelle Carte Visite";
+
+el("editorDescription").textContent=
+editorType==="cv"
 ?"Gestion du profil professionnel et du CV."
+:editorType==="restaurant"
+?"Gestion de la carte digitale du restaurant ou café."
 :"Gestion de la carte professionnelle.";
 
 resetColors();
@@ -553,18 +644,24 @@ openEditor();
 function renderEducation(){
 const box=el("educationList");
 box.innerHTML="";
+
 if(!educationEntries.length){
 box.textContent="Aucune formation ajoutée.";
 return;
 }
+
 educationEntries.forEach((item,index)=>{
 const div=document.createElement("div");
 div.className="entry-item";
+
 const title=document.createElement("strong");
 title.textContent=item.title||"Formation";
+
 const details=document.createElement("p");
 details.textContent=[item.institution,item.year].filter(Boolean).join(" | ");
+
 div.append(title,details);
+
 if(item.image_url){
 const img=document.createElement("img");
 img.src=item.image_url;
@@ -572,15 +669,18 @@ img.alt=item.title||"Diplôme";
 img.className="preview-image";
 div.appendChild(img);
 }
+
 const remove=document.createElement("button");
 remove.type="button";
 remove.className="danger";
 remove.textContent="Supprimer";
+
 remove.onclick=()=>{
 educationEntries.splice(index,1);
 renderEducation();
 setStatus("Formation supprimée de la liste. Enregistrez la carte pour confirmer.");
 };
+
 div.appendChild(remove);
 box.appendChild(div);
 });
@@ -593,31 +693,49 @@ const institution=el("education_institution").value.trim();
 const year=el("education_year").value.trim();
 const file=el("education_image_file").files[0];
 
-if(!title){setStatus("Veuillez saisir le nom de la formation.");return}
-if(!file){setStatus("Veuillez sélectionner une image du diplôme.");return}
+if(!title){
+setStatus("Veuillez saisir le nom de la formation.");
+return;
+}
+
+if(!file){
+setStatus("Veuillez sélectionner une image du diplôme.");
+return;
+}
+
 if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
 throw new Error("Formats acceptés : JPG, PNG et WEBP.");
 }
-if(file.size>5*1024*1024)throw new Error("L'image ne doit pas dépasser 5 Mo.");
+
+if(file.size>5*1024*1024){
+throw new Error("L'image ne doit pas dépasser 5 Mo.");
+}
 
 setStatus("Téléchargement de la photo du diplôme...");
+
 const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
 const path="education/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
 
 const {error}=await db.storage.from("education-certificates").upload(path,file,{
-contentType:file.type,cacheControl:"3600",upsert:false
+contentType:file.type,
+cacheControl:"3600",
+upsert:false
 });
+
 if(error)throw error;
 
 const image_url=db.storage.from("education-certificates").getPublicUrl(path).data.publicUrl;
 
 educationEntries.push({title,institution,year,image_url});
+
 el("education_title").value="";
 el("education_institution").value="";
 el("education_year").value="";
 el("education_image_file").value="";
+
 renderEducation();
 setStatus("Formation ajoutée. Cliquez ensuite sur Enregistrer la carte.");
+
 }catch(error){
 setStatus("Erreur formation : "+(error.message||String(error)));
 }
@@ -628,20 +746,27 @@ setStatus("Erreur formation : "+(error.message||String(error)));
 function renderPortfolioProjects(){
 const box=el("portfolioProjectsList");
 box.innerHTML="";
+
 if(!portfolioProjects.length){
 box.textContent="Aucun projet ajouté.";
 return;
 }
+
 portfolioProjects.forEach((project,index)=>{
 const item=document.createElement("div");
 item.className="entry-item";
+
 const title=document.createElement("strong");
 title.textContent=project.title||"Projet sans titre";
+
 const desc=document.createElement("p");
 desc.textContent=project.description||"";
+
 const meta=document.createElement("small");
 meta.textContent=[project.url,project.image_url].filter(Boolean).join(" | ");
+
 item.append(title,desc,meta);
+
 if(project.image_url){
 const img=document.createElement("img");
 img.src=project.image_url;
@@ -649,15 +774,18 @@ img.alt=project.title||"Projet";
 img.className="preview-image";
 item.appendChild(img);
 }
+
 const remove=document.createElement("button");
 remove.type="button";
 remove.className="danger";
 remove.textContent="Supprimer";
+
 remove.onclick=()=>{
 portfolioProjects.splice(index,1);
 portfolioTouched=true;
 renderPortfolioProjects();
 };
+
 item.appendChild(remove);
 box.appendChild(item);
 });
@@ -666,7 +794,11 @@ box.appendChild(item);
 async function addPortfolioProject(){
 try{
 const title=el("project_title").value.trim();
-if(!title){setStatus("Ajoutez au minimum le titre du projet.");return}
+
+if(!title){
+setStatus("Ajoutez au minimum le titre du projet.");
+return;
+}
 
 const project={
 title,
@@ -676,16 +808,25 @@ image_url:el("project_image_url").value.trim()
 };
 
 const file=el("project_image_file").files[0];
+
 if(file){
-if(!file.type.startsWith("image/"))throw new Error("Veuillez choisir une image valide.");
-if(file.size>5*1024*1024)throw new Error("L'image du projet ne doit pas dépasser 5 Mo.");
+if(!file.type.startsWith("image/")){
+throw new Error("Veuillez choisir une image valide.");
+}
+
+if(file.size>5*1024*1024){
+throw new Error("L'image du projet ne doit pas dépasser 5 Mo.");
+}
 
 const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
 const path="portfolio/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
 
 const {error}=await db.storage.from("portfolio-projects").upload(path,file,{
-contentType:file.type,cacheControl:"3600",upsert:false
+contentType:file.type,
+cacheControl:"3600",
+upsert:false
 });
+
 if(error)throw error;
 
 project.image_url=db.storage.from("portfolio-projects").getPublicUrl(path).data.publicUrl;
@@ -693,13 +834,16 @@ project.image_url=db.storage.from("portfolio-projects").getPublicUrl(path).data.
 
 portfolioProjects.push(project);
 portfolioTouched=true;
+
 el("project_title").value="";
 el("project_description").value="";
 el("project_url").value="";
 el("project_image_url").value="";
 el("project_image_file").value="";
+
 renderPortfolioProjects();
 setStatus("Projet ajouté. N'oubliez pas d'enregistrer la carte.");
+
 }catch(error){
 setStatus("Erreur projet : "+error.message);
 }
@@ -709,16 +853,25 @@ setStatus("Erreur projet : "+error.message);
 
 async function uploadPhoto(file,slug){
 if(!file)return null;
-if(!file.type.startsWith("image/"))throw new Error("Veuillez choisir une image.");
-if(file.size>5*1024*1024)throw new Error("La photo ne doit pas dépasser 5 Mo.");
+
+if(!file.type.startsWith("image/")){
+throw new Error("Veuillez choisir une image.");
+}
+
+if(file.size>5*1024*1024){
+throw new Error("La photo ne doit pas dépasser 5 Mo.");
+}
 
 const extension=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
 const safeSlug=(slug||"client").toLowerCase().replace(/[^a-z0-9-]/g,"-");
 const path=safeSlug+"/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+extension;
 
 const {error}=await db.storage.from("client-photos").upload(path,file,{
-contentType:file.type,cacheControl:"3600",upsert:false
+contentType:file.type,
+cacheControl:"3600",
+upsert:false
 });
+
 if(error)throw error;
 
 return db.storage.from("client-photos").getPublicUrl(path).data.publicUrl;
@@ -729,6 +882,7 @@ return db.storage.from("client-photos").getPublicUrl(path).data.publicUrl;
 async function saveClient(){
 try{
 setStatus("Vérification des données...");
+
 const id=el("client_id").value;
 const enteredSlug=el("slug").value.trim();
 
@@ -738,8 +892,13 @@ return;
 }
 
 let existing=null;
+
 if(id){
-const found=await db.from("clients").select("id,slug,photo_url").eq("id",id).single();
+const found=await db.from("clients")
+.select("id,slug,photo_url")
+.eq("id",id)
+.single();
+
 if(found.error)throw found.error;
 existing=found.data;
 
@@ -751,22 +910,44 @@ return;
 }
 
 const record={};
-fields.filter(f=>f!=="slug").forEach(f=>record[f]=el(f).value.trim());
-colorFields.forEach(f=>record[f]=el(f).value||defaultColors[f]);
+
+fields.filter(f=>f!=="slug").forEach(f=>{
+record[f]=el(f).value.trim();
+});
+
+colorFields.forEach(f=>{
+record[f]=el(f).value||defaultColors[f];
+});
 
 record.card_type=el("card_type").value;
 record.is_published=el("is_published").checked;
+
 record.professional_summary=el("professional_summary").value.trim();
 record.linkedin_url=el("linkedin_url").value.trim();
 record.portfolio_url=el("portfolio_url").value.trim();
 record.cv_pdf_url=el("cv_pdf_url").value.trim();
 
-arrayFields.forEach(f=>record[f]=linesToArray(el(f).value));
+arrayFields.forEach(f=>{
+record[f]=linesToArray(el(f).value);
+});
+
 record.education=educationEntries;
 
-if(portfolioTouched)record.portfolio_projects=portfolioProjects;
+if(portfolioTouched){
+record.portfolio_projects=portfolioProjects;
+}
+
+/* Restaurant data */
+if(record.card_type==="restaurant"){
+record.business_name=el("restaurant_name").value.trim()||record.business_name;
+record.wifi_ssid=el("wifi_ssid").value.trim();
+record.wifi_password=el("wifi_password").value;
+record.wifi_security=el("wifi_security").value;
+record.whatsapp_complaint_message=el("whatsapp_complaint_message").value.trim();
+}
 
 const file=el("photo_file").files[0];
+
 if(file){
 setStatus("Téléchargement de la photo...");
 record.photo_url=await uploadPhoto(file,existing?.slug||enteredSlug);
@@ -775,6 +956,7 @@ record.photo_url=el("photo_url").value.trim();
 }
 
 setStatus("Sauvegarde de la carte...");
+
 const result=id
 ?await db.from("clients").update(record).eq("id",id)
 :await db.from("clients").insert([{...record,slug:enteredSlug}]);
@@ -782,11 +964,19 @@ const result=id
 if(result.error)throw result.error;
 
 const savedType=record.card_type;
+
 setStatus("Carte enregistrée avec succès !");
+
 await loadClients();
+
 newCard(savedType);
 cancelEditor(false);
-showPanel(savedType==="cv"?"cv":"business");
+
+showPanel(
+savedType==="cv"?"cv":
+savedType==="restaurant"?"restaurant":
+"business"
+);
 
 }catch(error){
 setStatus("Erreur : "+(error.message||String(error)));
@@ -808,17 +998,21 @@ title.textContent=client.full_name||"Sans nom";
 
 const details=document.createElement("div");
 const small=document.createElement("small");
+
 small.textContent=" — "+(client.business_name||"")+
 " | "+(client.is_published?"Publié":"Non publié");
+
 details.appendChild(small);
 
 const link=document.createElement("p");
 const anchor=document.createElement("a");
+
 anchor.href=url;
 anchor.target="_blank";
 anchor.rel="noopener";
 anchor.textContent="Ouvrir la fiche";
 anchor.style.color="#d5ad55";
+
 link.appendChild(anchor);
 
 const edit=document.createElement("button");
@@ -832,6 +1026,7 @@ qr.onclick=()=>showQR(url);
 const copy=document.createElement("button");
 copy.className="secondary";
 copy.textContent="Copier lien NFC";
+
 copy.onclick=()=>{
 navigator.clipboard.writeText(url)
 .then(()=>alert("Lien copié !"))
@@ -844,12 +1039,14 @@ del.className="danger";
 del.onclick=()=>deleteClient(client.id);
 
 div.append(title,details,link,edit,qr,copy,del);
+
 return div;
 }
 
 async function loadClients(){
 el("businessClients").textContent="Chargement...";
 el("cvClients").textContent="Chargement...";
+el("restaurantClients").textContent="Chargement...";
 
 const {data,error}=await db.from("clients")
 .select("*")
@@ -858,36 +1055,86 @@ const {data,error}=await db.from("clients")
 if(error){
 el("businessClients").textContent="Erreur : "+error.message;
 el("cvClients").textContent="Erreur : "+error.message;
+el("restaurantClients").textContent="Erreur : "+error.message;
 return;
 }
 
-const business=data.filter(c=>!c.card_type||c.card_type==="business"||c.card_type==="both");
-const cvs=data.filter(c=>c.card_type==="cv"||c.card_type==="both");
+const business=data.filter(c=>
+!c.card_type||c.card_type==="business"||c.card_type==="both"
+);
+
+const cvs=data.filter(c=>
+c.card_type==="cv"||c.card_type==="both"
+);
+
+const restaurants=data.filter(c=>
+c.card_type==="restaurant"
+);
 
 el("businessClients").innerHTML="";
 el("cvClients").innerHTML="";
+el("restaurantClients").innerHTML="";
 
-if(!business.length)el("businessClients").textContent="Aucune Carte Visite pour le moment.";
-if(!cvs.length)el("cvClients").textContent="Aucune Carte CV pour le moment.";
+if(!business.length){
+el("businessClients").textContent="Aucune Carte Visite pour le moment.";
+}
 
-business.forEach(client=>el("businessClients").appendChild(makeClientItem(client)));
-cvs.forEach(client=>el("cvClients").appendChild(makeClientItem(client)));
+if(!cvs.length){
+el("cvClients").textContent="Aucune Carte CV pour le moment.";
+}
+
+if(!restaurants.length){
+el("restaurantClients").textContent="Aucune carte Restaurant pour le moment.";
+}
+
+business.forEach(client=>{
+el("businessClients").appendChild(makeClientItem(client));
+});
+
+cvs.forEach(client=>{
+el("cvClients").appendChild(makeClientItem(client));
+});
+
+restaurants.forEach(client=>{
+el("restaurantClients").appendChild(makeClientItem(client));
+});
 }
 
 /* EDIT CLIENT */
 
 async function editClient(client){
 setStatus("Chargement des données du client...");
-const {data,error}=await db.from("clients").select("*").eq("id",client.id).single();
 
-if(error){setStatus("Erreur : "+error.message);return}
+const {data,error}=await db.from("clients")
+.select("*")
+.eq("id",client.id)
+.single();
 
-editorType=data.card_type==="cv"?"cv":"business";
+if(error){
+setStatus("Erreur : "+error.message);
+return;
+}
+
+editorType=
+data.card_type==="cv"?"cv":
+data.card_type==="restaurant"?"restaurant":
+"business";
+
 el("client_id").value=data.id;
 
-fields.forEach(f=>el(f).value=data[f]??"");
+fields.forEach(f=>{
+el(f).value=data[f]??"";
+});
+
+/* Restaurant data */
+el("restaurant_name").value=data.business_name||"";
+el("wifi_ssid").value=data.wifi_ssid||"";
+el("wifi_password").value=data.wifi_password||"";
+el("wifi_security").value=data.wifi_security||"WPA";
+el("whatsapp_complaint_message").value=data.whatsapp_complaint_message||"";
 
 ensureLegacyBothOption(data.card_type==="both");
+
 el("card_type").value=data.card_type||"business";
 updateCardTypeFields();
 
@@ -896,7 +1143,10 @@ el("linkedin_url").value=data.linkedin_url||"";
 el("portfolio_url").value=data.portfolio_url||"";
 el("cv_pdf_url").value=data.cv_pdf_url||"";
 
-portfolioProjects=Array.isArray(data.portfolio_projects)?data.portfolio_projects.map(p=>({...p})):[];
+portfolioProjects=Array.isArray(data.portfolio_projects)
+?data.portfolio_projects.map(p=>({...p}))
+:[];
+
 portfolioTouched=false;
 renderPortfolioProjects();
 
@@ -906,15 +1156,20 @@ el("project_url").value="";
 el("project_image_url").value="";
 el("project_image_file").value="";
 
-educationEntries=Array.isArray(data.education)?data.education.map(item=>{
-if(typeof item==="string")return {title:item,institution:"",year:"",image_url:""};
+educationEntries=Array.isArray(data.education)
+?data.education.map(item=>{
+if(typeof item==="string"){
+return {title:item,institution:"",year:"",image_url:""};
+}
+
 return {
 title:item.title||"",
 institution:item.institution||"",
 year:item.year||"",
 image_url:item.image_url||""
 };
-}):[];
+})
+:[];
 
 renderEducation();
 
@@ -923,17 +1178,29 @@ el("education_institution").value="";
 el("education_year").value="";
 el("education_image_file").value="";
 
-arrayFields.forEach(f=>el(f).value=arrayToLines(data[f]));
+arrayFields.forEach(f=>{
+el(f).value=arrayToLines(data[f]);
+});
 
 colorFields.forEach(f=>{
 const v=data[f];
-el(f).value=typeof v==="string"&&/^#[0-9a-fA-F]{6}$/.test(v)?v:defaultColors[f];
+
+el(f).value=
+typeof v==="string"&&/^#[0-9a-fA-F]{6}$/.test(v)
+?v
+:defaultColors[f];
 });
 
 el("photo_file").value="";
 el("is_published").checked=!!data.is_published;
+
 el("formTitle").textContent="Modifier : "+(data.full_name||"Carte");
-el("editorDescription").textContent="Modification de la carte existante.";
+
+el("editorDescription").textContent=
+editorType==="restaurant"
+?"Modification de la carte Restaurant."
+:"Modification de la carte existante.";
+
 setStatus("Vous modifiez : "+data.full_name);
 
 openEditor();
@@ -942,9 +1209,17 @@ openEditor();
 /* DELETE CLIENT */
 
 async function deleteClient(id){
-if(!confirm("Voulez-vous vraiment supprimer cette carte ?"))return;
+if(!confirm("Voulez-vous vraiment supprimer cette carte ?")){
+return;
+}
+
 const {error}=await db.from("clients").delete().eq("id",id);
-if(error){alert("Erreur : "+error.message);return}
+
+if(error){
+alert("Erreur : "+error.message);
+return;
+}
+
 alert("Carte supprimée.");
 await loadClients();
 }
@@ -964,10 +1239,18 @@ const box=el("ordersList");
 box.textContent="Chargement des demandes...";
 
 const {data,error}=await db.from("service_orders")
-.select("*").order("created_at",{ascending:false});
+.select("*")
+.order("created_at",{ascending:false});
 
-if(error){box.textContent="Erreur : "+error.message;return}
-if(!data||!data.length){box.textContent="Aucune demande pour le moment.";return}
+if(error){
+box.textContent="Erreur : "+error.message;
+return;
+}
+
+if(!data||!data.length){
+box.textContent="Aucune demande pour le moment.";
+return;
+}
 
 box.innerHTML="";
 
@@ -976,7 +1259,11 @@ const item=document.createElement("div");
 item.className="order-item";
 
 const title=document.createElement("strong");
-title.textContent=order.service_type==="cv"?"📄 Demande Carte CV":"📇 Demande Carte Visite Digitale";
+
+title.textContent=
+order.service_type==="cv"
+?"📄 Demande Carte CV"
+:"📇 Demande Carte Visite Digitale";
 
 const name=document.createElement("p");
 name.textContent="Nom : "+(order.full_name||"—");
@@ -992,7 +1279,11 @@ company.textContent="Entreprise : "+(order.company||"—");
 
 const date=document.createElement("div");
 date.className="order-date";
-date.textContent="Date : "+(order.created_at?new Date(order.created_at).toLocaleString("fr-TN"):"—");
+date.textContent="Date : "+(
+order.created_at
+?new Date(order.created_at).toLocaleString("fr-TN")
+:"—"
+);
 
 const status=document.createElement("p");
 status.textContent="État : "+(orderStatuses[order.status]||order.status);
@@ -1001,45 +1292,80 @@ const actions=document.createElement("div");
 actions.className="order-actions";
 
 const select=document.createElement("select");
+
 Object.entries(orderStatuses).forEach(([value,label])=>{
 const option=document.createElement("option");
 option.value=value;
 option.textContent=label;
 select.appendChild(option);
 });
+
 select.value=order.status||"new";
 
 select.onchange=async()=>{
 const old=order.status||"new";
 select.disabled=true;
-const {error}=await db.from("service_orders").update({status:select.value}).eq("id",order.id);
+
+const {error}=await db.from("service_orders")
+.update({status:select.value})
+.eq("id",order.id);
+
 select.disabled=false;
-if(error){alert("Erreur : "+error.message);select.value=old;return}
+
+if(error){
+alert("Erreur : "+error.message);
+select.value=old;
+return;
+}
+
 order.status=select.value;
 status.textContent="État : "+orderStatuses[order.status];
 };
 
 const whatsapp=document.createElement("button");
 whatsapp.textContent="WhatsApp";
+
 whatsapp.onclick=()=>{
 const number=(order.phone||"").replace(/\D/g,"");
-if(!number){alert("Aucun numéro disponible.");return}
+
+if(!number){
+alert("Aucun numéro disponible.");
+return;
+}
+
 window.open("https://wa.me/"+number,"_blank","noopener");
 };
 
 const remove=document.createElement("button");
 remove.textContent="Supprimer";
 remove.className="danger";
+
 remove.onclick=async()=>{
-if(!confirm("Voulez-vous vraiment supprimer cette demande ?"))return;
+if(!confirm("Voulez-vous vraiment supprimer cette demande ?")){
+return;
+}
+
 remove.disabled=true;
-const {error}=await db.from("service_orders").delete().eq("id",order.id);
-if(error){alert("Erreur : "+error.message);remove.disabled=false;return}
+
+const {error}=await db.from("service_orders")
+.delete()
+.eq("id",order.id);
+
+if(error){
+alert("Erreur : "+error.message);
+remove.disabled=false;
+return;
+}
+
 item.remove();
-if(!box.querySelector(".order-item"))box.textContent="Aucune demande pour le moment.";
+
+if(!box.querySelector(".order-item")){
+box.textContent="Aucune demande pour le moment.";
+}
 };
 
 actions.append(select,whatsapp,remove);
+
 item.append(title,name,phone,email,company,date,status);
 
 if(order.message){
@@ -1057,20 +1383,36 @@ box.appendChild(item);
 
 function showQR(url){
 currentQR=url;
+
 el("qrcode").innerHTML="";
 el("qrLink").textContent=url;
+
 new QRCode(el("qrcode"),{
-text:url,width:220,height:220,
+text:url,
+width:220,
+height:220,
 correctLevel:QRCode.CorrectLevel.H
 });
+
 el("qrModal").style.display="flex";
 }
 
 function downloadQR(){
 const img=el("qrcode").querySelector("img");
 const canvas=el("qrcode").querySelector("canvas");
-const dataUrl=img&&img.src?img.src:canvas?canvas.toDataURL("image/png"):"";
-if(!dataUrl){alert("QR Code non disponible.");return}
+
+const dataUrl=
+img&&img.src
+?img.src
+:canvas
+?canvas.toDataURL("image/png")
+:"";
+
+if(!dataUrl){
+alert("QR Code non disponible.");
+return;
+}
+
 const a=document.createElement("a");
 a.href=dataUrl;
 a.download="QR-Code.png";
@@ -1091,7 +1433,10 @@ if(error){
 el("loginStatus").textContent=error.message;
 return;
 }
-if(data.session)showApp();
+
+if(data.session){
+showApp();
+}
 });
 </script>
 
