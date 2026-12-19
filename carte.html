@@ -1,1 +1,898 @@
 
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Business Card | CARTE DIGITAL</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#050505;
+  --card:#101010;
+  --border:#D4AF37;
+  --button:#202020;
+  --text:#FFFFFF;
+  --title:#F1D477;
+  --accent:#D4AF37;
+  --button-text:#E9CD75;
+}
+
+body{
+  min-height:100vh;
+  padding:30px 15px;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  background:var(--bg);
+  font-family:Arial,sans-serif;
+  color:var(--text);
+}
+
+.card{
+  width:100%;
+  max-width:430px;
+  background:var(--card);
+  border:2px solid var(--border);
+  border-radius:22px;
+  padding:18px;
+  text-align:center;
+  box-shadow:0 15px 50px rgba(0,0,0,.35);
+  overflow:hidden;
+  position:relative;
+  margin:auto;
+}
+
+.card::before{
+  content:"";
+  position:absolute;
+  inset:5px;
+  border:1px solid var(--accent);
+  border-radius:17px;
+  opacity:.35;
+  pointer-events:none;
+}
+
+.photo{
+  width:calc(100% + 36px);
+  height:290px;
+  margin:-18px -18px 24px;
+  object-fit:cover;
+  display:none;
+  border-bottom:2px solid var(--accent);
+}
+
+.name{
+  color:var(--title);
+  font-size:27px;
+  font-weight:bold;
+  margin-bottom:9px;
+  letter-spacing:1px;
+  overflow-wrap:anywhere;
+}
+
+.business{
+  color:var(--text);
+  font-size:17px;
+  margin-bottom:7px;
+  overflow-wrap:anywhere;
+}
+
+.job{
+  color:var(--accent);
+  font-size:14px;
+  margin-bottom:20px;
+  overflow-wrap:anywhere;
+}
+
+.gold-line{
+  width:75px;
+  height:2px;
+  background:var(--accent);
+  margin:0 auto 23px;
+}
+
+.buttons{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:11px;
+  position:relative;
+  z-index:1;
+}
+
+.btn{
+  min-height:48px;
+  padding:13px 8px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:7px;
+  text-decoration:none;
+  color:var(--button-text);
+  background:var(--button);
+  border:1px solid var(--border);
+  border-radius:11px;
+  font-size:13px;
+  font-weight:bold;
+  transition:.25s ease;
+  overflow-wrap:anywhere;
+}
+
+.btn:hover{
+  filter:brightness(1.2);
+  transform:translateY(-3px);
+}
+
+.btn:active{transform:scale(.96)}
+
+.contact{
+  width:100%;
+  margin-top:20px;
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--accent);
+  color:var(--button-text);
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.25s;
+  position:relative;
+  z-index:1;
+}
+
+.contact:hover{
+  filter:brightness(1.15);
+  transform:translateY(-2px);
+}
+
+.cv-section{
+  text-align:left;
+  margin-top:25px;
+  padding:17px 13px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:rgba(255,255,255,.025);
+  position:relative;
+  z-index:1;
+}
+
+.cv-section h2{
+  color:var(--title);
+  font-size:17px;
+  margin-bottom:12px;
+  padding-bottom:9px;
+  border-bottom:1px solid var(--accent);
+}
+
+.cv-content{
+  color:var(--text);
+  font-size:14px;
+  line-height:1.8;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+}
+
+.cv-list{
+  list-style:none;
+}
+
+.cv-list li{
+  padding:9px 0;
+  border-bottom:1px solid rgba(212,175,55,.2);
+  font-size:14px;
+  line-height:1.7;
+  overflow-wrap:anywhere;
+}
+
+.cv-list li:last-child{border-bottom:none}
+
+.cv-list li::before{
+  content:"✦";
+  color:var(--accent);
+  margin-right:9px;
+}
+
+/* EDUCATION / DIPLOMAS */
+
+.education-list{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:14px;
+}
+
+.education-item{
+  padding:12px;
+  border:1px solid rgba(212,175,55,.3);
+  border-radius:11px;
+  background:rgba(0,0,0,.22);
+}
+
+.education-title{
+  color:var(--title);
+  font-size:15px;
+  font-weight:bold;
+  margin-bottom:7px;
+  overflow-wrap:anywhere;
+}
+
+.education-info{
+  color:var(--text);
+  font-size:13px;
+  line-height:1.7;
+  margin-bottom:10px;
+  overflow-wrap:anywhere;
+}
+
+.education-image-link{
+  display:block;
+  margin-top:10px;
+  cursor:zoom-in;
+}
+
+.education-image{
+  display:block;
+  width:100%;
+  max-height:320px;
+  object-fit:contain;
+  border-radius:8px;
+  background:#181818;
+  border:1px solid rgba(212,175,55,.3);
+}
+
+/* PORTFOLIO PROJECTS */
+
+.portfolio-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:14px;
+}
+
+.portfolio-project{
+  overflow:hidden;
+  border:1px solid rgba(212,175,55,.35);
+  border-radius:11px;
+  background:rgba(0,0,0,.22);
+}
+
+.portfolio-image{
+  width:100%;
+  height:185px;
+  display:block;
+  object-fit:cover;
+  background:#181818;
+}
+
+.portfolio-project-body{
+  padding:12px;
+}
+
+.portfolio-project-title{
+  color:var(--title);
+  font-size:15px;
+  font-weight:bold;
+  margin-bottom:7px;
+  overflow-wrap:anywhere;
+}
+
+.portfolio-project-description{
+  color:var(--text);
+  font-size:13px;
+  line-height:1.7;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.portfolio-project-link{
+  display:inline-block;
+  margin-top:10px;
+  color:var(--accent);
+  font-size:13px;
+  font-weight:bold;
+  text-decoration:underline;
+  overflow-wrap:anywhere;
+}
+
+.footer{
+  margin-top:25px;
+  color:var(--accent);
+  font-size:10px;
+  letter-spacing:3px;
+  position:relative;
+  z-index:1;
+}
+
+#message{
+  padding:35px 10px;
+  color:var(--title);
+  text-align:center;
+}
+
+@media(max-width:360px){
+  .buttons{grid-template-columns:1fr}
+  .photo{height:240px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card" style="display:none">
+
+  <img id="photo" class="photo" alt="Photo">
+
+  <div class="name" id="full_name"></div>
+  <div class="business" id="business_name"></div>
+  <div class="job" id="job_title"></div>
+
+  <div class="gold-line"></div>
+
+  <div class="buttons" id="buttons"></div>
+
+  <button class="contact" id="saveContact" style="display:none">
+    👤 Ajouter aux contacts
+  </button>
+
+  <div id="cvContent"></div>
+
+  <div class="footer">CARTE DIGITAL</div>
+
+</div>
+
+<div id="message">Chargement de la carte...</div>
+
+<script>
+const SUPABASE_URL="https://qgrrgvqeveqcusvzaump.supabase.co";
+const SUPABASE_KEY="sb_publishable_MZaIjhV4gLUkOV4E9iZb0w_Y12deY0J";
+
+const db=window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let clientData=null;
+
+const defaultColors={
+  background_color:"#050505",
+  card_color:"#101010",
+  border_color:"#D4AF37",
+  button_color:"#202020",
+  text_color:"#FFFFFF",
+  title_color:"#F1D477",
+  accent_color:"#D4AF37",
+  button_text_color:"#E9CD75"
+};
+
+function applyColors(data){
+
+  const root=document.documentElement;
+
+  const variables={
+    background_color:"--bg",
+    card_color:"--card",
+    border_color:"--border",
+    button_color:"--button",
+    text_color:"--text",
+    title_color:"--title",
+    accent_color:"--accent",
+    button_text_color:"--button-text"
+  };
+
+  Object.entries(variables).forEach(([field,variable])=>{
+
+    const value=data[field] || defaultColors[field];
+
+    if(/^#[0-9A-Fa-f]{6}$/.test(value)){
+      root.style.setProperty(variable,value);
+    }else{
+      root.style.setProperty(variable,defaultColors[field]);
+    }
+
+  });
+}
+
+function addButton(label,icon,url){
+
+  if(!url)return;
+
+  const a=document.createElement("a");
+
+  a.className="btn";
+  a.href=url;
+  a.textContent=icon+" "+label;
+
+  if(url.startsWith("http://") || url.startsWith("https://")){
+    a.target="_blank";
+    a.rel="noopener noreferrer";
+  }
+
+  document.getElementById("buttons").appendChild(a);
+}
+
+function phoneLink(value){
+
+  return value
+    ? "tel:"+value.replace(/[^\d+]/g,"")
+    : "";
+}
+
+function whatsappLink(value){
+
+  if(!value)return "";
+
+  const number=value.replace(/\D/g,"");
+
+  return number
+    ? "https://wa.me/"+number
+    : "";
+}
+
+function makeContact(){
+
+  if(!clientData)return;
+
+  const d=clientData;
+
+  const lines=[
+    "BEGIN:VCARD",
+    "VERSION:3.0",
+    "FN:"+ (d.full_name||""),
+    "ORG:"+ (d.business_name||""),
+    "TITLE:"+ (d.job_title||""),
+    d.phone?"TEL;TYPE=CELL:"+d.phone:"",
+    d.email?"EMAIL:"+d.email:"",
+    d.website?"URL:"+d.website:"",
+    "END:VCARD"
+  ].filter(Boolean);
+
+  const blob=new Blob(
+    [lines.join("\r\n")],
+    {type:"text/vcard;charset=utf-8"}
+  );
+
+  const url=URL.createObjectURL(blob);
+
+  const a=document.createElement("a");
+
+  a.href=url;
+  a.download=(d.full_name||"contact")+".vcf";
+  a.click();
+
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+/* CV DATA DISPLAY */
+
+function formatItem(item){
+
+  if(typeof item==="string"){
+    return item;
+  }
+
+  if(item && typeof item==="object"){
+
+    return Object.entries(item)
+      .map(([key,value])=>{
+
+        if(value===null || value===undefined || value===""){
+          return "";
+        }
+
+        return key.replace(/_/g," ")+": "+value;
+
+      })
+      .filter(Boolean)
+      .join(" | ");
+  }
+
+  return String(item ?? "");
+}
+
+function renderSection(title,value){
+
+  if(!value || (Array.isArray(value) && value.length===0)){
+    return;
+  }
+
+  const section=document.createElement("section");
+  section.className="cv-section";
+
+  const heading=document.createElement("h2");
+  heading.textContent=title;
+
+  section.appendChild(heading);
+
+  if(Array.isArray(value)){
+
+    const list=document.createElement("ul");
+    list.className="cv-list";
+
+    value.forEach(item=>{
+
+      const text=formatItem(item);
+
+      if(!text.trim())return;
+
+      const li=document.createElement("li");
+      li.textContent=text;
+
+      list.appendChild(li);
+
+    });
+
+    if(!list.children.length)return;
+
+    section.appendChild(list);
+
+  }else{
+
+    const content=document.createElement("div");
+    content.className="cv-content";
+    content.textContent=String(value);
+
+    section.appendChild(content);
+  }
+
+  document.getElementById("cvContent").appendChild(section);
+}
+
+/* EDUCATION / DIPLOMAS DISPLAY */
+
+function renderEducation(value){
+
+  if(!value || (Array.isArray(value) && value.length===0)){
+    return;
+  }
+
+  const entries=Array.isArray(value) ? value : [value];
+
+  const section=document.createElement("section");
+  section.className="cv-section";
+
+  const heading=document.createElement("h2");
+  heading.textContent="FORMATION & ÉTUDES";
+
+  section.appendChild(heading);
+
+  const list=document.createElement("div");
+  list.className="education-list";
+
+  entries.forEach(item=>{
+
+    if(!item)return;
+
+    if(typeof item==="string"){
+
+      const oldItem=document.createElement("div");
+      oldItem.className="education-item";
+
+      const text=document.createElement("div");
+      text.className="education-info";
+      text.textContent=item;
+
+      oldItem.appendChild(text);
+      list.appendChild(oldItem);
+
+      return;
+    }
+
+    if(typeof item!=="object")return;
+
+    const title=String(item.title || "").trim();
+    const institution=String(item.institution || "").trim();
+    const year=String(item.year || "").trim();
+    const imageUrl=String(item.image_url || "").trim();
+
+    if(!title && !institution && !year && !imageUrl)return;
+
+    const entry=document.createElement("article");
+    entry.className="education-item";
+
+    if(title){
+
+      const titleElement=document.createElement("h3");
+      titleElement.className="education-title";
+      titleElement.textContent=title;
+
+      entry.appendChild(titleElement);
+    }
+
+    const info=[];
+
+    if(institution)info.push(institution);
+    if(year)info.push(year);
+
+    if(info.length){
+
+      const infoElement=document.createElement("div");
+      infoElement.className="education-info";
+      infoElement.textContent=info.join(" • ");
+
+      entry.appendChild(infoElement);
+    }
+
+    if(imageUrl && /^https?:\/\//i.test(imageUrl)){
+
+      const link=document.createElement("a");
+      link.className="education-image-link";
+      link.href=imageUrl;
+      link.target="_blank";
+      link.rel="noopener noreferrer";
+
+      const image=document.createElement("img");
+      image.className="education-image";
+      image.src=imageUrl;
+      image.alt=title || "Diplôme";
+      image.loading="lazy";
+
+      image.onerror=()=>{
+        console.error("Impossible de charger le diplôme:",imageUrl);
+        link.style.display="none";
+      };
+
+      link.appendChild(image);
+      entry.appendChild(link);
+    }
+
+    list.appendChild(entry);
+
+  });
+
+  if(!list.children.length)return;
+
+  section.appendChild(list);
+
+  document.getElementById("cvContent").appendChild(section);
+}
+
+function renderCV(data){
+
+  const cv=document.getElementById("cvContent");
+
+  cv.innerHTML="";
+
+  renderSection("À PROPOS",data.professional_summary);
+  renderSection("EXPÉRIENCES PROFESSIONNELLES",data.experiences);
+  renderEducation(data.education);
+  renderSection("COMPÉTENCES",data.skills);
+  renderSection("LANGUES",data.languages);
+  renderSection("CERTIFICATIONS",data.certifications);
+}
+
+/* PORTFOLIO DISPLAY */
+
+function renderPortfolio(data){
+
+  const projects=data.portfolio_projects;
+
+  if(!Array.isArray(projects) || projects.length===0)return;
+
+  const section=document.createElement("section");
+  section.className="cv-section";
+
+  const heading=document.createElement("h2");
+  heading.textContent="PORTFOLIO / MES PROJETS";
+  section.appendChild(heading);
+
+  const grid=document.createElement("div");
+  grid.className="portfolio-grid";
+
+  projects.forEach(project=>{
+
+    if(!project || typeof project!=="object")return;
+
+    const title=String(project.title || project.name || "").trim();
+    const description=String(project.description || "").trim();
+    const imageUrl=String(project.image_url || project.image || "").trim();
+    const projectUrl=String(project.url || project.project_url || "").trim();
+
+    if(!title && !description && !imageUrl && !projectUrl)return;
+
+    const card=document.createElement("article");
+    card.className="portfolio-project";
+
+    if(imageUrl){
+
+      const image=document.createElement("img");
+
+      image.className="portfolio-image";
+      image.src=imageUrl;
+      image.alt=title || "Projet portfolio";
+      image.loading="lazy";
+
+      image.onerror=()=>{
+        image.style.display="none";
+      };
+
+      card.appendChild(image);
+    }
+
+    const body=document.createElement("div");
+    body.className="portfolio-project-body";
+
+    if(title){
+
+      const projectTitle=document.createElement("h3");
+
+      projectTitle.className="portfolio-project-title";
+      projectTitle.textContent=title;
+
+      body.appendChild(projectTitle);
+    }
+
+    if(description){
+
+      const projectDescription=document.createElement("p");
+
+      projectDescription.className="portfolio-project-description";
+      projectDescription.textContent=description;
+
+      body.appendChild(projectDescription);
+    }
+
+    if(projectUrl && /^https?:\/\//i.test(projectUrl)){
+
+      const link=document.createElement("a");
+
+      link.className="portfolio-project-link";
+      link.href=projectUrl;
+      link.target="_blank";
+      link.rel="noopener noreferrer";
+      link.textContent="Voir le projet ↗";
+
+      body.appendChild(link);
+    }
+
+    card.appendChild(body);
+    grid.appendChild(card);
+
+  });
+
+  if(!grid.children.length)return;
+
+  section.appendChild(grid);
+
+  document.getElementById("cvContent").appendChild(section);
+}
+
+/* LOAD CLIENT CARD */
+
+async function loadCard(){
+
+  const slug=new URLSearchParams(
+    window.location.search
+  ).get("id");
+
+  if(!slug){
+
+    document.getElementById("message").textContent=
+      "Lien de carte invalide.";
+
+    return;
+  }
+
+  const {data,error}=await db
+    .from("clients")
+    .select("*")
+    .eq("slug",slug)
+    .eq("is_published",true)
+    .maybeSingle();
+
+  if(error || !data){
+
+    console.error(error);
+
+    document.getElementById("message").textContent=
+      "Carte introuvable ou non publiée.";
+
+    return;
+  }
+
+  clientData=data;
+
+  /* COLORS */
+
+  applyColors(data);
+
+  /* CARD TYPE */
+
+  const cardType=data.card_type || "business";
+
+  const isBusiness=
+    cardType==="business" || cardType==="both";
+
+  const isCV=
+    cardType==="cv" || cardType==="both";
+
+  /* HEADER */
+
+  document.getElementById("full_name").textContent=
+    data.full_name || "";
+
+  document.getElementById("business_name").textContent=
+    isBusiness ? (data.business_name || "") : "";
+
+  document.getElementById("business_name").style.display=
+    isBusiness && data.business_name ? "block" : "none";
+
+  document.getElementById("job_title").textContent=
+    data.job_title || "";
+
+  if(data.photo_url){
+
+    const photo=document.getElementById("photo");
+
+    photo.src=data.photo_url;
+    photo.style.display="block";
+
+  }
+
+  /* BUSINESS BUTTONS */
+
+  if(isBusiness){
+
+    addButton("Téléphone","📞",phoneLink(data.phone));
+    addButton("WhatsApp","🟢",whatsappLink(data.whatsapp));
+    addButton("Instagram","📸",data.instagram);
+    addButton("Facebook","🔵",data.facebook);
+    addButton("TikTok","🎵",data.tiktok);
+    addButton("Localisation","📍",data.maps_url);
+    addButton("Google Review","⭐",data.review_url);
+    addButton("Email","✉️",data.email ? "mailto:"+data.email : "");
+    addButton("Site Web","🌐",data.website);
+
+  }
+
+  /* CV BUTTONS */
+
+  if(isCV){
+
+    addButton("Appeler","📞",phoneLink(data.phone));
+    addButton("WhatsApp","🟢",whatsappLink(data.whatsapp));
+    addButton("Email","✉️",data.email ? "mailto:"+data.email : "");
+    addButton("Télécharger CV PDF","📄",data.cv_pdf_url);
+    addButton("LinkedIn","💼",data.linkedin_url);
+    addButton("Portfolio","🌐",data.portfolio_url);
+
+    renderCV(data);
+    renderPortfolio(data);
+
+  }
+
+  /* SAVE CONTACT */
+
+  if(
+    data.full_name ||
+    data.business_name ||
+    data.phone ||
+    data.email ||
+    data.website
+  ){
+
+    document.getElementById("saveContact").style.display=
+      "block";
+
+    document.getElementById("saveContact").onclick=
+      makeContact;
+
+  }
+
+  /* SHOW CARD */
+
+  document.getElementById("message").style.display=
+    "none";
+
+  document.getElementById("card").style.display=
+    "block";
+}
+
+loadCard();
+
+</script>
+
+</body>
+</html>
