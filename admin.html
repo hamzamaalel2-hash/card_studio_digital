@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Digital Card Studio - Admin</title>
+<title>CARTE DIGITAL - Administration</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -11,8 +12,8 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101010;color:#f5f5f5;font-family:Arial,sans-serif;padding:20px}
-.container{max-width:950px;margin:auto}
-h1,h2{color:#d5ad55}
+.container{max-width:1100px;margin:auto}
+h1,h2,h3{color:#d5ad55}
 .card{background:#1c1c1c;border:1px solid #40351f;border-radius:14px;padding:20px;margin:18px 0}
 input,textarea,select{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #555;border-radius:8px;background:#292929;color:white;font:inherit}
 textarea{min-height:90px;resize:vertical}
@@ -20,14 +21,16 @@ input[type=checkbox],input[type=file]{width:auto}
 input[type=color]{height:48px;padding:4px;cursor:pointer}
 label{color:#d5ad55;font-size:14px}
 button{padding:11px 16px;border:0;border-radius:8px;background:#d5ad55;color:#111;font-weight:bold;cursor:pointer;margin:5px 3px}
+button:disabled{opacity:.5;cursor:not-allowed}
 button.danger{background:#a83232;color:white}
 button.secondary{background:#444;color:white}
+button.active{background:#d5ad55;color:#111}
 .client{border-bottom:1px solid #444;padding:15px 0}
 .client strong{color:#d5ad55}
 small{color:#bbb}
 #status{margin:12px 0;color:#d5ad55;white-space:pre-wrap}
 #app{display:none}
-#qrModal{display:none;position:fixed;inset:0;background:#000d;align-items:center;justify-content:center;padding:20px}
+#qrModal{display:none;position:fixed;inset:0;background:#000d;align-items:center;justify-content:center;padding:20px;z-index:10}
 #qrBox{background:white;color:#111;padding:25px;border-radius:12px;text-align:center;max-width:340px;width:100%}
 #qrcode{display:flex;justify-content:center;margin:15px}
 #qrcode img{max-width:100%}
@@ -40,11 +43,21 @@ small{color:#bbb}
 .section{border-top:1px solid #51452c;margin-top:22px;padding-top:15px}
 [hidden]{display:none!important}
 .preview-image{width:100px;height:100px;object-fit:cover;border-radius:8px;margin:10px 0;display:block}
-.entry-item{border:1px solid #51452c;border-radius:9px;padding:12px;margin:10px 0;background:#242424}
-.entry-item p{margin:7px 0;color:#ccc}
+.entry-item,.order-item{border:1px solid #51452c;border-radius:9px;padding:12px;margin:10px 0;background:#242424}
+.entry-item p,.order-item p{margin:7px 0;color:#ccc;overflow-wrap:anywhere}
+.order-date{font-size:12px;color:#aaa}
+.order-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.order-actions select{max-width:220px;margin:0}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
+.nav button{flex:1;min-width:150px;padding:14px}
+.panel{display:none}
+.panel.active{display:block}
+.service-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{display:inline-block;background:#302819;color:#e7c879;padding:5px 9px;border-radius:20px;font-size:12px}
 @media(max-width:600px){
 body{padding:10px}
 .card{padding:14px}
+.nav button{min-width:100%;margin:2px 0}
 }
 </style>
 </head>
@@ -52,18 +65,16 @@ body{padding:10px}
 <body>
 <div class="container">
 
-<h1>✦ DIGITAL CARD STUDIO</h1>
+<h1>✦ CARTE DIGITAL</h1>
+<p class="hint">Administration professionnelle — Gestion séparée des services.</p>
 
 <!-- LOGIN -->
 <div id="login" class="card">
 <h2>Connexion Admin</h2>
-
 <label>Email</label>
 <input id="loginEmail" type="email" placeholder="Votre email">
-
 <label>Mot de passe</label>
 <input id="loginPassword" type="password" placeholder="Votre mot de passe">
-
 <button onclick="loginAdmin()">Se connecter</button>
 <div id="loginStatus"></div>
 </div>
@@ -72,18 +83,74 @@ body{padding:10px}
 
 <!-- HEADER -->
 <div class="card">
-<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
-<h2>Gestion des cartes</h2>
+<div class="service-heading">
+<div>
+<h2>Tableau de bord</h2>
+<p class="hint">Choisissez le service que vous souhaitez gérer.</p>
+</div>
 <button class="secondary" onclick="logoutAdmin()">Déconnexion</button>
 </div>
 
-<button onclick="newCard()">+ Ajouter un client</button>
+<div class="nav">
+<button id="navBusiness" class="active" onclick="showPanel('business')">📇 Carte Visite Digitale</button>
+<button id="navCV" onclick="showPanel('cv')">📄 Carte CV</button>
+<button id="navOrders" onclick="showPanel('orders')">📩 Demandes / Commandes</button>
+</div>
 </div>
 
-<!-- FORM -->
-<div class="card">
+<!-- BUSINESS PANEL -->
+<div id="businessPanel" class="panel active">
 
+<div class="card">
+<div class="service-heading">
+<div>
+<h2>📇 Carte Visite Digitale</h2>
+<p class="hint">Gestion indépendante des cartes professionnelles et commerciales.</p>
+</div>
+<span class="badge">BUSINESS</span>
+</div>
+<button onclick="newCard('business')">+ Ajouter une Carte Visite</button>
+<div id="businessClients">Chargement...</div>
+</div>
+
+</div>
+
+<!-- CV PANEL -->
+<div id="cvPanel" class="panel">
+
+<div class="card">
+<div class="service-heading">
+<div>
+<h2>📄 Carte CV</h2>
+<p class="hint">Gestion indépendante des profils, formations, compétences et projets.</p>
+</div>
+<span class="badge">CV</span>
+</div>
+<button onclick="newCard('cv')">+ Ajouter une Carte CV</button>
+<div id="cvClients">Chargement...</div>
+</div>
+
+</div>
+
+<!-- ORDERS PANEL -->
+<div id="ordersPanel" class="panel">
+<div class="card">
+<div class="service-heading">
+<div>
+<h2>📩 Demandes / Commandes</h2>
+<p class="hint">Demandes reçues depuis le site web.</p>
+</div>
+<button class="secondary" onclick="loadOrders()">↻ Actualiser</button>
+</div>
+<div id="ordersList">Chargement des demandes...</div>
+</div>
+</div>
+
+<!-- EDITOR -->
+<div class="card" id="editor">
 <h2 id="formTitle">Nouvelle carte</h2>
+<p class="hint" id="editorDescription">Remplissez les informations du client.</p>
+
 <input type="hidden" id="client_id">
 
 <label>Type de carte *</label>
@@ -92,7 +159,7 @@ body{padding:10px}
 <option value="cv">CV</option>
 </select>
 
-<p class="hint">Les clients existants sans type sont automatiquement considérés comme Business Card.</p>
+<p class="hint">Les anciennes cartes de type "both" restent compatibles.</p>
 
 <label>Nom complet *</label>
 <input id="full_name" placeholder="Nom du client">
@@ -101,7 +168,7 @@ body{padding:10px}
 <input id="job_title" placeholder="Ex: Développeur web">
 
 <label>Lien personnalisé (slug) *</label>
-<input id="slug" placeholder="ex: hamza">
+<input id="slug" placeholder="ex: client">
 
 <label>Photo depuis votre ordinateur</label>
 <input id="photo_file" type="file" accept="image/*">
@@ -111,9 +178,8 @@ body{padding:10px}
 <input id="photo_url" placeholder="Lien de la photo">
 
 <!-- CONTACT -->
-<div class="section" id="sharedFields">
+<div class="section">
 <h2>📞 Coordonnées communes</h2>
-<p class="hint">Ces informations peuvent apparaître sur une Business Card ou un CV.</p>
 
 <label>Téléphone</label>
 <input id="phone" placeholder="+216 ...">
@@ -125,9 +191,9 @@ body{padding:10px}
 <input id="email" type="email" placeholder="email@example.com">
 </div>
 
-<!-- BUSINESS -->
+<!-- BUSINESS FIELDS -->
 <div class="section" id="businessFields">
-<h2>📇 Informations Business Card</h2>
+<h2>📇 Informations Carte Visite Digitale</h2>
 
 <label>Nom du commerce</label>
 <input id="business_name" placeholder="Nom de l'entreprise">
@@ -151,10 +217,9 @@ body{padding:10px}
 <input id="website" placeholder="https://...">
 </div>
 
-<!-- CV -->
+<!-- CV FIELDS -->
 <div class="section" id="cvFields">
-
-<h2>📄 Informations CV</h2>
+<h2>📄 Informations Carte CV</h2>
 
 <label>Résumé professionnel / À propos</label>
 <textarea id="professional_summary" placeholder="Présentez le profil professionnel du client..."></textarea>
@@ -163,14 +228,9 @@ body{padding:10px}
 <textarea id="experiences" placeholder="Une expérience par ligne. Exemple :
 2023–2025 | Développeur web | Société ABC | Création de sites web"></textarea>
 
-<!-- EDUCATION WITH IMAGES -->
 <div class="section">
-<h2>🎓 Formation / Études</h2>
-
-<p class="hint">
-Ajoutez les diplômes et formations avec leurs photos.
-Les images sont téléversées directement depuis votre ordinateur.
-</p>
+<h3>🎓 Formation / Études</h3>
+<p class="hint">Ajoutez les diplômes et formations avec leurs photos.</p>
 
 <label>Nom du diplôme / Formation</label>
 <input id="education_title" placeholder="Ex : Licence en informatique">
@@ -185,9 +245,7 @@ Les images sont téléversées directement depuis votre ordinateur.
 <input id="education_image_file" type="file" accept="image/jpeg,image/png,image/webp">
 
 <p class="hint">JPG, PNG ou WEBP — maximum 5 Mo.</p>
-
 <button type="button" onclick="addEducation()">+ Ajouter cette formation</button>
-
 <div id="educationList" class="hint">Aucune formation ajoutée.</div>
 </div>
 
@@ -208,13 +266,9 @@ Français — Courant"></textarea>
 <label>Portfolio externe (optionnel)</label>
 <input id="portfolio_url" placeholder="https://...">
 
-<p class="hint">Si le client possède déjà un portfolio externe, ajoutez son lien.</p>
-
-<!-- PORTFOLIO -->
 <div class="section">
-<h2>🗂️ Projets affichés dans la carte</h2>
-
-<p class="hint">Ajoutez ici les projets du client. Vous seul pouvez les gérer depuis l'administration.</p>
+<h3>🗂️ Projets affichés dans la Carte CV</h3>
+<p class="hint">Ajoutez les projets du client. Vous seul pouvez les gérer.</p>
 
 <label>Titre du projet</label>
 <input id="project_title" placeholder="Ex : Site web immobilier">
@@ -232,15 +286,12 @@ Français — Courant"></textarea>
 <input id="project_image_file" type="file" accept="image/*">
 
 <button type="button" onclick="addPortfolioProject()">+ Ajouter ce projet</button>
-
 <div id="portfolioProjectsList" class="hint">Aucun projet ajouté.</div>
 </div>
 
 <label>Lien public du CV PDF</label>
 <input id="cv_pdf_url" placeholder="https://.../mon-cv.pdf">
-
 <p class="hint">Le lien PDF doit être public.</p>
-
 </div>
 
 <!-- COLORS -->
@@ -250,47 +301,38 @@ Français — Courant"></textarea>
 </div>
 
 <div class="color-grid">
-
 <div class="color-item">
 <label>1. Arrière-plan</label>
 <input type="color" id="background_color" value="#050505">
 </div>
-
 <div class="color-item">
 <label>2. Carte</label>
 <input type="color" id="card_color" value="#101010">
 </div>
-
 <div class="color-item">
 <label>3. Cadre</label>
 <input type="color" id="border_color" value="#D4AF37">
 </div>
-
 <div class="color-item">
 <label>4. Boutons</label>
 <input type="color" id="button_color" value="#202020">
 </div>
-
 <div class="color-item">
 <label>5. Texte</label>
 <input type="color" id="text_color" value="#FFFFFF">
 </div>
-
 <div class="color-item">
 <label>6. Titres</label>
 <input type="color" id="title_color" value="#F1D477">
 </div>
-
 <div class="color-item">
 <label>7. Détails et icônes</label>
 <input type="color" id="accent_color" value="#D4AF37">
 </div>
-
 <div class="color-item">
 <label>8. Texte des boutons</label>
 <input type="color" id="button_text_color" value="#E9CD75">
 </div>
-
 </div>
 
 <button class="secondary" onclick="resetColors()">↺ Couleurs par défaut</button>
@@ -301,16 +343,9 @@ Publier la carte
 </label>
 
 <button onclick="saveClient()">Enregistrer la carte</button>
-<button class="secondary" onclick="newCard()">Nouveau</button>
+<button class="secondary" onclick="cancelEditor()">Annuler</button>
 
 <div id="status"></div>
-
-</div>
-
-<!-- CLIENTS -->
-<div class="card">
-<h2>Mes clients</h2>
-<div id="clientsList">Chargement...</div>
 </div>
 
 </div>
@@ -330,7 +365,6 @@ Publier la carte
 <script>
 const SUPABASE_URL="https://qgrrgvqeveqcusvzaump.supabase.co";
 const SUPABASE_KEY="sb_publishable_MZaIjhV4gLUkOV4E9iZb0w_Y12deY0J";
-
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 const fields=[
@@ -366,19 +400,37 @@ let currentQR="";
 let portfolioProjects=[];
 let portfolioTouched=false;
 let educationEntries=[];
+let editorType="business";
 
-function el(id){
-return document.getElementById(id);
-}
+function el(id){return document.getElementById(id)}
 
 function setStatus(message){
 el("status").textContent=message;
 }
 
+function showPanel(panel){
+document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+
+if(panel==="business"){
+el("businessPanel").classList.add("active");
+el("navBusiness").classList.add("active");
+}
+if(panel==="cv"){
+el("cvPanel").classList.add("active");
+el("navCV").classList.add("active");
+}
+if(panel==="orders"){
+el("ordersPanel").classList.add("active");
+el("navOrders").classList.add("active");
+}
+
+cancelEditor(false);
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
 function resetColors(){
-colorFields.forEach(f=>{
-el(f).value=defaultColors[f];
-});
+colorFields.forEach(f=>el(f).value=defaultColors[f]);
 }
 
 function ensureLegacyBothOption(allowBoth){
@@ -408,16 +460,11 @@ return value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
 
 function arrayToLines(value){
 if(!Array.isArray(value))return value||"";
-
 return value.map(item=>{
 if(typeof item==="string")return item;
-
 if(item&&typeof item==="object"){
-return Object.entries(item)
-.map(([k,v])=>k+": "+v)
-.join(" | ");
+return Object.entries(item).map(([k,v])=>k+": "+v).join(" | ");
 }
-
 return String(item);
 }).join("\n");
 }
@@ -426,17 +473,14 @@ return String(item);
 
 async function loginAdmin(){
 el("loginStatus").textContent="Connexion...";
-
 const {error}=await db.auth.signInWithPassword({
 email:el("loginEmail").value.trim(),
 password:el("loginPassword").value
 });
-
 if(error){
 el("loginStatus").textContent="Erreur : "+error.message;
 return;
 }
-
 await showApp();
 }
 
@@ -449,24 +493,32 @@ el("login").style.display="block";
 async function showApp(){
 el("login").style.display="none";
 el("app").style.display="block";
-await loadClients();
+await Promise.all([loadClients(),loadOrders()]);
 }
 
-/* NEW CARD */
+/* EDITOR */
 
-function newCard(){
+function openEditor(){
+el("editor").style.display="block";
+el("editor").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function cancelEditor(scroll=true){
+el("editor").style.display="none";
+if(scroll)window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function newCard(type){
+editorType=type||"business";
 ensureLegacyBothOption(false);
+
 el("client_id").value="";
+[...fields,...cvTextFields].forEach(f=>el(f).value="");
 
-[...fields,...cvTextFields].forEach(f=>{
-el(f).value="";
-});
-
-el("card_type").value="business";
+el("card_type").value=editorType;
 updateCardTypeFields();
 
 el("photo_file").value="";
-
 el("project_title").value="";
 el("project_description").value="";
 el("project_url").value="";
@@ -486,13 +538,14 @@ el("education_year").value="";
 el("education_image_file").value="";
 
 el("is_published").checked=true;
-
-el("formTitle").textContent="Nouvelle carte";
+el("formTitle").textContent=editorType==="cv"?"Nouvelle Carte CV":"Nouvelle Carte Visite";
+el("editorDescription").textContent=editorType==="cv"
+?"Gestion du profil professionnel et du CV."
+:"Gestion de la carte professionnelle.";
 
 resetColors();
 setStatus("");
-
-window.scrollTo({top:0,behavior:"smooth"});
+openEditor();
 }
 
 /* EDUCATION */
@@ -500,27 +553,18 @@ window.scrollTo({top:0,behavior:"smooth"});
 function renderEducation(){
 const box=el("educationList");
 box.innerHTML="";
-
 if(!educationEntries.length){
 box.textContent="Aucune formation ajoutée.";
 return;
 }
-
 educationEntries.forEach((item,index)=>{
 const div=document.createElement("div");
 div.className="entry-item";
-
 const title=document.createElement("strong");
 title.textContent=item.title||"Formation";
-
 const details=document.createElement("p");
-details.textContent=[
-item.institution,
-item.year
-].filter(Boolean).join(" | ");
-
+details.textContent=[item.institution,item.year].filter(Boolean).join(" | ");
 div.append(title,details);
-
 if(item.image_url){
 const img=document.createElement("img");
 img.src=item.image_url;
@@ -528,18 +572,15 @@ img.alt=item.title||"Diplôme";
 img.className="preview-image";
 div.appendChild(img);
 }
-
 const remove=document.createElement("button");
 remove.type="button";
 remove.className="danger";
 remove.textContent="Supprimer";
-
 remove.onclick=()=>{
 educationEntries.splice(index,1);
 renderEducation();
 setStatus("Formation supprimée de la liste. Enregistrez la carte pour confirmer.");
 };
-
 div.appendChild(remove);
 box.appendChild(div);
 });
@@ -552,61 +593,31 @@ const institution=el("education_institution").value.trim();
 const year=el("education_year").value.trim();
 const file=el("education_image_file").files[0];
 
-if(!title){
-setStatus("Veuillez saisir le nom de la formation.");
-return;
-}
-
-if(!file){
-setStatus("Veuillez sélectionner une image du diplôme.");
-return;
-}
-
+if(!title){setStatus("Veuillez saisir le nom de la formation.");return}
+if(!file){setStatus("Veuillez sélectionner une image du diplôme.");return}
 if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
 throw new Error("Formats acceptés : JPG, PNG et WEBP.");
 }
-
-if(file.size>5*1024*1024){
-throw new Error("L'image ne doit pas dépasser 5 Mo.");
-}
+if(file.size>5*1024*1024)throw new Error("L'image ne doit pas dépasser 5 Mo.");
 
 setStatus("Téléchargement de la photo du diplôme...");
-
-const ext=file.type==="image/png"?"png":
-file.type==="image/webp"?"webp":"jpg";
-
+const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
 const path="education/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
 
-const {error}=await db.storage
-.from("education-certificates")
-.upload(path,file,{
-contentType:file.type,
-cacheControl:"3600",
-upsert:false
+const {error}=await db.storage.from("education-certificates").upload(path,file,{
+contentType:file.type,cacheControl:"3600",upsert:false
 });
-
 if(error)throw error;
 
-const image_url=db.storage
-.from("education-certificates")
-.getPublicUrl(path).data.publicUrl;
+const image_url=db.storage.from("education-certificates").getPublicUrl(path).data.publicUrl;
 
-educationEntries.push({
-title:title,
-institution:institution,
-year:year,
-image_url:image_url
-});
-
+educationEntries.push({title,institution,year,image_url});
 el("education_title").value="";
 el("education_institution").value="";
 el("education_year").value="";
 el("education_image_file").value="";
-
 renderEducation();
-
 setStatus("Formation ajoutée. Cliquez ensuite sur Enregistrer la carte.");
-
 }catch(error){
 setStatus("Erreur formation : "+(error.message||String(error)));
 }
@@ -617,27 +628,20 @@ setStatus("Erreur formation : "+(error.message||String(error)));
 function renderPortfolioProjects(){
 const box=el("portfolioProjectsList");
 box.innerHTML="";
-
 if(!portfolioProjects.length){
 box.textContent="Aucun projet ajouté.";
 return;
 }
-
 portfolioProjects.forEach((project,index)=>{
 const item=document.createElement("div");
 item.className="entry-item";
-
 const title=document.createElement("strong");
 title.textContent=project.title||"Projet sans titre";
-
 const desc=document.createElement("p");
 desc.textContent=project.description||"";
-
 const meta=document.createElement("small");
 meta.textContent=[project.url,project.image_url].filter(Boolean).join(" | ");
-
 item.append(title,desc,meta);
-
 if(project.image_url){
 const img=document.createElement("img");
 img.src=project.image_url;
@@ -645,18 +649,15 @@ img.alt=project.title||"Projet";
 img.className="preview-image";
 item.appendChild(img);
 }
-
 const remove=document.createElement("button");
 remove.type="button";
 remove.className="danger";
 remove.textContent="Supprimer";
-
 remove.onclick=()=>{
 portfolioProjects.splice(index,1);
 portfolioTouched=true;
 renderPortfolioProjects();
 };
-
 item.appendChild(remove);
 box.appendChild(item);
 });
@@ -665,63 +666,40 @@ box.appendChild(item);
 async function addPortfolioProject(){
 try{
 const title=el("project_title").value.trim();
-
-if(!title){
-setStatus("Ajoutez au minimum le titre du projet.");
-return;
-}
+if(!title){setStatus("Ajoutez au minimum le titre du projet.");return}
 
 const project={
-title:title,
+title,
 description:el("project_description").value.trim(),
 url:el("project_url").value.trim(),
 image_url:el("project_image_url").value.trim()
 };
 
 const file=el("project_image_file").files[0];
-
 if(file){
-if(!file.type.startsWith("image/")){
-throw new Error("Veuillez choisir une image valide.");
-}
+if(!file.type.startsWith("image/"))throw new Error("Veuillez choisir une image valide.");
+if(file.size>5*1024*1024)throw new Error("L'image du projet ne doit pas dépasser 5 Mo.");
 
-if(file.size>5*1024*1024){
-throw new Error("L'image du projet ne doit pas dépasser 5 Mo.");
-}
-
-const ext=(file.name.split(".").pop()||"jpg")
-.toLowerCase().replace(/[^a-z0-9]/g,"");
-
+const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
 const path="portfolio/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
 
-const {error}=await db.storage
-.from("portfolio-projects")
-.upload(path,file,{
-contentType:file.type,
-cacheControl:"3600",
-upsert:false
+const {error}=await db.storage.from("portfolio-projects").upload(path,file,{
+contentType:file.type,cacheControl:"3600",upsert:false
 });
-
 if(error)throw error;
 
-project.image_url=db.storage
-.from("portfolio-projects")
-.getPublicUrl(path).data.publicUrl;
+project.image_url=db.storage.from("portfolio-projects").getPublicUrl(path).data.publicUrl;
 }
 
 portfolioProjects.push(project);
 portfolioTouched=true;
-
 el("project_title").value="";
 el("project_description").value="";
 el("project_url").value="";
 el("project_image_url").value="";
 el("project_image_file").value="";
-
 renderPortfolioProjects();
-
 setStatus("Projet ajouté. N'oubliez pas d'enregistrer la carte.");
-
 }catch(error){
 setStatus("Erreur projet : "+error.message);
 }
@@ -731,36 +709,19 @@ setStatus("Erreur projet : "+error.message);
 
 async function uploadPhoto(file,slug){
 if(!file)return null;
+if(!file.type.startsWith("image/"))throw new Error("Veuillez choisir une image.");
+if(file.size>5*1024*1024)throw new Error("La photo ne doit pas dépasser 5 Mo.");
 
-if(!file.type.startsWith("image/")){
-throw new Error("Veuillez choisir une image.");
-}
-
-if(file.size>5*1024*1024){
-throw new Error("La photo ne doit pas dépasser 5 Mo.");
-}
-
-const extension=(file.name.split(".").pop()||"jpg")
-.toLowerCase().replace(/[^a-z0-9]/g,"");
-
-const safeSlug=(slug||"client")
-.toLowerCase().replace(/[^a-z0-9-]/g,"-");
-
+const extension=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
+const safeSlug=(slug||"client").toLowerCase().replace(/[^a-z0-9-]/g,"-");
 const path=safeSlug+"/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+extension;
 
-const {error}=await db.storage
-.from("client-photos")
-.upload(path,file,{
-contentType:file.type,
-cacheControl:"3600",
-upsert:false
+const {error}=await db.storage.from("client-photos").upload(path,file,{
+contentType:file.type,cacheControl:"3600",upsert:false
 });
-
 if(error)throw error;
 
-return db.storage
-.from("client-photos")
-.getPublicUrl(path).data.publicUrl;
+return db.storage.from("client-photos").getPublicUrl(path).data.publicUrl;
 }
 
 /* SAVE CLIENT */
@@ -768,7 +729,6 @@ return db.storage
 async function saveClient(){
 try{
 setStatus("Vérification des données...");
-
 const id=el("client_id").value;
 const enteredSlug=el("slug").value.trim();
 
@@ -778,56 +738,35 @@ return;
 }
 
 let existing=null;
-
 if(id){
-const found=await db.from("clients")
-.select("id,slug,photo_url")
-.eq("id",id)
-.single();
-
+const found=await db.from("clients").select("id,slug,photo_url").eq("id",id).single();
 if(found.error)throw found.error;
-
 existing=found.data;
 
 if(enteredSlug!==existing.slug){
-setStatus("Le lien (slug) d'une carte existante ne peut pas être modifié ici, afin de préserver son lien NFC/QR.");
+setStatus("Le lien (slug) d'une carte existante ne peut pas être modifié afin de préserver son lien NFC/QR.");
 el("slug").value=existing.slug;
 return;
 }
 }
 
 const record={};
-
-fields.filter(f=>f!=="slug").forEach(f=>{
-record[f]=el(f).value.trim();
-});
-
-colorFields.forEach(f=>{
-record[f]=el(f).value||defaultColors[f];
-});
+fields.filter(f=>f!=="slug").forEach(f=>record[f]=el(f).value.trim());
+colorFields.forEach(f=>record[f]=el(f).value||defaultColors[f]);
 
 record.card_type=el("card_type").value;
 record.is_published=el("is_published").checked;
-
 record.professional_summary=el("professional_summary").value.trim();
 record.linkedin_url=el("linkedin_url").value.trim();
 record.portfolio_url=el("portfolio_url").value.trim();
 record.cv_pdf_url=el("cv_pdf_url").value.trim();
 
-arrayFields.forEach(f=>{
-record[f]=linesToArray(el(f).value);
-});
-
-/* EDUCATION */
+arrayFields.forEach(f=>record[f]=linesToArray(el(f).value));
 record.education=educationEntries;
 
-/* PORTFOLIO */
-if(portfolioTouched){
-record.portfolio_projects=portfolioProjects;
-}
+if(portfolioTouched)record.portfolio_projects=portfolioProjects;
 
 const file=el("photo_file").files[0];
-
 if(file){
 setStatus("Téléchargement de la photo...");
 record.photo_url=await uploadPhoto(file,existing?.slug||enteredSlug);
@@ -836,48 +775,27 @@ record.photo_url=el("photo_url").value.trim();
 }
 
 setStatus("Sauvegarde de la carte...");
-
 const result=id
 ?await db.from("clients").update(record).eq("id",id)
-:await db.from("clients").insert([{
-...record,
-slug:enteredSlug
-}]);
+:await db.from("clients").insert([{...record,slug:enteredSlug}]);
 
 if(result.error)throw result.error;
 
+const savedType=record.card_type;
 setStatus("Carte enregistrée avec succès !");
-
-newCard();
 await loadClients();
+newCard(savedType);
+cancelEditor(false);
+showPanel(savedType==="cv"?"cv":"business");
 
 }catch(error){
 setStatus("Erreur : "+(error.message||String(error)));
 }
 }
 
-/* LOAD CLIENTS */
+/* LOAD CLIENTS — SEPARATE LISTS */
 
-async function loadClients(){
-el("clientsList").textContent="Chargement...";
-
-const {data,error}=await db.from("clients")
-.select("*")
-.order("created_at",{ascending:false});
-
-if(error){
-el("clientsList").textContent="Erreur : "+error.message;
-return;
-}
-
-if(!data||!data.length){
-el("clientsList").textContent="Aucun client pour le moment.";
-return;
-}
-
-el("clientsList").innerHTML="";
-
-data.forEach(client=>{
+function makeClientItem(client){
 const url=window.location.origin+
 window.location.pathname.replace("admin.html","")+
 "?id="+encodeURIComponent(client.slug);
@@ -890,24 +808,17 @@ title.textContent=client.full_name||"Sans nom";
 
 const details=document.createElement("div");
 const small=document.createElement("small");
-
-const type=client.card_type||"business";
-
 small.textContent=" — "+(client.business_name||"")+
-" | Type : "+type.toUpperCase()+
 " | "+(client.is_published?"Publié":"Non publié");
-
 details.appendChild(small);
 
 const link=document.createElement("p");
 const anchor=document.createElement("a");
-
 anchor.href=url;
 anchor.target="_blank";
 anchor.rel="noopener";
 anchor.textContent="Ouvrir la fiche";
 anchor.style.color="#d5ad55";
-
 link.appendChild(anchor);
 
 const edit=document.createElement("button");
@@ -921,7 +832,6 @@ qr.onclick=()=>showQR(url);
 const copy=document.createElement("button");
 copy.className="secondary";
 copy.textContent="Copier lien NFC";
-
 copy.onclick=()=>{
 navigator.clipboard.writeText(url)
 .then(()=>alert("Lien copié !"))
@@ -934,31 +844,48 @@ del.className="danger";
 del.onclick=()=>deleteClient(client.id);
 
 div.append(title,details,link,edit,qr,copy,del);
+return div;
+}
 
-el("clientsList").appendChild(div);
-});
+async function loadClients(){
+el("businessClients").textContent="Chargement...";
+el("cvClients").textContent="Chargement...";
+
+const {data,error}=await db.from("clients")
+.select("*")
+.order("created_at",{ascending:false});
+
+if(error){
+el("businessClients").textContent="Erreur : "+error.message;
+el("cvClients").textContent="Erreur : "+error.message;
+return;
+}
+
+const business=data.filter(c=>!c.card_type||c.card_type==="business"||c.card_type==="both");
+const cvs=data.filter(c=>c.card_type==="cv"||c.card_type==="both");
+
+el("businessClients").innerHTML="";
+el("cvClients").innerHTML="";
+
+if(!business.length)el("businessClients").textContent="Aucune Carte Visite pour le moment.";
+if(!cvs.length)el("cvClients").textContent="Aucune Carte CV pour le moment.";
+
+business.forEach(client=>el("businessClients").appendChild(makeClientItem(client)));
+cvs.forEach(client=>el("cvClients").appendChild(makeClientItem(client)));
 }
 
 /* EDIT CLIENT */
 
 async function editClient(client){
 setStatus("Chargement des données du client...");
+const {data,error}=await db.from("clients").select("*").eq("id",client.id).single();
 
-const {data,error}=await db.from("clients")
-.select("*")
-.eq("id",client.id)
-.single();
+if(error){setStatus("Erreur : "+error.message);return}
 
-if(error){
-setStatus("Erreur : "+error.message);
-return;
-}
-
+editorType=data.card_type==="cv"?"cv":"business";
 el("client_id").value=data.id;
 
-fields.forEach(f=>{
-el(f).value=data[f]??"";
-});
+fields.forEach(f=>el(f).value=data[f]??"");
 
 ensureLegacyBothOption(data.card_type==="both");
 el("card_type").value=data.card_type||"business";
@@ -969,11 +896,7 @@ el("linkedin_url").value=data.linkedin_url||"";
 el("portfolio_url").value=data.portfolio_url||"";
 el("cv_pdf_url").value=data.cv_pdf_url||"";
 
-/* PORTFOLIO */
-portfolioProjects=Array.isArray(data.portfolio_projects)
-?data.portfolio_projects.map(p=>({...p}))
-:[ ];
-
+portfolioProjects=Array.isArray(data.portfolio_projects)?data.portfolio_projects.map(p=>({...p})):[];
 portfolioTouched=false;
 renderPortfolioProjects();
 
@@ -983,26 +906,15 @@ el("project_url").value="";
 el("project_image_url").value="";
 el("project_image_file").value="";
 
-/* EDUCATION: KEEP OLD TEXT ENTRIES */
-educationEntries=Array.isArray(data.education)
-?data.education.map(item=>{
-if(typeof item==="string"){
-return {
-title:item,
-institution:"",
-year:"",
-image_url:""
-};
-}
-
+educationEntries=Array.isArray(data.education)?data.education.map(item=>{
+if(typeof item==="string")return {title:item,institution:"",year:"",image_url:""};
 return {
 title:item.title||"",
 institution:item.institution||"",
 year:item.year||"",
 image_url:item.image_url||""
 };
-})
-:[ ];
+}):[];
 
 renderEducation();
 
@@ -1011,47 +923,134 @@ el("education_institution").value="";
 el("education_year").value="";
 el("education_image_file").value="";
 
-/* OTHER ARRAYS */
-arrayFields.forEach(f=>{
-el(f).value=arrayToLines(data[f]);
-});
+arrayFields.forEach(f=>el(f).value=arrayToLines(data[f]));
 
-/* COLORS */
 colorFields.forEach(f=>{
 const v=data[f];
-
-el(f).value=(
-typeof v==="string"&&
-/^#[0-9a-fA-F]{6}$/.test(v)
-)?v:defaultColors[f];
+el(f).value=typeof v==="string"&&/^#[0-9a-fA-F]{6}$/.test(v)?v:defaultColors[f];
 });
 
 el("photo_file").value="";
 el("is_published").checked=!!data.is_published;
-
-el("formTitle").textContent="Modifier la carte";
-
+el("formTitle").textContent="Modifier : "+(data.full_name||"Carte");
+el("editorDescription").textContent="Modification de la carte existante.";
 setStatus("Vous modifiez : "+data.full_name);
 
-window.scrollTo({top:0,behavior:"smooth"});
+openEditor();
 }
 
 /* DELETE CLIENT */
 
 async function deleteClient(id){
 if(!confirm("Voulez-vous vraiment supprimer cette carte ?"))return;
-
-const {error}=await db.from("clients")
-.delete()
-.eq("id",id);
-
-if(error){
-alert("Erreur : "+error.message);
-return;
-}
-
+const {error}=await db.from("clients").delete().eq("id",id);
+if(error){alert("Erreur : "+error.message);return}
 alert("Carte supprimée.");
 await loadClients();
+}
+
+/* ORDERS */
+
+const orderStatuses={
+new:"Nouveau",
+contacted:"Contacté",
+in_progress:"En cours",
+completed:"Terminé",
+cancelled:"Annulé"
+};
+
+async function loadOrders(){
+const box=el("ordersList");
+box.textContent="Chargement des demandes...";
+
+const {data,error}=await db.from("service_orders")
+.select("*").order("created_at",{ascending:false});
+
+if(error){box.textContent="Erreur : "+error.message;return}
+if(!data||!data.length){box.textContent="Aucune demande pour le moment.";return}
+
+box.innerHTML="";
+
+data.forEach(order=>{
+const item=document.createElement("div");
+item.className="order-item";
+
+const title=document.createElement("strong");
+title.textContent=order.service_type==="cv"?"📄 Demande Carte CV":"📇 Demande Carte Visite Digitale";
+
+const name=document.createElement("p");
+name.textContent="Nom : "+(order.full_name||"—");
+
+const phone=document.createElement("p");
+phone.textContent="Téléphone : "+(order.phone||"—");
+
+const email=document.createElement("p");
+email.textContent="Email : "+(order.email||"—");
+
+const company=document.createElement("p");
+company.textContent="Entreprise : "+(order.company||"—");
+
+const date=document.createElement("div");
+date.className="order-date";
+date.textContent="Date : "+(order.created_at?new Date(order.created_at).toLocaleString("fr-TN"):"—");
+
+const status=document.createElement("p");
+status.textContent="État : "+(orderStatuses[order.status]||order.status);
+
+const actions=document.createElement("div");
+actions.className="order-actions";
+
+const select=document.createElement("select");
+Object.entries(orderStatuses).forEach(([value,label])=>{
+const option=document.createElement("option");
+option.value=value;
+option.textContent=label;
+select.appendChild(option);
+});
+select.value=order.status||"new";
+
+select.onchange=async()=>{
+const old=order.status||"new";
+select.disabled=true;
+const {error}=await db.from("service_orders").update({status:select.value}).eq("id",order.id);
+select.disabled=false;
+if(error){alert("Erreur : "+error.message);select.value=old;return}
+order.status=select.value;
+status.textContent="État : "+orderStatuses[order.status];
+};
+
+const whatsapp=document.createElement("button");
+whatsapp.textContent="WhatsApp";
+whatsapp.onclick=()=>{
+const number=(order.phone||"").replace(/\D/g,"");
+if(!number){alert("Aucun numéro disponible.");return}
+window.open("https://wa.me/"+number,"_blank","noopener");
+};
+
+const remove=document.createElement("button");
+remove.textContent="Supprimer";
+remove.className="danger";
+remove.onclick=async()=>{
+if(!confirm("Voulez-vous vraiment supprimer cette demande ?"))return;
+remove.disabled=true;
+const {error}=await db.from("service_orders").delete().eq("id",order.id);
+if(error){alert("Erreur : "+error.message);remove.disabled=false;return}
+item.remove();
+if(!box.querySelector(".order-item"))box.textContent="Aucune demande pour le moment.";
+};
+
+actions.append(select,whatsapp,remove);
+item.append(title,name,phone,email,company,date,status);
+
+if(order.message){
+const msg=document.createElement("p");
+msg.textContent="Message : "+order.message;
+item.appendChild(msg);
+}
+
+item.appendChild(actions);
+box.appendChild(item);
+});
 }
 
 /* QR CODE */
@@ -1060,30 +1059,18 @@ function showQR(url){
 currentQR=url;
 el("qrcode").innerHTML="";
 el("qrLink").textContent=url;
-
 new QRCode(el("qrcode"),{
-text:url,
-width:220,
-height:220,
+text:url,width:220,height:220,
 correctLevel:QRCode.CorrectLevel.H
 });
-
 el("qrModal").style.display="flex";
 }
 
 function downloadQR(){
 const img=el("qrcode").querySelector("img");
 const canvas=el("qrcode").querySelector("canvas");
-
-const dataUrl=img&&img.src
-?img.src
-:canvas?canvas.toDataURL("image/png"):"";
-
-if(!dataUrl){
-alert("QR Code non disponible.");
-return;
-}
-
+const dataUrl=img&&img.src?img.src:canvas?canvas.toDataURL("image/png"):"";
+if(!dataUrl){alert("QR Code non disponible.");return}
 const a=document.createElement("a");
 a.href=dataUrl;
 a.download="QR-Code.png";
@@ -1097,16 +1084,14 @@ el("qrModal").style.display="none";
 /* INIT */
 
 updateCardTypeFields();
+cancelEditor(false);
 
 db.auth.getSession().then(({data,error})=>{
 if(error){
 el("loginStatus").textContent=error.message;
 return;
 }
-
-if(data.session){
-showApp();
-}
+if(data.session)showApp();
 });
 </script>
 
