@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#080808">
 <meta name="description" content="CARTE DIGITAL — cartes professionnelles digitales et CV digitaux modernes.">
 <title>CARTE DIGITAL | Votre identité professionnelle, autrement</title>
+
 <style>
 :root{
   --bg:#080808;--panel:#111;--panel2:#151515;--gold:#D4AF37;
@@ -19,46 +20,107 @@ body{background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;
 a{color:inherit;text-decoration:none}
 button,a{-webkit-tap-highlight-color:transparent}
 .container{width:min(var(--max),calc(100% - 40px));margin:auto}
-header{position:sticky;top:0;z-index:20;background:rgba(8,8,8,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(212,175,55,.16)}
-.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(8,8,8,.88);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(212,175,55,.16)
+}
+.nav{
+  min-height:78px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px
+}
 .logo{font-size:20px;font-weight:900;letter-spacing:2px;color:var(--gold2)}
 .logo span{color:#fff}
 .nav-links{display:flex;align-items:center;gap:28px;color:#d8d2c5;font-size:13px}
 .nav-links a:hover{color:var(--gold2)}
-.nav-cta{border:1px solid var(--gold);padding:10px 17px;border-radius:30px;color:var(--gold2);font-size:12px;font-weight:800;letter-spacing:.5px}
-.menu-toggle{display:none;background:none;border:1px solid var(--line);color:var(--gold2);border-radius:10px;padding:8px 12px;font-size:20px}
-.hero{position:relative;overflow:hidden;padding:105px 0 90px;background:radial-gradient(ellipse at 50% 0%,rgba(212,175,55,.13),transparent 55%)}
-.hero:after{content:"";position:absolute;width:480px;height:480px;border:1px solid rgba(212,175,55,.09);border-radius:50%;top:-280px;right:-120px;box-shadow:0 0 0 45px rgba(212,175,55,.018),0 0 0 90px rgba(212,175,55,.012);pointer-events:none}
+.nav-cta{
+  border:1px solid var(--gold);padding:10px 17px;
+  border-radius:30px;color:var(--gold2);
+  font-size:12px;font-weight:800;letter-spacing:.5px
+}
+.menu-toggle{
+  display:none;background:none;border:1px solid var(--line);
+  color:var(--gold2);border-radius:10px;padding:8px 12px;font-size:20px
+}
+
+.hero{
+  position:relative;overflow:hidden;padding:105px 0 90px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(212,175,55,.13),transparent 55%)
+}
+.hero:after{
+  content:"";position:absolute;width:480px;height:480px;
+  border:1px solid rgba(212,175,55,.09);border-radius:50%;
+  top:-280px;right:-120px;
+  box-shadow:0 0 0 45px rgba(212,175,55,.018),0 0 0 90px rgba(212,175,55,.012);
+  pointer-events:none
+}
 .hero-inner{position:relative;z-index:1;max-width:850px;margin:auto;text-align:center}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold2);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;color:var(--gold2);
+  font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase
+}
 .eyebrow:before,.eyebrow:after{content:"";width:28px;height:1px;background:var(--gold)}
 h1{font-size:clamp(38px,7vw,76px);line-height:1.08;letter-spacing:-2px;margin:25px 0 22px;font-weight:900}
 h1 span{color:var(--gold2)}
 .hero p{max-width:650px;margin:0 auto;color:#bcb6aa;font-size:clamp(15px,2vw,18px)}
 .hero-actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin-top:34px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 23px;border-radius:8px;font-size:12px;font-weight:900;letter-spacing:.8px;transition:.22s}
-.btn-primary{background:linear-gradient(135deg,#f1d477,#bd9224);color:#17130a;box-shadow:0 8px 28px rgba(212,175,55,.14)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:50px;padding:0 23px;border-radius:8px;
+  font-size:12px;font-weight:900;letter-spacing:.8px;transition:.22s
+}
+.btn-primary{
+  background:linear-gradient(135deg,#f1d477,#bd9224);
+  color:#17130a;box-shadow:0 8px 28px rgba(212,175,55,.14)
+}
 .btn-outline{border:1px solid rgba(212,175,55,.55);color:var(--gold2);background:rgba(255,255,255,.02)}
 .btn:hover{transform:translateY(-3px);filter:brightness(1.08)}
-.trust-line{margin-top:58px;display:flex;justify-content:center;gap:32px;flex-wrap:wrap;color:#8e887d;font-size:11px;letter-spacing:1px}
+.trust-line{
+  margin-top:58px;display:flex;justify-content:center;
+  gap:32px;flex-wrap:wrap;color:#8e887d;font-size:11px;letter-spacing:1px
+}
 .trust-line span:before{content:"✦";color:var(--gold);margin-right:8px}
+
 .section{padding:88px 0}
 .section-head{text-align:center;max-width:680px;margin:0 auto 42px}
 .kicker{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:3px;text-transform:uppercase}
 h2{font-size:clamp(28px,4vw,43px);line-height:1.15;margin:13px 0;color:var(--white)}
 .section-head p{color:var(--muted);font-size:15px}
 .services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.service{position:relative;overflow:hidden;min-height:390px;padding:34px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#171717,#0d0d0d 70%);display:flex;flex-direction:column;align-items:flex-start;transition:.25s}
-.service:hover{transform:translateY(-5px);border-color:rgba(241,212,119,.7);box-shadow:0 18px 55px rgba(0,0,0,.3)}
-.service:after{content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(212,175,55,.12);border-radius:50%;right:-105px;top:-105px;box-shadow:0 0 0 28px rgba(212,175,55,.025),0 0 0 56px rgba(212,175,55,.018)}
-.service-icon{width:58px;height:58px;border:1px solid rgba(212,175,55,.45);border-radius:15px;display:grid;place-items:center;color:var(--gold2);font-size:26px;background:rgba(212,175,55,.06)}
+.service{
+  position:relative;overflow:hidden;min-height:390px;padding:34px;
+  border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(145deg,#171717,#0d0d0d 70%);
+  display:flex;flex-direction:column;align-items:flex-start;transition:.25s
+}
+.service:hover{
+  transform:translateY(-5px);border-color:rgba(241,212,119,.7);
+  box-shadow:0 18px 55px rgba(0,0,0,.3)
+}
+.service:after{
+  content:"";position:absolute;width:230px;height:230px;
+  border:1px solid rgba(212,175,55,.12);border-radius:50%;
+  right:-105px;top:-105px;
+  box-shadow:0 0 0 28px rgba(212,175,55,.025),0 0 0 56px rgba(212,175,55,.018)
+}
+.service-icon{
+  width:58px;height:58px;border:1px solid rgba(212,175,55,.45);
+  border-radius:15px;display:grid;place-items:center;
+  color:var(--gold2);font-size:26px;background:rgba(212,175,55,.06)
+}
 .service-tag{margin-top:28px;color:var(--gold);font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
 .service h3{font-size:27px;line-height:1.2;margin:9px 0 13px;max-width:400px}
 .service p{color:#aaa397;font-size:14px;max-width:440px}
 .features{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 28px}
 .features span{font-size:11px;color:#d5cdbd;border:1px solid rgba(255,255,255,.1);border-radius:30px;padding:6px 10px}
 .service .btn{margin-top:auto}
-.process{background:#0e0e0e;border-top:1px solid rgba(212,175,55,.12);border-bottom:1px solid rgba(212,175,55,.12)}
+
+.process{
+  background:#0e0e0e;border-top:1px solid rgba(212,175,55,.12);
+  border-bottom:1px solid rgba(212,175,55,.12)
+}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
 .step{padding:25px 22px;border-left:1px solid var(--line)}
 .step-number{color:var(--gold);font-size:12px;font-weight:900;letter-spacing:2px}
@@ -66,23 +128,70 @@ h2{font-size:clamp(28px,4vw,43px);line-height:1.15;margin:13px 0;color:var(--whi
 .step p{color:var(--muted);font-size:13px}
 .about{text-align:center;max-width:760px;margin:auto}
 .about p{color:var(--muted);font-size:15px}
-.contact-panel{border:1px solid var(--line);border-radius:18px;padding:42px 25px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(212,175,55,.10),transparent 70%),#111}
-.contact-panel p{color:var(--muted);margin:8px auto 24px;max-width:560px;font-size:14px}
-footer{padding:28px 0;border-top:1px solid rgba(212,175,55,.15);color:#817b70;font-size:11px}
-.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-footer strong{color:var(--gold2);letter-spacing:2px}
-@media(max-width:760px){
- .nav{min-height:68px}.menu-toggle{display:block}
- .nav-links{display:none;position:absolute;top:68px;left:0;right:0;padding:18px 22px 22px;background:#0b0b0b;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:16px}
- .nav-links.open{display:flex}.nav-cta{text-align:center}
- .hero{padding:78px 0 65px}.trust-line{gap:13px 22px;margin-top:42px}
- .section{padding:65px 0}.services{grid-template-columns:1fr}.service{min-height:350px;padding:27px}
- .steps{grid-template-columns:1fr;gap:12px}.step{padding:18px 20px}
+.contact-panel{
+  border:1px solid var(--line);border-radius:18px;padding:42px 25px;
+  text-align:center;
+  background:radial-gradient(ellipse at 50% 0%,rgba(212,175,55,.10),transparent 70%),#111
 }
-@media(max-width:420px){.container{width:calc(100% - 28px)}h1{letter-spacing:-1.3px}.hero-actions .btn{width:100%}.service h3{font-size:24px}}
+.contact-panel p{color:var(--muted);margin:8px auto 24px;max-width:560px;font-size:14px}
+
+footer{
+  padding:28px 0;border-top:1px solid rgba(212,175,55,.15);
+  color:#817b70;font-size:11px
+}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+footer strong{color:var(--gold2);letter-spacing:2px}
+
+/* ESPACE ADMIN */
+.admin-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:10px;
+  letter-spacing:1.5px;
+  color:rgba(212,175,55,.65);
+  border:1px solid rgba(212,175,55,.22);
+  padding:6px 12px;
+  border-radius:20px;
+  transition:.2s;
+}
+.admin-link:hover{
+  color:#F1D477;
+  border-color:#D4AF37;
+  background:rgba(212,175,55,.06);
+}
+
+@media(max-width:760px){
+  .nav{min-height:68px}
+  .menu-toggle{display:block}
+  .nav-links{
+    display:none;position:absolute;top:68px;left:0;right:0;
+    padding:18px 22px 22px;background:#0b0b0b;
+    border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;gap:16px
+  }
+  .nav-links.open{display:flex}
+  .nav-cta{text-align:center}
+  .hero{padding:78px 0 65px}
+  .trust-line{gap:13px 22px;margin-top:42px}
+  .section{padding:65px 0}
+  .services{grid-template-columns:1fr}
+  .service{min-height:350px;padding:27px}
+  .steps{grid-template-columns:1fr;gap:12px}
+  .step{padding:18px 20px}
+}
+@media(max-width:420px){
+  .container{width:calc(100% - 28px)}
+  h1{letter-spacing:-1.3px}
+  .hero-actions .btn{width:100%}
+  .service h3{font-size:24px}
+  .footer-inner{justify-content:center;text-align:center}
+}
 </style>
 </head>
+
 <body>
+
 <header>
   <div class="container nav">
     <a class="logo" href="#accueil">CARTE <span>DIGITAL</span></a>
@@ -97,6 +206,7 @@ footer strong{color:var(--gold2);letter-spacing:2px}
 </header>
 
 <main>
+
 <section class="hero" id="accueil">
   <div class="container hero-inner">
     <div class="eyebrow">Votre identité professionnelle</div>
@@ -107,7 +217,9 @@ footer strong{color:var(--gold2);letter-spacing:2px}
       <a class="btn btn-outline" href="#fonctionnement">COMMENT ÇA MARCHE</a>
     </div>
     <div class="trust-line">
-      <span>Design premium</span><span>Simple à partager</span><span>Accessible partout</span>
+      <span>Design premium</span>
+      <span>Simple à partager</span>
+      <span>Accessible partout</span>
     </div>
   </div>
 </section>
@@ -119,6 +231,7 @@ footer strong{color:var(--gold2);letter-spacing:2px}
       <h2>Choisissez la carte qui vous représente</h2>
       <p>Deux solutions conçues pour mettre en valeur votre identité professionnelle. Choisissez celle qui correspond à votre objectif.</p>
     </div>
+
     <div class="services">
 
       <article class="service">
@@ -127,7 +240,11 @@ footer strong{color:var(--gold2);letter-spacing:2px}
         <h3>Carte Visite Digitale</h3>
         <p>Présentez vos coordonnées et vos réseaux sociaux dans une carte professionnelle digitale, facile à partager avec un simple lien ou une carte NFC.</p>
         <div class="features">
-          <span>Carte NFC</span><span>WhatsApp</span><span>Réseaux sociaux</span><span>Google Maps</span><span>Contact vCard</span>
+          <span>Carte NFC</span>
+          <span>WhatsApp</span>
+          <span>Réseaux sociaux</span>
+          <span>Google Maps</span>
+          <span>Contact vCard</span>
         </div>
         <a class="btn btn-outline" href="business.html">DÉCOUVRIR LA CARTE</a>
       </article>
@@ -138,7 +255,11 @@ footer strong{color:var(--gold2);letter-spacing:2px}
         <h3>Carte CV</h3>
         <p>Présentez votre profil, vos expériences, vos formations, vos compétences et vos projets dans une page CV moderne, consultable facilement en ligne.</p>
         <div class="features">
-          <span>Profil professionnel</span><span>Expériences</span><span>Diplômes</span><span>Portfolio</span><span>CV PDF</span>
+          <span>Profil professionnel</span>
+          <span>Expériences</span>
+          <span>Diplômes</span>
+          <span>Portfolio</span>
+          <span>CV PDF</span>
         </div>
         <a class="btn btn-outline" href="cv.html">DÉCOUVRIR LA CARTE CV</a>
       </article>
@@ -155,9 +276,21 @@ footer strong{color:var(--gold2);letter-spacing:2px}
       <p>Une expérience claire, de la création au partage de votre carte digitale.</p>
     </div>
     <div class="steps">
-      <article class="step"><div class="step-number">ÉTAPE 01</div><h3>Choisissez votre solution</h3><p>Sélectionnez la carte qui correspond à votre activité ou à votre parcours professionnel.</p></article>
-      <article class="step"><div class="step-number">ÉTAPE 02</div><h3>Personnalisez votre profil</h3><p>Préparez vos informations et les éléments que vous souhaitez présenter.</p></article>
-      <article class="step"><div class="step-number">ÉTAPE 03</div><h3>Partagez votre carte</h3><p>Faites découvrir votre profil avec un lien ou une carte NFC compatible.</p></article>
+      <article class="step">
+        <div class="step-number">ÉTAPE 01</div>
+        <h3>Choisissez votre solution</h3>
+        <p>Sélectionnez la carte qui correspond à votre activité ou à votre parcours professionnel.</p>
+      </article>
+      <article class="step">
+        <div class="step-number">ÉTAPE 02</div>
+        <h3>Personnalisez votre profil</h3>
+        <p>Préparez vos informations et les éléments que vous souhaitez présenter.</p>
+      </article>
+      <article class="step">
+        <div class="step-number">ÉTAPE 03</div>
+        <h3>Partagez votre carte</h3>
+        <p>Faites découvrir votre profil avec un lien ou une carte NFC compatible.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -180,12 +313,16 @@ footer strong{color:var(--gold2);letter-spacing:2px}
     </div>
   </div>
 </section>
+
 </main>
 
 <footer>
   <div class="container footer-inner">
     <div><strong>CARTE DIGITAL</strong> — Votre identité professionnelle, autrement.</div>
+
     <div>© <span id="year"></span> CARTE DIGITAL. Tous droits réservés.</div>
+
+    <a href="admin.html" class="admin-link">ESPACE ADMIN</a>
   </div>
 </footer>
 
@@ -215,5 +352,7 @@ nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
   toggle.textContent = "☰";
 }));
 </script>
+
 </body>
 </html>
+
