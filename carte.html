@@ -1,12 +1,13 @@
 
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Digital Business Card | CARTE DIGITAL</title>
+<title>Digital Card | CARTE DIGITAL</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -177,9 +178,7 @@ body{
   white-space:pre-wrap;
 }
 
-.cv-list{
-  list-style:none;
-}
+.cv-list{list-style:none}
 
 .cv-list li{
   padding:9px 0;
@@ -196,8 +195,6 @@ body{
   color:var(--accent);
   margin-right:9px;
 }
-
-/* EDUCATION / DIPLOMAS */
 
 .education-list{
   display:grid;
@@ -244,8 +241,6 @@ body{
   border:1px solid rgba(212,175,55,.3);
 }
 
-/* PORTFOLIO PROJECTS */
-
 .portfolio-grid{
   display:grid;
   grid-template-columns:1fr;
@@ -267,9 +262,7 @@ body{
   background:#181818;
 }
 
-.portfolio-project-body{
-  padding:12px;
-}
+.portfolio-project-body{padding:12px}
 
 .portfolio-project-title{
   color:var(--title);
@@ -295,6 +288,140 @@ body{
   font-weight:bold;
   text-decoration:underline;
   overflow-wrap:anywhere;
+}
+
+/* RESTAURANT SOCIAL */
+
+.social-area{
+  margin-top:20px;
+  position:relative;
+  z-index:2;
+}
+
+.follow-button{
+  width:100%;
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--button);
+  color:var(--button-text);
+  font-size:14px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.follow-button:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.2);
+}
+
+.social-icons{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:15px;
+  margin-top:15px;
+  flex-wrap:wrap;
+}
+
+.social-icon{
+  width:43px;
+  height:43px;
+  border-radius:13px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  text-decoration:none;
+  font-size:23px;
+  font-weight:bold;
+  transition:transform .25s ease,filter .25s ease;
+  box-shadow:0 4px 12px rgba(0,0,0,.25);
+}
+
+.social-icon:hover{
+  transform:scale(1.13);
+  filter:brightness(1.15);
+}
+
+.social-icon:active{transform:scale(.90)}
+
+.instagram{
+  background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);
+}
+
+.facebook{
+  background:#1877F2;
+  font-family:Arial,sans-serif;
+}
+
+.tiktok{
+  background:#080808;
+  border:1px solid #444;
+  text-shadow:2px 1px #25F4EE,-2px -1px #FE2C55;
+}
+
+/* WIFI */
+
+.wifi-area{
+  margin-top:20px;
+  position:relative;
+  z-index:2;
+}
+
+.wifi-button{
+  width:100%;
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--button);
+  color:var(--button-text);
+  font-size:14px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.wifi-button:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.2);
+}
+
+.wifi-panel{
+  display:none;
+  margin-top:15px;
+  padding:17px;
+  background:#fff;
+  border-radius:13px;
+  color:#111;
+  text-align:center;
+}
+
+.wifi-panel h3{
+  font-size:16px;
+  margin-bottom:12px;
+}
+
+#wifiQR{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:180px;
+  margin:10px auto;
+}
+
+#wifiQR img,
+#wifiQR canvas{
+  max-width:100%;
+  height:auto;
+}
+
+.wifi-note{
+  font-size:11px;
+  line-height:1.6;
+  color:#555;
+  margin-top:10px;
 }
 
 .footer{
@@ -332,6 +459,28 @@ body{
   <div class="gold-line"></div>
 
   <div class="buttons" id="buttons"></div>
+
+  <div class="social-area" id="socialArea" style="display:none">
+    <button class="follow-button" id="followButton" type="button">
+      Follow Me ↓
+    </button>
+    <div class="social-icons" id="socialIcons" style="display:none"></div>
+  </div>
+
+  <div class="wifi-area" id="wifiArea" style="display:none">
+    <button class="wifi-button" id="wifiButton" type="button">
+      📶 Connect to Wi-Fi
+    </button>
+
+    <div class="wifi-panel" id="wifiPanel">
+      <h3>Scan to connect to Wi-Fi</h3>
+      <div id="wifiQR"></div>
+      <div class="wifi-note">
+        Scannez ce code avec l'appareil photo de votre téléphone.
+        La connexion nécessite votre confirmation.
+      </div>
+    </div>
+  </div>
 
   <button class="contact" id="saveContact" style="display:none">
     👤 Ajouter aux contacts
@@ -630,7 +779,6 @@ function renderEducation(value){
       image.loading="lazy";
 
       image.onerror=()=>{
-        console.error("Impossible de charger le diplôme:",imageUrl);
         link.style.display="none";
       };
 
@@ -759,6 +907,171 @@ function renderPortfolio(data){
   document.getElementById("cvContent").appendChild(section);
 }
 
+/* RESTAURANT SOCIAL LINKS */
+
+function addSocialLink(platform,url){
+
+  if(!url)return;
+
+  const safeUrl=String(url).trim();
+
+  if(!/^https?:\/\//i.test(safeUrl))return;
+
+  const a=document.createElement("a");
+
+  a.href=safeUrl;
+  a.target="_blank";
+  a.rel="noopener noreferrer";
+  a.className="social-icon";
+
+  if(platform==="instagram"){
+    a.classList.add("instagram");
+    a.textContent="◎";
+    a.setAttribute("aria-label","Instagram");
+  }
+
+  if(platform==="facebook"){
+    a.classList.add("facebook");
+    a.textContent="f";
+    a.setAttribute("aria-label","Facebook");
+  }
+
+  if(platform==="tiktok"){
+    a.classList.add("tiktok");
+    a.textContent="♪";
+    a.setAttribute("aria-label","TikTok");
+  }
+
+  document.getElementById("socialIcons").appendChild(a);
+}
+
+function renderSocial(data){
+
+  const area=document.getElementById("socialArea");
+  const icons=document.getElementById("socialIcons");
+
+  icons.innerHTML="";
+
+  addSocialLink("instagram",data.instagram);
+  addSocialLink("facebook",data.facebook);
+  addSocialLink("tiktok",data.tiktok);
+
+  if(!icons.children.length)return;
+
+  area.style.display="block";
+
+  document.getElementById("followButton").onclick=()=>{
+
+    const isVisible=icons.style.display==="flex";
+
+    icons.style.display=isVisible?"none":"flex";
+
+    document.getElementById("followButton").textContent=
+      isVisible?"Follow Me ↓":"Follow Me ↑";
+  };
+}
+
+/* RESTAURANT WIFI QR */
+
+function escapeWifiValue(value){
+
+  return String(value)
+    .replace(/\\/g,"\\\\")
+    .replace(/;/g,"\\;")
+    .replace(/,/g,"\\,")
+    .replace(/:/g,"\\:")
+    .replace(/"/g,'\\"');
+}
+
+function renderWifi(data){
+
+  const ssid=String(data.wifi_ssid || "").trim();
+  const password=String(data.wifi_password || "");
+
+  if(!ssid || !password)return;
+
+  const area=document.getElementById("wifiArea");
+  const button=document.getElementById("wifiButton");
+  const panel=document.getElementById("wifiPanel");
+
+  area.style.display="block";
+
+  let generated=false;
+
+  button.onclick=()=>{
+
+    const isVisible=panel.style.display==="block";
+
+    if(isVisible){
+      panel.style.display="none";
+      return;
+    }
+
+    panel.style.display="block";
+
+    if(generated)return;
+
+    if(typeof QRCode==="undefined"){
+
+      document.getElementById("wifiQR").textContent=
+        "QR Code indisponible. Réessayez plus tard.";
+
+      return;
+    }
+
+    const security=String(data.wifi_security || "WPA").toUpperCase();
+
+    const type=security==="NOPASS"?"nopass":"WPA";
+
+    const wifiString=
+      "WIFI:T:"+type+
+      ";S:"+escapeWifiValue(ssid)+
+      ";P:"+escapeWifiValue(password)+
+      ";;";
+
+    new QRCode(document.getElementById("wifiQR"),{
+      text:wifiString,
+      width:180,
+      height:180,
+      colorDark:"#000000",
+      colorLight:"#ffffff",
+      correctLevel:QRCode.CorrectLevel.H
+    });
+
+    generated=true;
+  };
+}
+
+/* RESTAURANT BUTTONS */
+
+function renderRestaurant(data){
+
+  addButton("Téléphone","📞",phoneLink(data.phone));
+
+  const whatsapp=whatsappLink(data.whatsapp);
+
+  if(whatsapp){
+
+    const message=String(
+      data.whatsapp_complaint_message ||
+      "Bonjour, je souhaite faire une réclamation."
+    );
+
+    const complaintUrl=
+      whatsapp+"?text="+encodeURIComponent(message);
+
+    addButton("Réclamation","🟢",complaintUrl);
+  }
+
+  addButton("Localisation","📍",data.maps_url);
+  addButton("Google Reviews","⭐",data.review_url);
+  addButton("Email","✉️",data.email?"mailto:"+data.email:"");
+  addButton("Site Web","🌐",data.website);
+
+  renderSocial(data);
+  renderWifi(data);
+}
+
 /* LOAD CLIENT CARD */
 
 async function loadCard(){
@@ -808,19 +1121,38 @@ async function loadCard(){
   const isCV=
     cardType==="cv" || cardType==="both";
 
+  const isRestaurant=
+    cardType==="restaurant";
+
   /* HEADER */
 
   document.getElementById("full_name").textContent=
     data.full_name || "";
 
-  document.getElementById("business_name").textContent=
-    isBusiness ? (data.business_name || "") : "";
+  const businessName=document.getElementById("business_name");
 
-  document.getElementById("business_name").style.display=
-    isBusiness && data.business_name ? "block" : "none";
+  businessName.textContent=data.business_name || "";
 
-  document.getElementById("job_title").textContent=
-    data.job_title || "";
+  businessName.style.display=
+    data.business_name ? "block":"none";
+
+  const jobTitle=document.getElementById("job_title");
+
+  jobTitle.textContent=data.job_title || "";
+
+  jobTitle.style.display=
+    data.job_title ? "block":"none";
+
+  if(isRestaurant){
+
+    document.getElementById("full_name").textContent=
+      data.business_name || data.full_name || "";
+
+    businessName.style.display="none";
+
+    jobTitle.style.display=
+      data.job_title ? "block":"none";
+  }
 
   if(data.photo_url){
 
@@ -829,6 +1161,9 @@ async function loadCard(){
     photo.src=data.photo_url;
     photo.style.display="block";
 
+    photo.onerror=()=>{
+      photo.style.display="none";
+    };
   }
 
   /* BUSINESS BUTTONS */
@@ -863,14 +1198,24 @@ async function loadCard(){
 
   }
 
-  /* SAVE CONTACT */
+  /* RESTAURANT */
+
+  if(isRestaurant){
+
+    renderRestaurant(data);
+  }
+
+  /* SAVE CONTACT - BUSINESS / CV ONLY */
 
   if(
-    data.full_name ||
-    data.business_name ||
-    data.phone ||
-    data.email ||
-    data.website
+    !isRestaurant &&
+    (
+      data.full_name ||
+      data.business_name ||
+      data.phone ||
+      data.email ||
+      data.website
+    )
   ){
 
     document.getElementById("saveContact").style.display=
