@@ -1,4 +1,5 @@
- <!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
@@ -119,6 +120,7 @@ footer strong{color:var(--gold2);letter-spacing:2px}
       <p>Deux solutions conçues pour mettre en valeur votre identité professionnelle. Choisissez celle qui correspond à votre objectif.</p>
     </div>
     <div class="services">
+
       <article class="service">
         <div class="service-icon" aria-hidden="true">✧</div>
         <div class="service-tag">Pour professionnels & entreprises</div>
@@ -127,8 +129,9 @@ footer strong{color:var(--gold2);letter-spacing:2px}
         <div class="features">
           <span>Carte NFC</span><span>WhatsApp</span><span>Réseaux sociaux</span><span>Google Maps</span><span>Contact vCard</span>
         </div>
-        <a class="btn btn-outline" href="#contact">DÉCOUVRIR LA CARTE</a>
+        <a class="btn btn-outline" href="business.html">DÉCOUVRIR LA CARTE</a>
       </article>
+
       <article class="service">
         <div class="service-icon" aria-hidden="true">▤</div>
         <div class="service-tag">Pour votre parcours professionnel</div>
@@ -137,8 +140,9 @@ footer strong{color:var(--gold2);letter-spacing:2px}
         <div class="features">
           <span>Profil professionnel</span><span>Expériences</span><span>Diplômes</span><span>Portfolio</span><span>CV PDF</span>
         </div>
-        <a class="btn btn-outline" href="#contact">DÉCOUVRIR LA CARTE CV</a>
+        <a class="btn btn-outline" href="cv.html">DÉCOUVRIR LA CARTE CV</a>
       </article>
+
     </div>
   </div>
 </section>
@@ -186,12 +190,14 @@ footer strong{color:var(--gold2);letter-spacing:2px}
 </footer>
 
 <script>
-/* Les anciens liens de cartes ?id=slug seront redirigés vers carte.html. */
+/* Garder les anciens liens publics des cartes ?id=slug */
 const params = new URLSearchParams(window.location.search);
 const slug = params.get("id");
+
 if (slug) {
   window.location.replace("carte.html?id=" + encodeURIComponent(slug));
 }
+
 document.getElementById("year").textContent = new Date().getFullYear();
 
 const toggle = document.getElementById("menuToggle");
