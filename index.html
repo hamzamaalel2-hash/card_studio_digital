@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -6,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
 <title>CARTE DIGITAL | Votre identité digitale</title>
-<meta name="description" content="Découvrez les cartes digitales professionnelles et les cartes CV intelligentes de CARTE DIGITAL.">
+<meta name="description" content="Découvrez les cartes digitales professionnelles, les cartes CV et les cartes digitales pour restaurants de CARTE DIGITAL.">
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
@@ -548,12 +549,12 @@ header{
 /* SERVICE CARDS */
 .services{
   display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:25px;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
 }
 .service-card{
-  min-height:360px;
-  padding:38px;
+  min-height:390px;
+  padding:30px;
   border:1px solid rgba(212,175,55,.2);
   background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.008));
   position:relative;
@@ -593,7 +594,7 @@ header{
 }
 .service-card h3{
   font-family:'Playfair Display',serif;
-  font-size:27px;
+  font-size:25px;
   margin-bottom:13px;
 }
 .service-card p{
@@ -601,6 +602,27 @@ header{
   font-size:13px;
   line-height:1.8;
   max-width:410px;
+}
+.service-price{
+  color:var(--gold-light);
+  font-size:25px;
+  font-weight:800;
+  margin-top:20px;
+}
+.service-price small{
+  display:block;
+  color:#99958b;
+  font-size:11px;
+  font-weight:400;
+  margin-top:7px;
+  line-height:1.7;
+}
+.delivery-note{
+  display:inline-block;
+  margin-top:12px;
+  color:#d8c27f;
+  font-size:10px;
+  letter-spacing:1px;
 }
 .service-link{
   display:inline-flex;
@@ -757,6 +779,32 @@ footer{
 }
 .admin-link:hover{color:var(--gold-light);border-color:var(--gold)}
 
+/* FLOATING WHATSAPP */
+.floating-whatsapp{
+  position:fixed;
+  right:22px;
+  bottom:22px;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  background:#25D366;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:100;
+  box-shadow:0 5px 25px rgba(37,211,102,.3);
+  transition:transform .3s,box-shadow .3s;
+}
+.floating-whatsapp svg{
+  width:31px;
+  height:31px;
+}
+.floating-whatsapp:hover{
+  transform:translateY(-5px) scale(1.06);
+  box-shadow:0 9px 30px rgba(37,211,102,.45);
+}
+
 /* REVEAL */
 .reveal{
   opacity:0;
@@ -776,6 +824,7 @@ footer{
   .hero-description{margin-left:auto;margin-right:auto}
   .phone-stage{min-height:570px}
   .hero{padding-top:130px}
+  .services{grid-template-columns:1fr 1fr}
 }
 @media(max-width:600px){
   header{padding:20px 6%}
@@ -801,6 +850,12 @@ footer{
   .nfc-panel{padding:40px 20px}
   .final-cta{padding:75px 6%}
   .footer-inner{justify-content:center;text-align:center;flex-direction:column}
+  .floating-whatsapp{
+    width:53px;
+    height:53px;
+    right:16px;
+    bottom:16px;
+  }
 }
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{
@@ -816,6 +871,18 @@ footer{
 <body>
 
 <div id="particles"></div>
+
+<!-- WHATSAPP BUSINESS FLOATING BUTTON -->
+<a class="floating-whatsapp"
+   href="https://wa.me/21626999597"
+   target="_blank"
+   rel="noopener"
+   aria-label="Contacter CARTE DIGITAL sur WhatsApp"
+   title="Contactez-nous sur WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path fill="currentColor" d="M16 .8A15.1 15.1 0 0 0 3.1 23.7L1 31l7.5-2A15.1 15.1 0 1 0 16 .8zm0 27.5c-2.4 0-4.7-.7-6.7-2l-.5-.3-4.4 1.2 1.2-4.3-.3-.5A12.4 12.4 0 1 1 16 28.3zm6.8-9.3c-.4-.2-2.2-1.1-2.6-1.2-.3-.1-.6-.2-.8.2-.3.4-1 1.2-1.2 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.6.1-.2.1-.4 0-.6-.1-.2-.8-2-1.1-2.7-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 3s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.8 5.1.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2.2-.9 2.5-1.7.3-.8.3-1.5.2-1.7-.1-.2-.3-.3-.7-.5z"/>
+  </svg>
+</a>
 
 <header>
   <div class="nav">
@@ -938,12 +1005,16 @@ footer{
   <div class="section-inner">
     <div class="section-heading reveal">
       <div class="eyebrow">Nos solutions digitales</div>
-      <h2>Deux expériences.<br><span>Une seule vision.</span></h2>
-      <p>Choisissez la carte qui correspond à votre identité et présentez-vous autrement.</p>
+      <h2>Trois solutions.<br><span>Une seule vision.</span></h2>
+      <p>
+        Des cartes digitales intelligentes adaptées à votre activité,
+        votre parcours et votre établissement.
+      </p>
     </div>
 
     <div class="services">
 
+      <!-- SERVICE 1 -->
       <article class="service-card reveal">
         <div class="service-number">01</div>
         <div class="service-icon">✦</div>
@@ -952,11 +1023,16 @@ footer{
           Une carte professionnelle intelligente pour partager vos coordonnées,
           vos réseaux sociaux et vos informations en un seul geste.
         </p>
+
+        <div class="service-price">69 DT</div>
+        <div class="delivery-note">✦ LIVRAISON GRATUITE</div>
+
         <a href="business.html" class="service-link">
           DÉCOUVRIR LA CARTE <span>→</span>
         </a>
       </article>
 
+      <!-- SERVICE 2 -->
       <article class="service-card reveal">
         <div class="service-number">02</div>
         <div class="service-icon">▤</div>
@@ -965,8 +1041,37 @@ footer{
           Transformez votre CV en une présentation digitale moderne :
           expériences, formations, compétences, certificats et portfolio.
         </p>
+
+        <div class="service-price">69 DT</div>
+        <div class="delivery-note">✦ LIVRAISON GRATUITE</div>
+
         <a href="cv.html" class="service-link">
           DÉCOUVRIR LA CARTE CV <span>→</span>
+        </a>
+      </article>
+
+      <!-- SERVICE 3 -->
+      <article class="service-card reveal">
+        <div class="service-number">03</div>
+        <div class="service-icon">♧</div>
+        <h3>Restaurant Digital Card</h3>
+        <p>
+          Une carte digitale élégante pour votre restaurant ou café :
+          coordonnées, réseaux sociaux, localisation, avis Google et connexion Wi-Fi.
+        </p>
+
+        <div class="service-price">
+          35 DT
+          <small>Par carte · Commande en gros de plus de 10 cartes uniquement.</small>
+        </div>
+
+        <div class="delivery-note">✦ LIVRAISON GRATUITE</div>
+
+        <a href="https://wa.me/21626999597?text=Bonjour%2C%20je%20souhaite%20commander%20des%20Restaurant%20Digital%20Cards%20(en%20gros)."
+           class="service-link"
+           target="_blank"
+           rel="noopener">
+          DEMANDER UNE COMMANDE <span>→</span>
         </a>
       </article>
 
@@ -1161,4 +1266,3 @@ nfcCard.addEventListener("mouseenter",()=>{
 
 </body>
 </html>
-
