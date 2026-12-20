@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -101,6 +100,7 @@ body{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:11px;
+  margin-top:20px;
   position:relative;
   z-index:1;
 }
@@ -150,8 +150,6 @@ body{
   filter:brightness(1.15);
   transform:translateY(-2px);
 }
-
-/* CV */
 
 .cv-section{
   text-align:left;
@@ -295,39 +293,34 @@ body{
 /* RESTAURANT SOCIAL */
 
 .social-area{
-  margin-top:20px;
-  margin-bottom:22px;
+  margin-top:22px;
   position:relative;
   z-index:2;
 }
 
 .follow-label{
   color:var(--title);
-  font-size:15px;
+  font-size:14px;
   font-weight:bold;
-  letter-spacing:4px;
-  margin-bottom:13px;
+  letter-spacing:3px;
   text-align:center;
 }
 
 .social-divider{
-  width:65px;
+  width:74px;
   height:2px;
+  margin:11px auto 15px;
   background:var(--accent);
-  margin:0 auto 17px;
-  border-radius:5px;
+  border-radius:2px;
 }
 
 .social-icons{
   display:flex;
   justify-content:center;
   align-items:center;
-  gap:17px;
-  margin-top:0;
+  gap:13px;
   flex-wrap:wrap;
 }
-
-/* SOCIAL ICONS - SQUARE */
 
 .social-icon{
   width:52px;
@@ -338,18 +331,22 @@ body{
   align-items:center;
   color:white;
   text-decoration:none;
-  font-size:27px;
-  font-weight:bold;
   transition:transform .25s ease,filter .25s ease;
   box-shadow:0 4px 12px rgba(0,0,0,.25);
 }
 
+.social-icon svg{
+  width:29px;
+  height:29px;
+  display:block;
+}
+
 .social-icon:hover{
-  transform:scale(1.13);
+  transform:translateY(-3px);
   filter:brightness(1.15);
 }
 
-.social-icon:active{transform:scale(.90)}
+.social-icon:active{transform:scale(.92)}
 
 .instagram{
   background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);
@@ -369,26 +366,22 @@ body{
 /* WIFI */
 
 .wifi-area{
-  margin-top:0;
-  margin-bottom:23px;
+  margin-top:20px;
   position:relative;
   z-index:2;
 }
 
 .wifi-button{
   width:100%;
-  min-height:65px;
-  padding:18px 14px;
-  border:2px solid var(--border);
-  border-radius:14px;
-  background:linear-gradient(135deg,#292929,#151515);
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--button);
   color:var(--button-text);
-  font-size:17px;
+  font-size:14px;
   font-weight:bold;
-  letter-spacing:.5px;
   cursor:pointer;
   transition:.25s;
-  box-shadow:0 5px 18px rgba(212,175,55,.12);
 }
 
 .wifi-button:hover{
@@ -447,7 +440,7 @@ body{
   text-align:center;
 }
 
-/* FLOATING WHATSAPP */
+/* FLOATING WHATSAPP BUSINESS */
 
 .floating-whatsapp{
   position:fixed;
@@ -494,394 +487,7 @@ body{
 </style>
 </head>
 
-<body>
-
-<div class="card" id="card" style="display:none">
-
-  <img id="photo" class="photo" alt="Photo">
-
-  <div class="name" id="full_name"></div>
-  <div class="business" id="business_name"></div>
-  <div class="job" id="job_title"></div>
-
-  <div class="gold-line"></div>
-
-  <!-- WIFI FIRST -->
-  <div class="wifi-area" id="wifiArea" style="display:none">
-
-    <button class="wifi-button" id="wifiButton" type="button">
-      📶 CONNECT TO WI-FI
-    </button>
-
-    <div class="wifi-panel" id="wifiPanel">
-      <h3>Scan to connect to Wi-Fi</h3>
-      <div id="wifiQR"></div>
-      <div class="wifi-note">
-        Scannez ce code avec l'appareil photo de votre téléphone.
-        La connexion nécessite votre confirmation.
-      </div>
-    </div>
-
-  </div>
-
-  <!-- FOLLOW ME + SOCIAL ICONS -->
-  <div class="social-area" id="socialArea" style="display:none">
-
-    <div class="follow-label">FOLLOW ME</div>
-
-    <div class="social-divider"></div>
-
-    <div class="social-icons" id="socialIcons"></div>
-
-  </div>
-
-  <!-- OTHER BUTTONS -->
-  <div class="buttons" id="buttons"></div>
-
-  <button class="contact" id="saveContact" style="display:none">
-    👤 Ajouter aux contacts
-  </button>
-
-  <div id="cvContent"></div>
-
-  <div class="footer">CARTE DIGITAL</div>
-
-</div>
-
-<div id="message">Chargement de la carte...</div>
-
-<!-- WHATSAPP BUSINESS CARTE DIGITAL -->
-<a
-  class="floating-whatsapp"
-  href="https://wa.me/21626999597"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="Contacter CARTE DIGITAL sur WhatsApp"
-  title="Contactez-nous sur WhatsApp"
->
-  <svg viewBox="0 0 32 32" aria-hidden="true">
-    <path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.61 4.56 1.77 6.54L3 29l6.63-1.74A12.94 12.94 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.7c-2.02 0-4-.54-5.73-1.57l-.41-.24-3.94 1.03 1.05-3.84-.27-.43A10.67 10.67 0 1 1 16 26.7zm5.86-7.99c-.32-.16-1.9-.94-2.19-1.05-.29-.1-.5-.16-.71.16-.21.32-.82 1.05-1 1.26-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.84-1.59-1.88-1.77-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.98-2.34-.26-.61-.52-.53-.71-.54l-.61-.01c-.21 0-.56.08-.85.4-.29.32-1.11 1.08-1.11 2.63s1.14 3.05 1.3 3.26c.16.21 2.23 3.41 5.4 4.78.75.32 1.34.52 1.8.66.76.24 1.45.21 2 .13.61-.09 1.9-.78 2.17-1.53.27-.76.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37z"/>
-  </svg>
-</a>
-
-<script>
-const SUPABASE_URL="https://qgrrgvqeveqcusvzaump.supabase.co";
-const SUPABASE_KEY="sb_publishable_MZaIjhV4gLUkOV4E9iZb0w_Y12deY0J";
-
-const db=window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-let clientData=null;
-
-const defaultColors={
-  background_color:"#050505",
-  card_color:"#101010",
-  border_color:"#D4AF37",
-  button_color:"#202020",
-  text_color:"#FFFFFF",
-  title_color:"#F1D477",
-  accent_color:"#D4AF37",
-  button_text_color:"#E9CD75"
-};
-
-function applyColors(data){
-
-  const root=document.documentElement;
-
-  const variables={
-    background_color:"--bg",
-    card_color:"--card",
-    border_color:"--border",
-    button_color:"--button",
-    text_color:"--text",
-    title_color:"--title",
-    accent_color:"--accent",
-    button_text_color:"--button-text"
-  };
-
-  Object.entries(variables).forEach(([field,variable])=>{
-
-    const value=data[field] || defaultColors[field];
-
-    if(/^#[0-9A-Fa-f]{6}$/.test(value)){
-      root.style.setProperty(variable,value);
-    }else{
-      root.style.setProperty(variable,defaultColors[field]);
-    }
-
-  });
-}
-
-function addButton(label,icon,url){
-
-  if(!url)return;
-
-  const a=document.createElement("a");
-
-  a.className="btn";
-  a.href=url;
-  a.textContent=icon+" "+label;
-
-  if(url.startsWith("http://") || url.startsWith("https://")){
-    a.target="_blank";
-    a.rel="noopener noreferrer";
-  }
-
-  document.getElementById("buttons").appendChild(a);
-}
-
-function phoneLink(value){
-
-  return value
-    ? "tel:"+value.replace(/[^\d+]/g,"")
-    : "";
-}
-
-function whatsappLink(value){
-
-  if(!value)return "";
-
-  const number=value.replace(/\D/g,"");
-
-  return number
-    ? "https://wa.me/"+number
-    : "";
-}
-
-function makeContact(){
-
-  if(!clientData)return;
-
-  const d=clientData;
-
-  const lines=[
-    "BEGIN:VCARD",
-    "VERSION:3.0",
-    "FN:"+ (d.full_name||""),
-    "ORG:"+ (d.business_name||""),
-    "TITLE:"+ (d.job_title||""),
-    d.phone?"TEL;TYPE=CELL:"+d.phone:"",
-    d.email?"EMAIL:"+d.email:"",
-    d.website?"URL:"+d.website:"",
-    "END:VCARD"
-  ].filter(Boolean);
-
-  const blob=new Blob(
-    [lines.join("\r\n")],
-    {type:"text/vcard;charset=utf-8"}
-  );
-
-  const url=URL.createObjectURL(blob);
-
-  const a=document.createElement("a");
-
-  a.href=url;
-  a.download=(d.full_name||"contact")+".vcf";
-  a.click();
-
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-
-/* CV DATA DISPLAY */
-
-function formatItem(item){
-
-  if(typeof item==="string"){
-    return item;
-  }
-
-  if(item && typeof item==="object"){
-
-    return Object.entries(item)
-      .map(([key,value])=>{
-
-        if(value===null || value===undefined || value===""){
-          return "";
-        }
-
-        return key.replace(/_/g," ")+": "+value;
-
-      })
-      .filter(Boolean)
-      .join(" | ");
-  }
-
-  return String(item ?? "");
-}
-
-function renderSection(title,value){
-
-  if(!value || (Array.isArray(value) && value.length===0)){
-    return;
-  }
-
-  const section=document.createElement("section");
-  section.className="cv-section";
-
-  const heading=document.createElement("h2");
-  heading.textContent=title;
-
-  section.appendChild(heading);
-
-  if(Array.isArray(value)){
-
-    const list=document.createElement("ul");
-    list.className="cv-list";
-
-    value.forEach(item=>{
-
-      const text=formatItem(item);
-
-      if(!text.trim())return;
-
-      const li=document.createElement("li");
-      li.textContent=text;
-
-      list.appendChild(li);
-
-    });
-
-    if(!list.children.length)return;
-
-    section.appendChild(list);
-
-  }else{
-
-    const content=document.createElement("div");
-    content.className="cv-content";
-    content.textContent=String(value);
-
-    section.appendChild(content);
-  }
-
-  document.getElementById("cvContent").appendChild(section);
-}
-
-/* EDUCATION / DIPLOMAS DISPLAY */
-
-function renderEducation(value){
-
-  if(!value || (Array.isArray(value) && value.length===0)){
-    return;
-  }
-
-  const entries=Array.isArray(value) ? value : [value];
-
-  const section=document.createElement("section");
-  section.className="cv-section";
-
-  const heading=document.createElement("h2");
-  heading.textContent="FORMATION & ÉTUDES";
-
-  section.appendChild(heading);
-
-  const list=document.createElement("div");
-  list.className="education-list";
-
-  entries.forEach(item=>{
-
-    if(!item)return;
-
-    if(typeof item==="string"){
-
-      const oldItem=document.createElement("div");
-      oldItem.className="education-item";
-
-      const text=document.createElement("div");
-      text.className="education-info";
-      text.textContent=item;
-
-      oldItem.appendChild(text);
-      list.appendChild(oldItem);
-
-      return;
-    }
-
-    if(typeof item!=="object")return;
-
-    const title=String(item.title || "").trim();
-    const institution=String(item.institution || "").trim();
-    const year=String(item.year || "").trim();
-    const imageUrl=String(item.image_url || "").trim();
-
-    if(!title && !institution && !year && !imageUrl)return;
-
-    const entry=document.createElement("article");
-    entry.className="education-item";
-
-    if(title){
-
-      const titleElement=document.createElement("h3");
-      titleElement.className="education-title";
-      titleElement.textContent=title;
-
-      entry.appendChild(titleElement);
-    }
-
-    const info=[];
-
-    if(institution)info.push(institution);
-    if(year)info.push(year);
-
-    if(info.length){
-
-      const infoElement=document.createElement("div");
-      infoElement.className="education-info";
-      infoElement.textContent=info.join(" • ");
-
-      entry.appendChild(infoElement);
-    }
-
-    if(imageUrl && /^https?:\/\//i.test(imageUrl)){
-
-      const link=document.createElement("a");
-      link.className="education-image-link";
-      link.href=imageUrl;
-      link.target="_blank";
-      link.rel="noopener noreferrer";
-
-      const image=document.createElement("img");
-      image.className="education-image";
-      image.src=imageUrl;
-      image.alt=title || "Diplôme";
-      image.loading="lazy";
-
-      image.onerror=()=>{
-        link.style.display="none";
-      };
-
-      link.appendChild(image);
-      entry.appendChild(link);
-    }
-
-    list.appendChild(entry);
-
-  });
-
-  if(!list.children.length)return;
-
-  section.appendChild(list);
-
-  document.getElementById("cvContent").appendChild(section);
-}
-
-function renderCV(data){
-
-  const cv=document.getElementById("cvContent");
-
-  cv.innerHTML="";
-
-  renderSection("À PROPOS",data.professional_summary);
-  renderSection("EXPÉRIENCES PROFESSIONNELLES",data.experiences);
-  renderEducation(data.education);
-  renderSection("COMPÉTENCES",data.skills);
-  renderSection("LANGUES",data.languages);
-  renderSection("CERTIFICATIONS",data.certifications);
-}
-
-/* PORTFOLIO DISPLAY */
+<body><div class="card" id="card" style="display:none">/* PORTFOLIO DISPLAY */
 
 function renderPortfolio(data){
 
@@ -987,30 +593,40 @@ function addSocialLink(platform,url){
 
   if(!/^https?:\/\//i.test(safeUrl))return;
 
+  const logos={
+    instagram:`
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5"
+          fill="none" stroke="white" stroke-width="2"/>
+        <circle cx="12" cy="12" r="4"
+          fill="none" stroke="white" stroke-width="2"/>
+        <circle cx="17.5" cy="6.8" r="1.2" fill="white"/>
+      </svg>
+    `,
+    facebook:`
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="white"
+          d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.3V13h2.8v8z"/>
+      </svg>
+    `,
+    tiktok:`
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="white"
+          d="M19.5 8.2a6.6 6.6 0 0 1-4-1.3v7.2a5.7 5.7 0 1 1-5.7-5.7c.4 0 .8 0 1.2.1v3.1a2.7 2.7 0 1 0 1.5 2.5V2h3.1c.2 2.1 1.7 3.8 3.9 4.1z"/>
+      </svg>
+    `
+  };
+
+  if(!logos[platform])return;
+
   const a=document.createElement("a");
 
   a.href=safeUrl;
   a.target="_blank";
   a.rel="noopener noreferrer";
-  a.className="social-icon";
-
-  if(platform==="instagram"){
-    a.classList.add("instagram");
-    a.textContent="◎";
-    a.setAttribute("aria-label","Instagram");
-  }
-
-  if(platform==="facebook"){
-    a.classList.add("facebook");
-    a.textContent="f";
-    a.setAttribute("aria-label","Facebook");
-  }
-
-  if(platform==="tiktok"){
-    a.classList.add("tiktok");
-    a.textContent="♪";
-    a.setAttribute("aria-label","TikTok");
-  }
+  a.className="social-icon "+platform;
+  a.innerHTML=logos[platform];
+  a.setAttribute("aria-label",platform);
 
   document.getElementById("socialIcons").appendChild(a);
 }
@@ -1026,13 +642,7 @@ function renderSocial(data){
   addSocialLink("facebook",data.facebook);
   addSocialLink("tiktok",data.tiktok);
 
-  if(!icons.children.length){
-    area.style.display="none";
-    return;
-  }
-
-  area.style.display="block";
-  icons.style.display="flex";
+  area.style.display=icons.children.length ? "block":"none";
 }
 
 /* RESTAURANT WIFI QR */
