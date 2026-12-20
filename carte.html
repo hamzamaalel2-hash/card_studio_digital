@@ -151,6 +151,8 @@ body{
   transform:translateY(-2px);
 }
 
+/* CV */
+
 .cv-section{
   text-align:left;
   margin-top:25px;
@@ -294,47 +296,49 @@ body{
 
 .social-area{
   margin-top:20px;
+  margin-bottom:22px;
   position:relative;
   z-index:2;
 }
 
-.follow-button{
-  width:100%;
-  padding:14px;
-  border:1px solid var(--border);
-  border-radius:12px;
-  background:var(--button);
-  color:var(--button-text);
-  font-size:14px;
+.follow-label{
+  color:var(--title);
+  font-size:15px;
   font-weight:bold;
-  cursor:pointer;
-  transition:.25s;
+  letter-spacing:4px;
+  margin-bottom:13px;
+  text-align:center;
 }
 
-.follow-button:hover{
-  transform:translateY(-2px);
-  filter:brightness(1.2);
+.social-divider{
+  width:65px;
+  height:2px;
+  background:var(--accent);
+  margin:0 auto 17px;
+  border-radius:5px;
 }
 
 .social-icons{
   display:flex;
   justify-content:center;
   align-items:center;
-  gap:15px;
-  margin-top:15px;
+  gap:17px;
+  margin-top:0;
   flex-wrap:wrap;
 }
 
+/* SOCIAL ICONS - SQUARE */
+
 .social-icon{
-  width:43px;
-  height:43px;
-  border-radius:13px;
+  width:52px;
+  height:52px;
+  border-radius:8px;
   display:flex;
   justify-content:center;
   align-items:center;
   color:white;
   text-decoration:none;
-  font-size:23px;
+  font-size:27px;
   font-weight:bold;
   transition:transform .25s ease,filter .25s ease;
   box-shadow:0 4px 12px rgba(0,0,0,.25);
@@ -365,22 +369,26 @@ body{
 /* WIFI */
 
 .wifi-area{
-  margin-top:20px;
+  margin-top:0;
+  margin-bottom:23px;
   position:relative;
   z-index:2;
 }
 
 .wifi-button{
   width:100%;
-  padding:14px;
-  border:1px solid var(--border);
-  border-radius:12px;
-  background:var(--button);
+  min-height:65px;
+  padding:18px 14px;
+  border:2px solid var(--border);
+  border-radius:14px;
+  background:linear-gradient(135deg,#292929,#151515);
   color:var(--button-text);
-  font-size:14px;
+  font-size:17px;
   font-weight:bold;
+  letter-spacing:.5px;
   cursor:pointer;
   transition:.25s;
+  box-shadow:0 5px 18px rgba(212,175,55,.12);
 }
 
 .wifi-button:hover{
@@ -439,7 +447,7 @@ body{
   text-align:center;
 }
 
-/* FLOATING WHATSAPP BUSINESS */
+/* FLOATING WHATSAPP */
 
 .floating-whatsapp{
   position:fixed;
@@ -498,18 +506,11 @@ body{
 
   <div class="gold-line"></div>
 
-  <div class="buttons" id="buttons"></div>
-
-  <div class="social-area" id="socialArea" style="display:none">
-    <button class="follow-button" id="followButton" type="button">
-      Follow Me ↓
-    </button>
-    <div class="social-icons" id="socialIcons" style="display:none"></div>
-  </div>
-
+  <!-- WIFI FIRST -->
   <div class="wifi-area" id="wifiArea" style="display:none">
+
     <button class="wifi-button" id="wifiButton" type="button">
-      📶 Connect to Wi-Fi
+      📶 CONNECT TO WI-FI
     </button>
 
     <div class="wifi-panel" id="wifiPanel">
@@ -520,7 +521,22 @@ body{
         La connexion nécessite votre confirmation.
       </div>
     </div>
+
   </div>
+
+  <!-- FOLLOW ME + SOCIAL ICONS -->
+  <div class="social-area" id="socialArea" style="display:none">
+
+    <div class="follow-label">FOLLOW ME</div>
+
+    <div class="social-divider"></div>
+
+    <div class="social-icons" id="socialIcons"></div>
+
+  </div>
+
+  <!-- OTHER BUTTONS -->
+  <div class="buttons" id="buttons"></div>
 
   <button class="contact" id="saveContact" style="display:none">
     👤 Ajouter aux contacts
@@ -1010,19 +1026,13 @@ function renderSocial(data){
   addSocialLink("facebook",data.facebook);
   addSocialLink("tiktok",data.tiktok);
 
-  if(!icons.children.length)return;
+  if(!icons.children.length){
+    area.style.display="none";
+    return;
+  }
 
   area.style.display="block";
-
-  document.getElementById("followButton").onclick=()=>{
-
-    const isVisible=icons.style.display==="flex";
-
-    icons.style.display=isVisible?"none":"flex";
-
-    document.getElementById("followButton").textContent=
-      isVisible?"Follow Me ↓":"Follow Me ↑";
-  };
+  icons.style.display="flex";
 }
 
 /* RESTAURANT WIFI QR */
