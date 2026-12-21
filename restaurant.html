@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -280,26 +281,7 @@ form{display:grid;gap:14px}
   text-align:center;
 }
 
-/* WHATSAPP */
-.floating-whatsapp{
-  position:fixed;
-  right:20px;
-  bottom:20px;
-  width:56px;
-  height:56px;
-  border-radius:50%;
-  background:#25D366;
-  color:#fff;
-  display:grid;
-  place-items:center;
-  z-index:10;
-  box-shadow:0 5px 25px #25d36644;
-}
-.floating-whatsapp svg{
-  width:30px;
-  height:30px;
-}
-
+/* FOOTER */
 footer{
   text-align:center;
   border-top:1px solid rgba(212,175,55,.15);
@@ -307,6 +289,15 @@ footer{
   color:#77736a;
   font-size:10px;
   letter-spacing:1px;
+}
+.footer-home{
+  color:var(--gold-light);
+  font-weight:800;
+  transition:color .2s ease;
+}
+.footer-home:hover{
+  color:var(--gold);
+  text-decoration:underline;
 }
 
 @media(max-width:760px){
@@ -471,20 +462,12 @@ footer{
 </main>
 
 <footer>
-  © 2026 CARTE DIGITAL · TOUS DROITS RÉSERVÉS
+  © 2026
+  <a class="footer-home" href="index.html" aria-label="Retour au site principal CARTE DIGITAL">
+    CARTE DIGITAL
+  </a>
+  · TOUS DROITS RÉSERVÉS
 </footer>
-
-<a class="floating-whatsapp"
-   href="https://wa.me/21626999597"
-   target="_blank"
-   rel="noopener"
-   aria-label="Contacter CARTE DIGITAL sur WhatsApp">
-
-  <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
-    <path d="M16 .8A15.1 15.1 0 0 0 3.1 23.7L1 31l7.5-2A15.1 15.1 0 1 0 16 .8zm0 27.5c-2.4 0-4.7-.7-6.7-2l-.5-.3-4.4 1.2 1.2-4.3-.3-.5A12.4 12.4 0 1 1 16 28.3z"/>
-  </svg>
-
-</a>
 
 <script>
 const quantity=document.getElementById('quantity');
@@ -541,3 +524,4 @@ document.getElementById('orderForm').addEventListener('submit',function(e){
 
 </body>
 </html>
+
