@@ -426,12 +426,15 @@ body{
 }
 
 .footer{
+  display:inline-block;
   margin-top:25px;
   color:var(--accent);
   font-size:10px;
   letter-spacing:3px;
   position:relative;
   z-index:1;
+  text-decoration:none;
+  cursor:pointer;
 }
 
 #message{
@@ -484,6 +487,12 @@ body{
   .buttons{grid-template-columns:1fr}
   .photo{height:240px}
 }
+
+/* Hide floating WhatsApp on all Business, CV and Restaurant cards.
+   WhatsApp buttons inside each card remain unchanged. */
+.floating-whatsapp {
+  display: none !important;
+}
 </style>
 </head>
 
@@ -528,7 +537,7 @@ body{
 
   <div id="cvContent"></div>
 
-  <div class="footer">CARTE DIGITAL</div>
+  <a class="footer" href="index.html" aria-label="Retour à l’accueil CARTE DIGITAL">CARTE DIGITAL</a>
 
 </div>
 
