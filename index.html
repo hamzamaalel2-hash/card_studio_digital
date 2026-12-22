@@ -715,83 +715,6 @@ header{
 .service-link span{transition:.3s}
 .service-link:hover span{transform:translateX(7px)}
 
-/* NEW WEBSITE SERVICES */
-.web-section{
-  background:linear-gradient(180deg,transparent,rgba(212,175,55,.045),transparent);
-}
-.web-intro{text-align:center;margin-bottom:35px}
-.web-intro h3{
-  font-family:'Playfair Display',serif;
-  font-size:25px;
-  color:var(--gold-light);
-  margin-bottom:12px;
-}
-.web-intro p{
-  color:#99958b;
-  font-size:13px;
-  line-height:1.8;
-}
-.web-services{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:20px;
-}
-.web-card{
-  position:relative;
-  padding:30px;
-  min-height:330px;
-  border:1px solid rgba(212,175,55,.25);
-  background:linear-gradient(145deg,#17150f,#090909);
-  transition:.35s;
-  display:flex;
-  flex-direction:column;
-}
-.web-card:hover{
-  transform:translateY(-8px);
-  border-color:var(--gold);
-  box-shadow:0 18px 45px rgba(0,0,0,.4);
-}
-.web-icon{font-size:30px;color:var(--gold);margin-bottom:20px}
-.web-card h3{
-  font-family:'Playfair Display',serif;
-  font-size:22px;
-  margin-bottom:12px;
-}
-.web-card p{
-  color:#99958b;
-  font-size:12px;
-  line-height:1.8;
-  flex:1;
-}
-.web-price{
-  color:var(--gold-light);
-  font-size:25px;
-  font-weight:800;
-  margin-top:20px;
-}
-.web-price small{
-  display:block;
-  color:#99958b;
-  font-size:10px;
-  font-weight:400;
-  margin-top:5px;
-}
-.web-order{
-  display:inline-flex;
-  justify-content:center;
-  align-items:center;
-  margin-top:22px;
-  padding:13px 17px;
-  background:linear-gradient(120deg,#b58c25,#f5df91);
-  color:#111;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:1px;
-  text-transform:uppercase;
-  transition:.3s;
-}
-.web-order:hover{transform:translateY(-3px);filter:brightness(1.1)}
-
 /* NFC EXPERIENCE */
 .nfc-section{
   background:linear-gradient(180deg,transparent,rgba(212,175,55,.045),transparent);
@@ -941,7 +864,6 @@ footer{border-top:1px solid rgba(212,175,55,.15);padding:35px 7%}
   .phone-stage{min-height:570px}
   .hero{padding-top:130px}
   .services{grid-template-columns:1fr 1fr}
-  .web-services{grid-template-columns:1fr 1fr}
 }
 @media(max-width:600px){
   header{padding:20px 6%}
@@ -968,8 +890,6 @@ footer{border-top:1px solid rgba(212,175,55,.15);padding:35px 7%}
   .section{padding:75px 6%}
   .services{grid-template-columns:1fr}
   .service-card{padding:28px;min-height:320px}
-  .web-services{grid-template-columns:1fr}
-  .web-card{min-height:300px}
   .steps{grid-template-columns:1fr}
   .nfc-panel{padding:40px 20px}
   .final-cta{padding:75px 6%}
@@ -1033,7 +953,7 @@ footer{border-top:1px solid rgba(212,175,55,.15);padding:35px 7%}
         <a href="business.html" class="btn btn-gold">CARTE VISITE DIGITALE <span>↗</span></a>
         <a href="cv.html" class="btn btn-outline">CARTE CV <span>↗</span></a>
         <a href="restaurant.html" class="btn btn-restaurant">CARTE RESTAURANT <span>↗</span></a>
-        <a href="#web-services" class="btn btn-gold">CRÉATION DE SITES WEB <span>↗</span></a>
+        <a href="creation-site.html" class="btn btn-gold">CRÉATION DE SITES WEB <span>↗</span></a>
       </div>
 
       <div class="hero-note">
@@ -1232,117 +1152,6 @@ footer{border-top:1px solid rgba(212,175,55,.15);padding:35px 7%}
         <div class="delivery-note">✦ LIVRAISON GRATUITE</div>
         <a href="restaurant.html" class="service-link">DEMANDER UNE COMMANDE <span>→</span></a>
       </article>
-    </div>
-  </div>
-</section>
-
-<!-- NEW WEBSITE CREATION SECTION -->
-<section class="section web-section" id="web-services">
-  <div class="section-inner">
-
-    <div class="section-heading reveal">
-      <div class="eyebrow">Création de sites web</div>
-      <h2>Votre activité mérite<br><span>son propre site web.</span></h2>
-      <p>
-        Des solutions web modernes et professionnelles adaptées
-        à votre activité, votre budget et vos objectifs.
-      </p>
-    </div>
-
-    <div class="web-intro reveal">
-      <h3>Choisissez votre type de site</h3>
-      <p>
-        Découvrez nos formules de création de sites web.
-        Cliquez sur une formule pour demander votre devis.
-      </p>
-    </div>
-
-    <div class="web-services">
-
-      <article class="web-card reveal">
-        <div class="web-icon">✦</div>
-        <h3>Landing Page</h3>
-        <p>
-          Un site d'une seule page pour présenter votre activité,
-          vos services et permettre à vos clients de vous contacter.
-        </p>
-        <div class="web-price">200 DT<small>1 page · Prix de lancement</small></div>
-        <a class="web-order" target="_blank" rel="noopener"
-           href="https://wa.me/21626999597?text=Bonjour%20CARTE%20DIGITAL%2C%20je%20souhaite%20commander%20une%20Landing%20Page.">
-          Demander un devis ↗
-        </a>
-      </article>
-
-      <article class="web-card reveal">
-        <div class="web-icon">▤</div>
-        <h3>Site Vitrine</h3>
-        <p>
-          Présentez votre entreprise, vos services, vos coordonnées
-          et votre activité avec élégance.
-        </p>
-        <div class="web-price">350 DT<small>5 pages · Prix de lancement</small></div>
-        <a class="web-order" target="_blank" rel="noopener"
-           href="https://wa.me/21626999597?text=Bonjour%20CARTE%20DIGITAL%2C%20je%20souhaite%20commander%20un%20Site%20Vitrine.">
-          Demander un devis ↗
-        </a>
-      </article>
-
-      <article class="web-card reveal">
-        <div class="web-icon">◈</div>
-        <h3>Site Professionnel</h3>
-        <p>
-          Une présence digitale complète avec plusieurs pages
-          pour valoriser votre entreprise et vos prestations.
-        </p>
-        <div class="web-price">500 DT<small>8 pages · Prix de lancement</small></div>
-        <a class="web-order" target="_blank" rel="noopener"
-           href="https://wa.me/21626999597?text=Bonjour%20CARTE%20DIGITAL%2C%20je%20souhaite%20commander%20un%20Site%20Professionnel.">
-          Demander un devis ↗
-        </a>
-      </article>
-
-      <article class="web-card reveal">
-        <div class="web-icon">⌘</div>
-        <h3>Site Professionnel Avancé</h3>
-        <p>
-          Une solution web plus complète avec des fonctionnalités
-          adaptées aux besoins spécifiques de votre activité.
-        </p>
-        <div class="web-price">650 DT<small>Solution avancée · Prix de lancement</small></div>
-        <a class="web-order" target="_blank" rel="noopener"
-           href="https://wa.me/21626999597?text=Bonjour%20CARTE%20DIGITAL%2C%20je%20souhaite%20commander%20un%20Site%20Professionnel%20Avance.">
-          Demander un devis ↗
-        </a>
-      </article>
-
-      <article class="web-card reveal">
-        <div class="web-icon">🛒</div>
-        <h3>Site E-commerce</h3>
-        <p>
-          Une boutique en ligne pour présenter vos produits,
-          recevoir les commandes et développer vos ventes.
-        </p>
-        <div class="web-price">À partir de 800 DT<small>Selon les fonctionnalités demandées</small></div>
-        <a class="web-order" target="_blank" rel="noopener"
-           href="https://wa.me/21626999597?text=Bonjour%20CARTE%20DIGITAL%2C%20je%20souhaite%20creer%20un%20Site%20E-commerce.">
-          Demander un devis ↗
-        </a>
-      </article>
-
-      <article class="web-card reveal">
-        <div class="web-icon">✧</div>
-        <h3>Site Web sur mesure</h3>
-        <p>
-          Un projet personnalisé conçu selon votre identité,
-          vos objectifs et les fonctionnalités souhaitées.
-        </p>
-        <div class="web-price">Sur devis<small>Étude personnalisée de votre projet</small></div>
-        <a class="web-order" target="_blank" rel="noopener"
-           href="https://wa.me/21626999597?text=Bonjour%20CARTE%20DIGITAL%2C%20je%20souhaite%20discuter%20d%27un%20site%20web%20sur%20mesure.">
-          Discuter du projet ↗
-        </a>
-      </article>
-
     </div>
   </div>
 </section>
