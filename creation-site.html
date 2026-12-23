@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -7,470 +8,133 @@
 <meta name="theme-color" content="#080808">
 <title>Création de sites web | CARTE DIGITAL</title>
 <meta name="description" content="Choisissez le modèle et la formule de votre futur site web avec CARTE DIGITAL.">
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
---bg:#080808;
---panel:#111;
---gold:#d4af37;
---gold2:#f1d477;
---white:#f7f5ef;
---muted:#aaa397;
---line:rgba(212,175,55,.25);
+--bg:#080808;--panel:#111;--gold:#d4af37;--gold2:#f1d477;
+--white:#f7f5ef;--muted:#aaa397;--line:rgba(212,175,55,.25);
 }
-
 *{box-sizing:border-box}
-
 html{scroll-behavior:smooth}
-
 body{
 margin:0;
 background:radial-gradient(ellipse at 50% 0,rgba(212,175,55,.13),transparent 38%),var(--bg);
-color:var(--white);
-font-family:'DM Sans',sans-serif;
-line-height:1.6;
+color:var(--white);font-family:'DM Sans',sans-serif;line-height:1.6;
 }
-
 a{color:inherit;text-decoration:none}
-
-.container{
-width:min(1120px,92%);
-margin:auto;
-}
-
-header{
-border-bottom:1px solid var(--line);
-background:#080808ef;
-position:sticky;
-top:0;
-z-index:10;
-backdrop-filter:blur(12px);
-}
-
-nav{
-height:72px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-}
-
-.logo{
-font-weight:900;
-letter-spacing:2px;
-}
-
+.container{width:min(1120px,92%);margin:auto}
+header{border-bottom:1px solid var(--line);background:#080808ef;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
+nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:900;letter-spacing:2px}
 .logo span{color:var(--gold)}
-
-.back{
-color:var(--gold2);
-font-size:13px;
-}
-
-.hero{
-text-align:center;
-padding:70px 0 38px;
-}
-
-.eyebrow{
-color:var(--gold2);
-letter-spacing:3px;
-text-transform:uppercase;
-font-size:11px;
-font-weight:800;
-}
-
+.back{color:var(--gold2);font-size:13px}
+.hero{text-align:center;padding:70px 0 38px}
+.eyebrow{color:var(--gold2);letter-spacing:3px;text-transform:uppercase;font-size:11px;font-weight:800}
 h1,h2,h3,p{margin-top:0}
-
-h1{
-font:700 clamp(36px,6vw,62px)/1.1 'Playfair Display',serif;
-margin:14px 0;
-}
-
+h1{font:700 clamp(36px,6vw,62px)/1.1 'Playfair Display',serif;margin:14px 0}
 h1 span{color:var(--gold2)}
-
-.hero p{
-max-width:700px;
-margin:0 auto;
-color:var(--muted);
-}
-
+.hero p{max-width:700px;margin:0 auto;color:var(--muted)}
 section{padding:34px 0 58px}
+.section-title{text-align:center;margin-bottom:28px}
+.section-title h2{font:700 clamp(26px,4vw,38px) 'Playfair Display',serif;margin:8px 0}
+.section-title p{color:var(--muted);margin:0}
 
-.section-title{
-text-align:center;
-margin-bottom:28px;
+/* ACTIVITE */
+.activity-box{
+max-width:750px;margin:0 auto 25px;padding:22px;
+border:1px solid var(--line);border-radius:15px;
+background:linear-gradient(145deg,#171717,#0e0e0e);
 }
-
-.section-title h2{
-font:700 clamp(26px,4vw,38px) 'Playfair Display',serif;
-margin:8px 0;
-}
-
-.section-title p{
-color:var(--muted);
-margin:0;
-}
+.activity-box label{display:block;color:var(--gold2);font-size:13px;font-weight:800;margin-bottom:9px}
+.activity-box input{width:100%;padding:15px;border:1px solid #48423a;border-radius:9px;background:#090909;color:white;font:inherit;outline:none}
+.activity-box input:focus{border-color:var(--gold)}
+.activity-help{font-size:12px;color:var(--muted);margin:9px 0 0}
+.activity-detected{font-size:12px;color:var(--gold2);margin-top:10px;min-height:18px}
 
 /* MODELES */
-
-.models{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:18px;
-}
-
+.models{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .model{
 background:linear-gradient(145deg,#171717,#0e0e0e);
-border:1px solid #3b321f;
-border-radius:15px;
-padding:12px;
-cursor:pointer;
-transition:.2s;
-position:relative;
+border:1px solid #3b321f;border-radius:15px;padding:12px;
+cursor:pointer;transition:.2s;position:relative;min-width:0;
 }
-
-.model:hover{
-transform:translateY(-4px);
-border-color:var(--gold);
-}
-
-.model.selected{
-border:2px solid var(--gold);
-padding:11px;
-box-shadow:0 0 0 3px #d4af3720;
-}
-
-.model input{
-position:absolute;
-opacity:0;
-pointer-events:none;
-}
-
-.preview{
-height:178px;
-border-radius:9px;
-background:#e9e7e1;
-padding:12px;
-overflow:hidden;
-color:#222;
-position:relative;
-}
-
-.browser{
-height:13px;
-display:flex;
-gap:4px;
-align-items:center;
-margin-bottom:8px;
-}
-
-.browser i{
-width:5px;
-height:5px;
-border-radius:50%;
-background:#aaa;
-}
-
-.mock{
-height:calc(100% - 21px);
-border-radius:4px;
-overflow:hidden;
-position:relative;
-padding:10px;
-}
-
-.mockbar{
-height:9px;
-width:48%;
-background:#252525;
-border-radius:5px;
-margin-bottom:9px;
-}
-
-.mockline{
-height:5px;
-width:70%;
-background:#aaa;
-border-radius:4px;
-margin:6px 0;
-}
-
+.model:hover{transform:translateY(-4px);border-color:var(--gold)}
+.model.selected{border:2px solid var(--gold);padding:11px;box-shadow:0 0 0 3px #d4af3720}
+.model input{position:absolute;opacity:0;pointer-events:none}
+.preview{height:178px;border-radius:9px;background:#e9e7e1;padding:12px;overflow:hidden;color:#222;position:relative}
+.browser{height:13px;display:flex;gap:4px;align-items:center;margin-bottom:8px}
+.browser i{width:5px;height:5px;border-radius:50%;background:#aaa}
+.mock{height:calc(100% - 21px);border-radius:4px;overflow:hidden;position:relative;padding:10px}
+.mockbar{height:9px;width:48%;background:#252525;border-radius:5px;margin-bottom:9px}
+.mockline{height:5px;width:70%;background:#aaa;border-radius:4px;margin:6px 0}
 .mockline.short{width:42%}
-
-.mockgrid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:5px;
-margin-top:12px;
-}
-
-.mockgrid span{
-height:40px;
-border-radius:3px;
-background:#c8c4b9;
-}
-
-.estate .mock{
-background:linear-gradient(120deg,#e8e1d4 0 48%,#b6a68b 48%);
-}
-
-.estate .mock:after{
-content:"IMMO";
-position:absolute;
-right:9px;
-top:30px;
-font:800 18px Georgia;
-color:#fff;
-}
-
-.food .mock{
-background:linear-gradient(135deg,#29372b,#7d6b4d);
-}
-
-.food .mock:after{
-content:"RESTAURANT";
-position:absolute;
-bottom:12px;
-left:12px;
-color:#fff;
-font:bold 13px Georgia;
-}
-
-.corporate .mock{
-background:linear-gradient(120deg,#f5f5f5 0 60%,#d4af37 60%);
-}
-
-.corporate .mock:after{
-content:"BUSINESS";
-position:absolute;
-right:8px;
-top:35px;
-color:#252525;
-font:bold 15px Georgia;
-}
-
-.shop .mock{background:#f4f0e8}
-
-.shop .mockgrid span{
-background:linear-gradient(135deg,#d6c7a8,#faf8f2);
-}
-
-.portfolio .mock{
-background:linear-gradient(135deg,#171717,#4a3b26);
-}
-
-.portfolio .mockbar{background:#e2c77d}
-.portfolio .mockline{background:#888}
-
-.custom .mock{
-background:linear-gradient(135deg,#131c2b,#4a5772);
-}
-
-.custom .mockbar{background:#d4af37}
-
-.model h3{
-font-size:16px;
-margin:12px 3px 2px;
-}
-
-.model p{
-font-size:12px;
-color:var(--muted);
-margin:0 3px 7px;
-}
-
-.choose{
-font-size:11px;
-color:var(--gold2);
-font-weight:800;
-letter-spacing:1px;
-margin:8px 3px 2px;
-}
+.mockgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:12px}
+.mockgrid span{height:40px;border-radius:3px;background:#c8c4b9}
+.mock::after{position:absolute;right:9px;top:35px;font:800 15px Georgia;color:#fff;opacity:.9}
+.theme-1 .mock{background:linear-gradient(120deg,#e8e1d4 0 48%,#b6a68b 48%)}
+.theme-1 .mock::after{content:"PREMIUM"}
+.theme-2 .mock{background:linear-gradient(135deg,#29372b,#7d6b4d)}
+.theme-2 .mock::after{content:"WELCOME"}
+.theme-3 .mock{background:linear-gradient(120deg,#f5f5f5 0 60%,#d4af37 60%)}
+.theme-3 .mock::after{content:"EXPERT"}
+.theme-4 .mock{background:#f4f0e8}
+.theme-4 .mockgrid span{background:linear-gradient(135deg,#d6c7a8,#faf8f2)}
+.theme-5 .mock{background:linear-gradient(135deg,#171717,#4a3b26)}
+.theme-5 .mockbar{background:#e2c77d}
+.theme-5 .mockline{background:#888}
+.theme-6 .mock{background:linear-gradient(135deg,#131c2b,#4a5772)}
+.theme-6 .mockbar{background:#d4af37}
+.model h3{font-size:16px;margin:12px 3px 2px}
+.model p{font-size:12px;color:var(--muted);margin:0 3px 7px}
+.choose{font-size:11px;color:var(--gold2);font-weight:800;letter-spacing:1px;margin:8px 3px 2px}
+.model-number{position:absolute;top:18px;right:18px;background:#080808d9;color:var(--gold2);border:1px solid #d4af3766;border-radius:20px;padding:3px 8px;font-size:10px;z-index:2}
 
 /* PACKAGES */
-
-.packages{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:13px;
-}
-
-.package{
-border:1px solid #393123;
-border-radius:12px;
-padding:17px;
-background:#101010;
-cursor:pointer;
-}
-
-.package.selected{
-border:2px solid var(--gold);
-padding:16px;
-background:#19160f;
-}
-
+.packages{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.package{border:1px solid #393123;border-radius:12px;padding:17px;background:#101010;cursor:pointer}
+.package.selected{border:2px solid var(--gold);padding:16px;background:#19160f}
 .package input{accent-color:var(--gold)}
-
-.package-head{
-display:flex;
-justify-content:space-between;
-gap:8px;
-align-items:center;
-}
-
+.package-head{display:flex;justify-content:space-between;gap:8px;align-items:center}
 .package strong{font-size:15px}
-
-.price{
-color:var(--gold2);
-font-weight:800;
-white-space:nowrap;
-}
-
+.price{color:var(--gold2);font-weight:800;white-space:nowrap}
 .package small{color:var(--muted)}
 
 /* FORM */
-
-.form-card{
-max-width:850px;
-margin:0 auto;
-background:linear-gradient(145deg,#171717,#0e0e0e);
-border:1px solid var(--line);
-border-radius:17px;
-padding:25px;
-}
-
-.form-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:15px;
-}
-
-.field{
-display:flex;
-flex-direction:column;
-gap:6px;
-}
-
+.form-card{max-width:850px;margin:0 auto;background:linear-gradient(145deg,#171717,#0e0e0e);border:1px solid var(--line);border-radius:17px;padding:25px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{display:flex;flex-direction:column;gap:6px}
 .field.full{grid-column:1/-1}
-
-label{
-font-size:12px;
-color:var(--gold2);
-font-weight:700;
-}
-
-input,select,textarea{
-width:100%;
-padding:13px;
-border:1px solid #48423a;
-border-radius:8px;
-background:#090909;
-color:white;
-font:inherit;
-outline:none;
-}
-
-input:focus,select:focus,textarea:focus{
-border-color:var(--gold);
-}
-
-textarea{
-min-height:110px;
-resize:vertical;
-}
-
-.summary{
-background:#0a0a0a;
-border:1px solid var(--line);
-border-radius:10px;
-padding:13px;
-margin:18px 0;
-color:#ddd;
-font-size:13px;
-}
-
+.field label{font-size:12px;color:var(--gold2);font-weight:700}
+input,select,textarea{width:100%;padding:13px;border:1px solid #48423a;border-radius:8px;background:#090909;color:white;font:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+textarea{min-height:110px;resize:vertical}
+.summary{background:#0a0a0a;border:1px solid var(--line);border-radius:10px;padding:13px;margin:18px 0;color:#ddd;font-size:13px}
 .summary b{color:var(--gold2)}
-
-button{
-border:0;
-border-radius:8px;
-background:linear-gradient(135deg,var(--gold2),#bd9224);
-color:#17120a;
-font-weight:800;
-padding:15px 22px;
-cursor:pointer;
-width:100%;
-font-size:14px;
-}
-
-button:disabled{
-opacity:.55;
-cursor:wait;
-}
-
-.notice{
-font-size:12px;
-color:var(--muted);
-margin:12px 0;
-}
-
-.message{
-display:none;
-margin-top:14px;
-padding:13px;
-border-radius:8px;
-text-align:center;
-}
-
-.message.ok{
-display:block;
-background:#12351f;
-color:#a8e6b8;
-}
-
-.message.err{
-display:block;
-background:#401919;
-color:#ffc0c0;
-}
-
-footer{
-border-top:1px solid var(--line);
-padding:23px 0;
-color:var(--muted);
-font-size:12px;
-}
-
-.foot{
-display:flex;
-justify-content:space-between;
-gap:10px;
-flex-wrap:wrap;
-}
-
-@media(max-width:800px){
-.models{grid-template-columns:repeat(2,1fr)}
-.packages{grid-template-columns:1fr 1fr}
-}
-
+button{border:0;border-radius:8px;background:linear-gradient(135deg,var(--gold2),#bd9224);color:#17120a;font-weight:800;padding:15px 22px;cursor:pointer;width:100%;font-size:14px}
+button:disabled{opacity:.55;cursor:wait}
+.notice{font-size:12px;color:var(--muted);margin:12px 0}
+.message{display:none;margin-top:14px;padding:13px;border-radius:8px;text-align:center}
+.message.ok{display:block;background:#12351f;color:#a8e6b8}
+.message.err{display:block;background:#401919;color:#ffc0c0}
+footer{border-top:1px solid var(--line);padding:23px 0;color:var(--muted);font-size:12px}
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:800px){.models{grid-template-columns:repeat(2,1fr)}.packages{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){
 .models,.packages,.form-grid{grid-template-columns:1fr}
 .field.full{grid-column:auto}
 .hero{padding:48px 0 25px}
 .preview{height:165px}
 .form-card{padding:17px}
+.activity-box{padding:16px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
 <div class="container">
 <nav>
@@ -492,116 +156,27 @@ Les aperçus sont des maquettes illustratives, personnalisables selon votre acti
 </p>
 </section>
 
-<!-- ETAPE 01 : MODELES -->
+<!-- ACTIVITE DU CLIENT -->
+<section style="padding-top:10px;padding-bottom:15px">
+<div class="activity-box">
+<label for="activity">Quel est votre secteur d'activité ?</label>
+<input id="activity" name="activity" maxlength="120" placeholder="Ex : Immobilier, Restaurant, Vêtements, Clinique, Location de voitures...">
+<p class="activity-help">Écrivez votre activité pour découvrir six modèles adaptés à votre domaine.</p>
+<div class="activity-detected" id="activityDetected">Six modèles vous attendent. Saisissez votre activité pour personnaliser les exemples.</div>
+</div>
+</section>
 
+<!-- ETAPE 01 : MODELES -->
 <section>
 <div class="section-title">
 <div class="eyebrow">Étape 01</div>
 <h2>Choisissez un modèle visuel</h2>
-<p>Sélectionnez le style qui correspond le mieux à votre activité.</p>
+<p id="modelsSubtitle">Sélectionnez le style qui correspond le mieux à votre activité.</p>
 </div>
-
-<div class="models" id="models">
-
-<label class="model selected" data-model="immobilier">
-<input type="radio" name="model" value="immobilier" checked>
-<div class="preview">
-<div class="browser"><i></i><i></i><i></i></div>
-<div class="mock estate">
-<div class="mockbar"></div>
-<div class="mockline"></div>
-<div class="mockline short"></div>
-<div class="mockgrid"><span></span><span></span><span></span></div>
-</div>
-</div>
-<h3>Immobilier</h3>
-<p>Agences, vente et location.</p>
-<div class="choose">CHOISIR CE MODÈLE</div>
-</label>
-
-<label class="model" data-model="restaurant">
-<input type="radio" name="model" value="restaurant">
-<div class="preview">
-<div class="browser"><i></i><i></i><i></i></div>
-<div class="mock food">
-<div class="mockbar"></div>
-<div class="mockline"></div>
-<div class="mockline short"></div>
-</div>
-</div>
-<h3>Restaurant & Café</h3>
-<p>Présentation, réservation et contact.</p>
-<div class="choose">CHOISIR CE MODÈLE</div>
-</label>
-
-<label class="model" data-model="entreprise">
-<input type="radio" name="model" value="entreprise">
-<div class="preview">
-<div class="browser"><i></i><i></i><i></i></div>
-<div class="mock corporate">
-<div class="mockbar"></div>
-<div class="mockline"></div>
-<div class="mockline short"></div>
-<div class="mockgrid"><span></span><span></span><span></span></div>
-</div>
-</div>
-<h3>Entreprise</h3>
-<p>Site vitrine et services professionnels.</p>
-<div class="choose">CHOISIR CE MODÈLE</div>
-</label>
-
-<label class="model" data-model="ecommerce">
-<input type="radio" name="model" value="ecommerce">
-<div class="preview">
-<div class="browser"><i></i><i></i><i></i></div>
-<div class="mock shop">
-<div class="mockbar"></div>
-<div class="mockline"></div>
-<div class="mockgrid"><span></span><span></span><span></span></div>
-</div>
-</div>
-<h3>E-commerce</h3>
-<p>Boutique et catalogue de produits.</p>
-<div class="choose">CHOISIR CE MODÈLE</div>
-</label>
-
-<label class="model" data-model="portfolio">
-<input type="radio" name="model" value="portfolio">
-<div class="preview">
-<div class="browser"><i></i><i></i><i></i></div>
-<div class="mock portfolio">
-<div class="mockbar"></div>
-<div class="mockline"></div>
-<div class="mockline short"></div>
-<div class="mockgrid"><span></span><span></span><span></span></div>
-</div>
-</div>
-<h3>Portfolio / Personnel</h3>
-<p>Freelance, créatif et professionnel.</p>
-<div class="choose">CHOISIR CE MODÈLE</div>
-</label>
-
-<label class="model" data-model="sur-mesure">
-<input type="radio" name="model" value="sur-mesure">
-<div class="preview">
-<div class="browser"><i></i><i></i><i></i></div>
-<div class="mock custom">
-<div class="mockbar"></div>
-<div class="mockline"></div>
-<div class="mockline short"></div>
-<div class="mockgrid"><span></span><span></span><span></span></div>
-</div>
-</div>
-<h3>Design sur mesure</h3>
-<p>Une direction visuelle personnalisée.</p>
-<div class="choose">CHOISIR CE MODÈLE</div>
-</label>
-
-</div>
+<div class="models" id="models"></div>
 </section>
 
 <!-- ETAPE 02 : PACKAGES -->
-
 <section>
 <div class="section-title">
 <div class="eyebrow">Étape 02</div>
@@ -610,66 +185,45 @@ Les aperçus sont des maquettes illustratives, personnalisables selon votre acti
 </div>
 
 <div class="packages" id="packages">
-
 <label class="package selected" data-package="Landing Page" data-price="200">
-<div class="package-head">
-<strong>Landing Page</strong>
-<span class="price">200 DT</span>
-</div>
+<div class="package-head"><strong>Landing Page</strong><span class="price">200 DT</span></div>
 <small>1 page</small>
 <p><input type="radio" name="package" value="Landing Page" checked> Sélectionner</p>
 </label>
 
 <label class="package" data-package="Site Vitrine" data-price="350">
-<div class="package-head">
-<strong>Site Vitrine</strong>
-<span class="price">350 DT</span>
-</div>
+<div class="package-head"><strong>Site Vitrine</strong><span class="price">350 DT</span></div>
 <small>5 pages</small>
 <p><input type="radio" name="package" value="Site Vitrine"> Sélectionner</p>
 </label>
 
 <label class="package" data-package="Site Professionnel" data-price="500">
-<div class="package-head">
-<strong>Site Professionnel</strong>
-<span class="price">500 DT</span>
-</div>
+<div class="package-head"><strong>Site Professionnel</strong><span class="price">500 DT</span></div>
 <small>8 pages</small>
 <p><input type="radio" name="package" value="Site Professionnel"> Sélectionner</p>
 </label>
 
 <label class="package" data-package="Site Professionnel Avancé" data-price="650">
-<div class="package-head">
-<strong>Professionnel Avancé</strong>
-<span class="price">650 DT</span>
-</div>
+<div class="package-head"><strong>Professionnel Avancé</strong><span class="price">650 DT</span></div>
 <small>Fonctionnalités avancées</small>
 <p><input type="radio" name="package" value="Site Professionnel Avancé"> Sélectionner</p>
 </label>
 
 <label class="package" data-package="Site E-commerce" data-price="800">
-<div class="package-head">
-<strong>Site E-commerce</strong>
-<span class="price">À partir de 800 DT</span>
-</div>
+<div class="package-head"><strong>Site E-commerce</strong><span class="price">À partir de 800 DT</span></div>
 <small>Boutique en ligne</small>
 <p><input type="radio" name="package" value="Site E-commerce"> Sélectionner</p>
 </label>
 
 <label class="package" data-package="Site Web sur mesure" data-price="0">
-<div class="package-head">
-<strong>Sur mesure</strong>
-<span class="price">Sur devis</span>
-</div>
+<div class="package-head"><strong>Sur mesure</strong><span class="price">Sur devis</span></div>
 <small>Selon votre projet</small>
 <p><input type="radio" name="package" value="Site Web sur mesure"> Sélectionner</p>
 </label>
-
 </div>
 </section>
 
 <!-- ETAPE 03 : COORDONNEES -->
-
 <section>
 <div class="section-title">
 <div class="eyebrow">Étape 03</div>
@@ -678,9 +232,7 @@ Les aperçus sont des maquettes illustratives, personnalisables selon votre acti
 </div>
 
 <div class="form-card">
-
 <form id="websiteOrderForm">
-
 <div class="form-grid">
 
 <div class="field">
@@ -709,29 +261,20 @@ Les aperçus sont des maquettes illustratives, personnalisables selon votre acti
 </div>
 
 <div class="field">
-<label for="activity">Votre secteur d'activité</label>
-<input id="activity" name="activity" maxlength="120" placeholder="Immobilier, restaurant, commerce...">
+<label for="activityConfirm">Votre secteur d'activité</label>
+<input id="activityConfirm" name="activity_display" maxlength="120" placeholder="Votre secteur d'activité">
 </div>
 
 <div class="field full">
 <label for="message">Décrivez votre besoin</label>
 <textarea id="message" name="message" maxlength="2000" placeholder="Quelles pages ou fonctionnalités souhaitez-vous ? Avez-vous déjà un logo, un domaine ou des textes ?"></textarea>
 </div>
-
 </div>
 
-<div class="summary" id="summary">
-<b>Votre sélection :</b> Modèle Immobilier · Landing Page · 200 DT
-</div>
-
-<p class="notice">
-En envoyant ce formulaire, vous acceptez que CARTE DIGITAL utilise ces informations uniquement pour traiter votre demande et vous contacter.
-</p>
-
+<div class="summary" id="summary"><b>Votre sélection :</b> Modèle Immobilier · Landing Page · 200 DT</div>
+<p class="notice">En envoyant ce formulaire, vous acceptez que CARTE DIGITAL utilise ces informations uniquement pour traiter votre demande et vous contacter.</p>
 <button id="submitBtn" type="submit">Envoyer ma demande</button>
-
 <div class="message" id="formMessage" role="status" aria-live="polite"></div>
-
 </form>
 </div>
 </section>
@@ -754,96 +297,352 @@ En envoyant ce formulaire, vous acceptez que CARTE DIGITAL utilise ces informati
 const SUPABASE_URL = "https://qgrrgvqeveqcusvzaump.supabase.co";
 const SUPABASE_KEY = "sb_publishable_MZaIjhV4gLUkOV4E9iZb0w_Y12deY0J";
 
-const db = window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
-);
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 /* ==========================================
-   SELECTION DU MODELE ET DE LA FORMULE
+   MODELES PAR SECTEUR D'ACTIVITE
+   Les six emplacements restent les mêmes.
+   Seuls les titres et descriptions changent.
+========================================== */
+
+const modelKeys = [
+"immobilier","restaurant","entreprise","ecommerce","portfolio","sur-mesure"
+];
+
+const presets = {
+general:{
+label:"activité",
+models:[
+["Site vitrine moderne","Présentation claire de votre activité et de vos services."],
+["Accueil premium","Une page d'accueil élégante pour attirer vos clients."],
+["Services professionnels","Présentez vos prestations et vos avantages."],
+["Catalogue en ligne","Présentez vos produits avec leurs informations."],
+["Présentation personnelle","Un espace pour présenter votre profil et votre travail."],
+["Design personnalisé","Une identité visuelle adaptée à votre projet."]
+]
+},
+immobilier:{
+label:"Immobilier",
+models:[
+["Agence immobilière","Présentation de votre agence, équipe et services."],
+["Vente de biens","Mise en valeur des maisons, appartements et terrains."],
+["Location immobilière","Présentez vos biens disponibles à la location."],
+["Promotion immobilière","Projets neufs, résidences et programmes immobiliers."],
+["Immobilier de luxe","Design premium pour villas et biens haut de gamme."],
+["Portail immobilier","Recherche et présentation de plusieurs annonces."]
+]
+},
+restaurant:{
+label:"Restaurant & Café",
+models:[
+["Restaurant élégant","Présentation du restaurant, ambiance et spécialités."],
+["Café moderne","Un site moderne pour votre café et vos services."],
+["Restaurant traditionnel","Une présentation chaleureuse de votre établissement."],
+["Restaurant gastronomique","Un design raffiné pour une cuisine premium."],
+["Pizzeria & Fast Food","Mise en avant des spécialités et coordonnées."],
+["Salon de thé","Une présentation élégante de votre salon de thé."]
+]
+},
+vetements:{
+label:"Mode & Vêtements",
+models:[
+["Boutique de vêtements","Présentez vos collections et nouveautés."],
+["Mode femme","Un univers élégant dédié à la mode féminine."],
+["Mode homme","Un design moderne pour vos collections homme."],
+["Mode enfants","Un site coloré pour les vêtements enfants."],
+["Chaussures & Accessoires","Présentez chaussures, sacs et accessoires."],
+["Boutique en ligne","Un catalogue de produits avec présentation premium."]
+]
+},
+clinique:{
+label:"Clinique & Santé",
+models:[
+["Clinique médicale","Présentation de la clinique et de ses spécialités."],
+["Cabinet médical","Informations pratiques et présentation du médecin."],
+["Centre dentaire","Un site professionnel pour les soins dentaires."],
+["Centre esthétique","Présentation des soins et prestations."],
+["Laboratoire médical","Services, horaires et informations utiles."],
+["Centre paramédical","Présentation des professionnels et spécialités."]
+]
+},
+pharmacie:{
+label:"Pharmacie",
+models:[
+["Pharmacie moderne","Présentation de votre pharmacie et coordonnées."],
+["Parapharmacie","Mise en avant des catégories et produits."],
+["Pharmacie de quartier","Un site simple avec horaires et localisation."],
+["Pharmacie premium","Une identité visuelle moderne et élégante."],
+["Catalogue santé","Présentation des gammes et services disponibles."],
+["Pharmacie professionnelle","Une vitrine complète pour votre établissement."]
+]
+},
+location:{
+label:"Location de voitures",
+models:[
+["Agence de location","Présentation de votre agence et services."],
+["Location citadine","Mise en avant des voitures économiques."],
+["Location premium","Un design haut de gamme pour véhicules premium."],
+["Location SUV & 4x4","Présentez vos véhicules et catégories."],
+["Location touristique","Une vitrine pour les visiteurs et voyageurs."],
+["Flotte automobile","Présentation de votre parc de véhicules."]
+]
+},
+voyage:{
+label:"Voyage & Tourisme",
+models:[
+["Agence de voyage","Présentation des services et destinations."],
+["Circuits touristiques","Mettez en valeur vos circuits et excursions."],
+["Hôtel & Hébergement","Présentez les chambres et services."],
+["Maison d'hôtes","Un site chaleureux pour votre établissement."],
+["Voyages organisés","Présentez vos offres et programmes."],
+["Tourisme premium","Un design élégant pour les séjours haut de gamme."]
+]
+},
+beaute:{
+label:"Beauté & Bien-être",
+models:[
+["Salon de coiffure","Présentation du salon et de ses prestations."],
+["Institut de beauté","Un design élégant pour vos soins."],
+["Barber Shop","Une identité visuelle moderne pour votre salon."],
+["Spa & Bien-être","Présentez vos espaces et vos services."],
+["Onglerie","Mise en valeur de vos prestations et réalisations."],
+["Centre esthétique","Un site professionnel pour votre activité."]
+]
+},
+education:{
+label:"Éducation & Formation",
+models:[
+["École privée","Présentation de l'établissement et programmes."],
+["Centre de formation","Catalogue des formations et spécialités."],
+["Établissement scolaire","Informations, activités et présentation."],
+["Cours particuliers","Présentation des cours et enseignants."],
+["Formation professionnelle","Un site pour présenter vos programmes."],
+["Académie en ligne","Présentation de vos formations et services."]
+]
+},
+construction:{
+label:"Bâtiment & Construction",
+models:[
+["Entreprise de bâtiment","Présentation des travaux et prestations."],
+["Architecture","Un portfolio élégant de vos réalisations."],
+["Décoration intérieure","Présentez vos projets et votre style."],
+["Travaux & Rénovation","Mettez en avant vos services et chantiers."],
+["Menuiserie","Présentation de vos créations et réalisations."],
+["Bureau d'études","Une vitrine professionnelle pour votre expertise."]
+]
+},
+automobile:{
+label:"Automobile",
+models:[
+["Garage automobile","Présentation du garage et des services."],
+["Concession automobile","Mise en valeur des véhicules disponibles."],
+["Lavage automobile","Présentation des prestations et tarifs."],
+["Pièces automobiles","Catalogue de pièces et accessoires."],
+["Réparation & Entretien","Présentation des services techniques."],
+["Showroom automobile","Une vitrine moderne pour vos véhicules."]
+]
+},
+services:{
+label:"Services professionnels",
+models:[
+["Cabinet professionnel","Présentation de votre expertise et services."],
+["Agence de communication","Portfolio et présentation des prestations."],
+["Cabinet juridique","Un site sobre et professionnel."],
+["Comptabilité & Conseil","Présentation de vos services et compétences."],
+["Entreprise de services","Une vitrine complète pour votre entreprise."],
+["Consultant indépendant","Un site personnel et professionnel."]
+]
+}
+};
+
+/* ==========================================
+   DETECTION DE L'ACTIVITE
+========================================== */
+
+const activityInput = document.getElementById("activity");
+const activityConfirm = document.getElementById("activityConfirm");
+const activityDetected = document.getElementById("activityDetected");
+const modelsContainer = document.getElementById("models");
+const modelsSubtitle = document.getElementById("modelsSubtitle");
+
+const keywords = [
+{key:"immobilier",words:["immobilier","agence immobiliere","immobiliere","immobilières","location appartement","vente maison","promoteur immobilier","syndic"]},
+{key:"restaurant",words:["restaurant","resto","cafe","café","coffee","pizzeria","pizza","fast food","fast-food","salon de the","salon de thé","snack","traiteur"]},
+{key:"vetements",words:["vetement","vêtement","vetements","vêtements","habillement","mode","boutique","chaussure","chaussures","pret a porter","prêt-à-porter","fashion","textile"]},
+{key:"clinique",words:["clinique","medecin","médecin","medical","médical","cabinet medical","cabinet médical","dentiste","dentaire","centre de sante","centre de santé","laboratoire","paramedical","paramédical"]},
+{key:"pharmacie",words:["pharmacie","parapharmacie","pharmacien"]},
+{key:"location",words:["location voiture","location de voiture","location des voitures","rent car","rent a car","rent-a-car","voiture","automobile rental"]},
+{key:"voyage",words:["voyage","voyages","tourisme","agence de voyage","hotel","hôtel","maison d'hotes","maison d'hôtes","excursion","travel","tour operator"]},
+{key:"beaute",words:["beaute","beauté","coiffure","coiffeur","barber","barbier","esthetique","esthétique","spa","bien etre","bien-être","onglerie","maquillage"]},
+{key:"education",words:["ecole","école","scolaire","formation","centre de formation","academie","académie","universite","université","cours","enseignement","education","éducation"]},
+{key:"construction",words:["construction","batiment","bâtiment","architecte","architecture","renovation","rénovation","menuiserie","decoration","décoration","travaux","bureaux d'etudes","bureau d'études"]},
+{key:"automobile",words:["garage","concession","lavage auto","mecanique","mécanique","pieces auto","pièces auto","carrosserie","entretien automobile"]},
+{key:"services",words:["agence","entreprise","service","services","consultant","consulting","avocat","juridique","comptable","comptabilite","comptabilité","marketing","informatique","developpement","développement","freelance"]}
+];
+
+function normalizeText(value){
+return String(value||"")
+.toLowerCase()
+.normalize("NFD")
+.replace(/[\u0300-\u036f]/g,"")
+.trim();
+}
+
+function detectActivity(value){
+const text=normalizeText(value);
+if(!text)return "general";
+
+for(const group of keywords){
+for(const word of group.words){
+if(text.includes(normalizeText(word)))return group.key;
+}
+}
+return "general";
+}
+
+/* ==========================================
+   SELECTION DU MODELE
 ========================================== */
 
 let selectedModel = "immobilier";
 let selectedPackage = "Landing Page";
 let selectedPrice = "200";
+let currentPreset = "general";
+let modelNames = {};
 
-const modelNames = {
-immobilier:"Immobilier",
-restaurant:"Restaurant & Café",
-entreprise:"Entreprise",
-ecommerce:"E-commerce",
-portfolio:"Portfolio / Personnel",
-"sur-mesure":"Design sur mesure"
-};
+function renderModels(presetKey){
+const preset = presets[presetKey] || presets.general;
+currentPreset = presetKey;
+modelNames = {};
+
+modelsContainer.innerHTML = "";
+
+preset.models.forEach((item,index)=>{
+const key = modelKeys[index];
+const title = item[0];
+const description = item[1];
+
+modelNames[key] = title;
+
+const card = document.createElement("label");
+card.className = "model";
+card.dataset.model = key;
+
+if(index===0)card.classList.add("selected");
+
+const radio = document.createElement("input");
+radio.type = "radio";
+radio.name = "model";
+radio.value = key;
+radio.checked = index===0;
+
+const number = document.createElement("span");
+number.className = "model-number";
+number.textContent = "MODÈLE "+(index+1);
+
+const preview = document.createElement("div");
+preview.className = "preview";
+
+const browser = document.createElement("div");
+browser.className = "browser";
+browser.innerHTML = "<i></i><i></i><i></i>";
+
+const mock = document.createElement("div");
+mock.className = "mock theme-"+(index+1);
+
+const bar = document.createElement("div");
+bar.className = "mockbar";
+
+const line1 = document.createElement("div");
+line1.className = "mockline";
+
+const line2 = document.createElement("div");
+line2.className = "mockline short";
+
+const grid = document.createElement("div");
+grid.className = "mockgrid";
+grid.innerHTML = "<span></span><span></span><span></span>";
+
+mock.append(bar,line1,line2,grid);
+preview.append(browser,mock);
+
+const heading = document.createElement("h3");
+heading.textContent = title;
+
+const desc = document.createElement("p");
+desc.textContent = description;
+
+const choose = document.createElement("div");
+choose.className = "choose";
+choose.textContent = "CHOISIR CE MODÈLE";
+
+card.append(radio,number,preview,heading,desc,choose);
+
+card.addEventListener("click",()=>{
+document.querySelectorAll(".model").forEach(x=>x.classList.remove("selected"));
+card.classList.add("selected");
+radio.checked=true;
+selectedModel=key;
+updateSummary();
+});
+
+modelsContainer.appendChild(card);
+});
+
+selectedModel = modelKeys[0];
+
+const activityLabel = preset.label==="activité" ? "votre activité" : preset.label;
+modelsSubtitle.textContent = "Six inspirations de sites web adaptées à : "+activityLabel+".";
+activityDetected.textContent = presetKey==="general"
+? "Activité non reconnue : nous affichons six modèles généraux personnalisables."
+: "Activité détectée : "+preset.label+" — voici six inspirations adaptées.";
+
+updateSummary();
+}
+
+function refreshModelsFromActivity(){
+const value=activityInput.value;
+activityConfirm.value=value;
+const detected=detectActivity(value);
+renderModels(detected);
+}
+
+activityInput.addEventListener("input",refreshModelsFromActivity);
+
+/* ==========================================
+   FORMULES ET RESUME
+========================================== */
 
 const summary = document.getElementById("summary");
 
 function updateSummary(){
-
 const priceText =
-selectedPrice === "0"
+selectedPrice==="0"
 ? "Sur devis"
-: selectedPackage === "Site E-commerce"
+: selectedPackage==="Site E-commerce"
 ? "À partir de 800 DT"
-: selectedPrice + " DT";
+: selectedPrice+" DT";
 
 summary.innerHTML =
-"<b>Votre sélection :</b> " +
-modelNames[selectedModel] +
-" · " +
-selectedPackage +
-" · " +
-priceText;
-
+"<b>Votre sélection :</b> "+
+(modelNames[selectedModel]||selectedModel)+
+" · "+selectedPackage+" · "+priceText;
 }
 
-/* Choix du modele */
-
-document.querySelectorAll(".model").forEach(card=>{
-
-card.addEventListener("click",()=>{
-
-document.querySelectorAll(".model").forEach(x=>{
-x.classList.remove("selected");
-});
-
-card.classList.add("selected");
-
-card.querySelector("input").checked=true;
-
-selectedModel=card.dataset.model;
-
-updateSummary();
-
-});
-
-});
-
-/* Choix de la formule */
-
 document.querySelectorAll(".package").forEach(card=>{
-
 card.addEventListener("click",()=>{
-
-document.querySelectorAll(".package").forEach(x=>{
-x.classList.remove("selected");
-});
-
+document.querySelectorAll(".package").forEach(x=>x.classList.remove("selected"));
 card.classList.add("selected");
-
 card.querySelector("input").checked=true;
-
 selectedPackage=card.dataset.package;
 selectedPrice=card.dataset.price;
-
 updateSummary();
-
 });
-
 });
 
 /* ==========================================
    ENREGISTREMENT DE LA COMMANDE
+   Même table et mêmes colonnes existantes.
 ========================================== */
 
 const form=document.getElementById("websiteOrderForm");
@@ -851,7 +650,6 @@ const submitBtn=document.getElementById("submitBtn");
 const formMessage=document.getElementById("formMessage");
 
 form.addEventListener("submit",async event=>{
-
 event.preventDefault();
 
 formMessage.className="message";
@@ -861,99 +659,62 @@ if(!form.reportValidity())return;
 
 const fd=new FormData(form);
 
+const activityValue=String(fd.get("activity_display")||"").trim();
+
 const order={
-
 service_type:"website",
-
-website_model:selectedModel,
-
+website_model:modelNames[selectedModel]||selectedModel,
 website_package:selectedPackage,
-
-website_price:selectedPrice==="0"
-?null
-:Number(selectedPrice),
-
+website_price:selectedPrice==="0"?null:Number(selectedPrice),
 full_name:String(fd.get("full_name")||"").trim(),
-
 phone:String(fd.get("phone")||"").trim(),
-
 email:String(fd.get("email")||"").trim()||null,
-
 company:String(fd.get("company")||"").trim()||null,
-
 city:String(fd.get("city")||"").trim(),
-
-activity:String(fd.get("activity")||"").trim()||null,
-
+activity:activityValue||null,
 message:String(fd.get("message")||"").trim()||null,
-
 status:"new"
-
 };
 
 submitBtn.disabled=true;
 submitBtn.textContent="Envoi en cours...";
 
 try{
-
-const {error}=await db
-.from("service_orders")
-.insert([order]);
-
+const {error}=await db.from("service_orders").insert([order]);
 if(error)throw error;
 
 form.reset();
 
-/* Retour aux selections initiales */
+/* Réinitialiser les modèles et les formules */
+activityInput.value="";
+activityConfirm.value="";
+renderModels("general");
 
-document.querySelectorAll(".model").forEach(x=>{
-x.classList.remove("selected");
-});
+document.querySelectorAll(".package").forEach(x=>x.classList.remove("selected"));
+const defaultPackage=document.querySelector('.package[data-package="Landing Page"]');
+defaultPackage.classList.add("selected");
+defaultPackage.querySelector("input").checked=true;
 
-document.querySelector('.model[data-model="immobilier"]').classList.add("selected");
-
-document.querySelector('.model[data-model="immobilier"] input').checked=true;
-
-document.querySelectorAll(".package").forEach(x=>{
-x.classList.remove("selected");
-});
-
-document.querySelector('.package[data-package="Landing Page"]').classList.add("selected");
-
-document.querySelector('.package[data-package="Landing Page"] input').checked=true;
-
-selectedModel="immobilier";
 selectedPackage="Landing Page";
 selectedPrice="200";
-
 updateSummary();
 
 formMessage.className="message ok";
-
-formMessage.textContent=
-"Votre demande a été enregistrée avec succès. CARTE DIGITAL vous contactera prochainement.";
+formMessage.textContent="Votre demande a été enregistrée avec succès. CARTE DIGITAL vous contactera prochainement.";
 
 }catch(error){
-
 console.error(error);
-
 formMessage.className="message err";
-
-formMessage.textContent=
-"Impossible d'enregistrer votre demande. Vérifiez la configuration de la base de données puis réessayez.";
-
+formMessage.textContent="Impossible d'enregistrer votre demande. Vérifiez la configuration de la base de données puis réessayez.";
 }finally{
-
 submitBtn.disabled=false;
 submitBtn.textContent="Envoyer ma demande";
-
 }
-
 });
 
+/* Initialisation */
+renderModels("general");
 updateSummary();
-
 </script>
-
 </body>
 </html>
