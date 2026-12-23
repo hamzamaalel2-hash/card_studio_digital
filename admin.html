@@ -65,6 +65,7 @@ body.authenticated .admin-shell{grid-template-columns:255px minmax(0,1fr)}
  <div class="brand"><div class="brand-mark">✦ CARTE DIGITAL</div><div class="brand-sub">ADMINISTRATION • STUDIO</div></div>
  <nav class="nav-list" aria-label="Navigation principale">
   <button class="nav-btn active" data-section="dashboard" onclick="showSection('dashboard',this)">⌂ &nbsp; Dashboard</button>
+  <button class="nav-btn" data-section="orders" onclick="showSection('orders',this)">▤ &nbsp; Gestion des commandes</button>
   <button class="nav-btn" data-section="cards" onclick="showSection('cards',this)">▣ &nbsp; Gestion des cartes</button>
   <button class="nav-btn" data-section="products" onclick="showSection('products',this)">◇ &nbsp; Gestion des produits</button>
   <button class="nav-btn" data-section="settings" onclick="showSection('settings',this)">⚙ &nbsp; Paramètres</button>
@@ -89,7 +90,26 @@ body.authenticated .admin-shell{grid-template-columns:255px minmax(0,1fr)}
   <div class="stat-card"><div class="stat-label">Cartes Restaurant</div><div class="stat-value" id="statRestaurantCards">—</div></div>
   <div class="stat-card"><div class="stat-label">Produits enregistrés</div><div class="stat-value" id="statProducts">—</div></div>
  </div>
+ <div class="card"><h2>Commandes récentes</h2><p class="page-intro">Toutes les demandes de cartes et de sites web arrivent ici.</p><div id="dashboardOrdersPreview">Chargement des commandes...</div><button onclick="showSection('orders')">Voir toutes les commandes</button></div>
  <div class="card"><h2>Accès rapides</h2><button onclick="showSection('cards')">Gérer les cartes</button><button onclick="newCard();showSection('cards')">+ Nouvelle carte</button><button class="secondary" onclick="showSection('products')">Gérer les produits</button></div>
+</section>
+
+<section id="section-orders" class="page-section">
+ <div class="card">
+  <h2>Gestion des commandes</h2>
+  <p class="page-intro">Commandes Business Card, CV Card, Restaurant Card et Création de site web, réunies dans un seul espace.</p>
+  <div class="stats-grid">
+   <div class="stat-card"><div class="stat-label">Total des commandes</div><div class="stat-value" id="ordersTotal">—</div></div>
+   <div class="stat-card"><div class="stat-label">Nouvelles / sans statut</div><div class="stat-value" id="ordersNew">—</div></div>
+  </div>
+  <div class="toolbar">
+   <input id="orderSearch" type="search" placeholder="Rechercher nom, téléphone, email..." oninput="renderOrders()">
+   <select id="orderTypeFilter" onchange="renderOrders()"><option value="all">Tous les services</option><option value="business">Business Card</option><option value="cv">CV Card</option><option value="restaurant">Restaurant Card</option><option value="website">Création de site web</option></select>
+  </div>
+  <button class="secondary" onclick="loadOrders()">↻ Actualiser les commandes</button>
+  <div id="ordersStatus" class="hint" role="status"></div>
+  <div id="ordersList">Chargement des commandes...</div>
+ </div>
 </section>
 
 <section id="section-cards" class="page-section">
@@ -272,9 +292,77 @@ let portfolioProjects=[];
 let portfolioTouched=false;
 let allClients=[];
 let allProducts=[];
+let allOrders=[];
 function el(id){return document.getElementById(id)}
 function setStatus(message){el("status").textContent=message}
 function resetColors(){colorFields.forEach(f=>el(f).value=defaultColors[f])}
+function orderServiceLabel(type){
+ const labels={business:"Business Card",cv:"CV Card",restaurant:"Restaurant Card",website:"Création de site web"};
+ return labels[type]||type||"Service non précisé";
+}
+function orderStatusLabel(status){
+ const labels={new:"Nouvelle",pending:"En attente",processing:"En cours",completed:"Terminée",cancelled:"Annulée",nouvelle:"Nouvelle",en_attente:"En attente",en_cours:"En cours",terminee:"Terminée",annulee:"Annulée"};
+ return labels[status]||status||"Sans statut";
+}
+function formatOrderDate(value){
+ if(!value)return "Date inconnue";
+ const date=new Date(value);
+ return Number.isNaN(date.getTime())?String(value):date.toLocaleString("fr-FR");
+}
+function buildOrderCard(order){
+ const row=document.createElement("div");row.className="client";
+ const title=document.createElement("strong");title.textContent=order.full_name||"Client sans nom";
+ const service=document.createElement("p");service.textContent="Service : "+orderServiceLabel(order.service_type);
+ const details=document.createElement("p");
+ const bits=[order.phone,order.email,order.company,order.city,order.activity].filter(Boolean);
+ details.textContent=bits.join(" · ")||"Aucune coordonnée supplémentaire";
+ const packageInfo=document.createElement("p");
+ const packageBits=[order.website_model,order.website_package,order.website_price!==null&&order.website_price!==undefined?String(order.website_price)+" DT":null].filter(Boolean);
+ packageInfo.textContent=packageBits.length?"Projet web : "+packageBits.join(" · "):"";
+ const message=document.createElement("p");message.textContent=order.message||"";
+ const meta=document.createElement("small");meta.textContent="Statut : "+orderStatusLabel(order.status)+" · Reçue le : "+formatOrderDate(order.created_at);
+ row.append(title,service,details);
+ if(packageInfo.textContent)row.appendChild(packageInfo);
+ if(message.textContent)row.appendChild(message);
+ row.appendChild(meta);
+ return row;
+}
+async function loadOrders(){
+ const list=el("ordersList"),preview=el("dashboardOrdersPreview");
+ if(list)list.textContent="Chargement des commandes...";
+ if(preview)preview.textContent="Chargement des commandes...";
+ const {data,error}=await db.from("service_orders").select("id,service_type,full_name,phone,email,company,message,status,created_at,website_model,website_package,website_price,city,activity").order("created_at",{ascending:false});
+ if(error){
+  const message="Impossible de charger les commandes : "+error.message;
+  if(list)list.textContent=message;
+  if(preview)preview.textContent=message;
+  if(el("ordersStatus"))el("ordersStatus").textContent=message;
+  return;
+ }
+ allOrders=data||[];
+ if(el("ordersTotal"))el("ordersTotal").textContent=allOrders.length;
+ if(el("ordersNew"))el("ordersNew").textContent=allOrders.filter(o=>!o.status||["new","pending","nouvelle","en_attente"].includes(String(o.status).toLowerCase())).length;
+ renderOrders();
+ if(preview){
+  preview.innerHTML="";
+  if(!allOrders.length){preview.textContent="Aucune commande enregistrée pour le moment.";}
+  else allOrders.slice(0,5).forEach(order=>preview.appendChild(buildOrderCard(order)));
+ }
+ if(el("ordersStatus"))el("ordersStatus").textContent=allOrders.length+" commande(s) chargée(s).";
+}
+function renderOrders(){
+ const box=el("ordersList");if(!box)return;
+ const q=(el("orderSearch")?.value||"").trim().toLowerCase();
+ const type=el("orderTypeFilter")?.value||"all";
+ const rows=allOrders.filter(o=>{
+  const matchesType=type==="all"||o.service_type===type;
+  const haystack=[o.full_name,o.phone,o.email,o.company,o.message,o.city,o.activity,o.website_model,o.website_package].filter(Boolean).join(" ").toLowerCase();
+  return matchesType&&haystack.includes(q);
+ });
+ box.innerHTML="";
+ if(!rows.length){box.textContent=allOrders.length?"Aucun résultat pour ces filtres.":"Aucune commande enregistrée pour le moment.";return;}
+ rows.forEach(order=>box.appendChild(buildOrderCard(order)));
+}
 function updateCardTypeFields(){
  const type=el("card_type").value;
  el("businessFields").hidden=type==="cv";
@@ -286,6 +374,7 @@ function showSection(name,button){
  const target=el("section-"+name);if(target)target.classList.add("active");
  document.querySelectorAll(".nav-btn").forEach(nav=>nav.classList.toggle("active",nav.dataset.section===name));
  if(button?.dataset?.section)button.classList.add("active");
+ if(name==="orders")loadOrders();
  window.scrollTo({top:0,behavior:"smooth"});
 }
 function updateDashboard(){
@@ -328,7 +417,7 @@ async function showApp(){
   await db.auth.signOut();el("app").style.display="none";el("login").style.display="block";
   el("loginStatus").textContent="Accès refusé : ce compte n’est pas autorisé à gérer CARTE DIGITAL.";return;
  }
- document.body.classList.add("authenticated");el("login").style.display="none";el("app").style.display="block";await loadClients();await loadProducts();
+ document.body.classList.add("authenticated");el("login").style.display="none";el("app").style.display="block";await loadClients();await loadProducts();await loadOrders();
 }
 function newCard(){
  const typeSelect=el("card_type");
