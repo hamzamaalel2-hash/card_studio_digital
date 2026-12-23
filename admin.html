@@ -27,11 +27,52 @@ button.danger{background:#8f3030;color:white}button.secondary{background:#333;bo
 .color-heading{margin-top:25px}.color-note,.hint{color:var(--muted);font-size:12px;line-height:1.6}.section{border-top:1px solid #51452c;margin-top:22px;padding-top:18px}[hidden]{display:none!important}
 a{color:var(--gold2)}
 @media(max-width:650px){body{padding:12px}.card{padding:16px;border-radius:14px}button{max-width:100%}.client button{margin:5px 2px}}
+
+/* ADMIN NAVIGATION / DASHBOARD */
+body{padding:0}
+.admin-shell{min-height:100vh;display:grid;grid-template-columns:255px minmax(0,1fr)}
+.sidebar{background:rgba(10,10,10,.96);border-right:1px solid #3b321f;padding:24px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:22px}
+.brand{padding:8px 10px 20px;border-bottom:1px solid #3b321f}
+.brand-mark{color:var(--gold2);font-size:14px;letter-spacing:3px;font-weight:800}
+.brand-sub{color:#999;font-size:11px;margin-top:7px}
+.nav-list{display:grid;gap:8px}
+.nav-btn{width:100%;text-align:left;background:transparent;border:1px solid transparent;color:#ddd;padding:13px 14px;border-radius:11px;margin:0;font-weight:600}
+.nav-btn:hover,.nav-btn.active{background:#211b0e;border-color:#5a4824;color:var(--gold2);transform:none}
+.sidebar-bottom{margin-top:auto;border-top:1px solid #3b321f;padding-top:15px}
+.main-area{min-width:0;padding:26px clamp(14px,3vw,38px) 50px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:24px}
+.topbar h1{margin:0;font-size:clamp(23px,3vw,32px)}
+.page-section{display:none}.page-section.active{display:block}
+.page-intro{color:#aaa;font-size:13px;line-height:1.6;margin:-8px 0 18px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 22px}
+.stat-card{background:linear-gradient(145deg,#191919,#101010);border:1px solid #3b321f;border-radius:15px;padding:18px}
+.stat-label{color:#aaa;font-size:12px}.stat-value{font-size:30px;font-weight:800;color:var(--gold2);margin-top:9px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0 18px}
+.toolbar input,.toolbar select{margin:0;max-width:320px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.form-grid .full{grid-column:1/-1}
+body:not(.authenticated) .admin-shell{display:block}
+body:not(.authenticated) .sidebar,body:not(.authenticated) .topbar{display:none}
+body.authenticated .admin-shell{grid-template-columns:255px minmax(0,1fr)}
+@media(max-width:900px){body.authenticated .admin-shell{grid-template-columns:210px minmax(0,1fr)}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.admin-shell{display:block}.sidebar{height:auto;position:relative;padding:13px;gap:12px;border-right:0;border-bottom:1px solid #3b321f}.brand{padding:5px 6px 12px}.nav-list{display:flex;overflow-x:auto;padding-bottom:4px}.nav-btn{white-space:nowrap;width:auto;min-width:max-content;padding:10px 12px}.sidebar-bottom{display:none}.main-area{padding:18px 12px 35px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}}
+
 </style>
 </head>
 <body>
-<div class="container">
-<h1>✦ DIGITAL CARD STUDIO</h1>
+<div class="admin-shell">
+<aside class="sidebar">
+ <div class="brand"><div class="brand-mark">✦ CARTE DIGITAL</div><div class="brand-sub">ADMINISTRATION • STUDIO</div></div>
+ <nav class="nav-list" aria-label="Navigation principale">
+  <button class="nav-btn active" data-section="dashboard" onclick="showSection('dashboard',this)">⌂ &nbsp; Dashboard</button>
+  <button class="nav-btn" data-section="cards" onclick="showSection('cards',this)">▣ &nbsp; Gestion des cartes</button>
+  <button class="nav-btn" data-section="products" onclick="showSection('products',this)">◇ &nbsp; Gestion des produits</button>
+  <button class="nav-btn" data-section="settings" onclick="showSection('settings',this)">⚙ &nbsp; Paramètres</button>
+ </nav>
+ <div class="sidebar-bottom"><small>CARTE DIGITAL<br>Black & Gold Admin</small></div>
+</aside>
+<main class="main-area">
+<div class="topbar"><h1>Administration</h1><button class="secondary" onclick="logoutAdmin()">Déconnexion</button></div>
 <div id="login" class="card">
 <h2>Connexion Admin</h2>
 <label>Email</label><input id="loginEmail" type="email" placeholder="Votre email">
@@ -40,11 +81,21 @@ a{color:var(--gold2)}
 </div>
 
 <div id="app">
+<section id="section-dashboard" class="page-section active">
+ <h2>Vue d’ensemble</h2><p class="page-intro">Suivez rapidement l’activité de votre espace CARTE DIGITAL.</p>
+ <div class="stats-grid">
+  <div class="stat-card"><div class="stat-label">Total des cartes</div><div class="stat-value" id="statTotalCards">—</div></div>
+  <div class="stat-card"><div class="stat-label">Cartes publiées</div><div class="stat-value" id="statPublishedCards">—</div></div>
+  <div class="stat-card"><div class="stat-label">Cartes Restaurant</div><div class="stat-value" id="statRestaurantCards">—</div></div>
+  <div class="stat-card"><div class="stat-label">Produits enregistrés</div><div class="stat-value" id="statProducts">—</div></div>
+ </div>
+ <div class="card"><h2>Accès rapides</h2><button onclick="showSection('cards')">Gérer les cartes</button><button onclick="newCard();showSection('cards')">+ Nouvelle carte</button><button class="secondary" onclick="showSection('products')">Gérer les produits</button></div>
+</section>
+
+<section id="section-cards" class="page-section">
 <div class="card">
-<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
-<h2>Gestion des cartes</h2><button class="secondary" onclick="logoutAdmin()">Déconnexion</button>
-</div>
-<button onclick="newCard()">+ Ajouter un client</button>
+<h2>Gestion des cartes</h2><p class="page-intro">Business Cards, CV et Restaurant Cards dans le même espace.</p>
+<button onclick="newCard()">+ Ajouter une carte</button>
 </div>
 
 <div class="card">
@@ -55,6 +106,7 @@ a{color:var(--gold2)}
 <select id="card_type" onchange="updateCardTypeFields()">
 <option value="business">Business Card</option>
 <option value="cv">CV</option>
+<option value="restaurant">Restaurant Card</option>
 </select>
 <p class="hint">Les clients existants sans type sont automatiquement considérés comme Business Card. Les anciennes cartes combinées restent modifiables, mais ne sont plus proposées pour une nouvelle création.</p>
 
@@ -82,6 +134,15 @@ a{color:var(--gold2)}
 <label>Google Maps</label><input id="maps_url" placeholder="Lien Google Maps">
 <label>Google Review</label><input id="review_url" placeholder="Lien Google Review">
 <label>Site web</label><input id="website" placeholder="https://...">
+</div>
+<div class="section" id="restaurantFields" hidden>
+<h2>🍽️ Informations Restaurant Card</h2>
+<p class="hint">Ces informations sont utilisées uniquement pour les cartes Restaurant.</p>
+<label>Nom du réseau Wi-Fi (SSID)</label><input id="wifi_ssid" placeholder="Nom du réseau Wi-Fi">
+<label>Mot de passe Wi-Fi</label><input id="wifi_password" type="password" placeholder="Mot de passe Wi-Fi">
+<label>Type de sécurité Wi-Fi</label><select id="wifi_security"><option value="WPA">WPA / WPA2</option><option value="NOPASS">Réseau sans mot de passe</option></select>
+<label>Message WhatsApp pour les réclamations</label><textarea id="whatsapp_complaint_message" placeholder="Bonjour, je souhaite faire une réclamation."></textarea>
+<p class="hint">Le mot de passe Wi-Fi n’est pas affiché en texte sur la carte. Le bouton de connexion ouvre le QR Wi-Fi.</p>
 </div>
 
 <div class="section" id="cvFields">
@@ -144,7 +205,12 @@ Français — Courant"></textarea>
 <div id="status"></div>
 </div>
 
-<div class="card"><h2>Mes clients</h2><div id="clientsList">Chargement...</div></div>
+<div class="card"><h2>Mes cartes</h2>
+<div class="toolbar"><input id="clientSearch" type="search" placeholder="Rechercher un client..." oninput="renderClients()"><select id="clientTypeFilter" onchange="renderClients()"><option value="all">Tous les types</option><option value="business">Business Cards</option><option value="cv">CV Cards</option><option value="restaurant">Restaurant Cards</option><option value="both">Business + CV (anciennes)</option></select><select id="clientStatusFilter" onchange="renderClients()"><option value="all">Tous les statuts</option><option value="published">Publiées</option><option value="draft">Non publiées</option></select></div>
+<div id="clientsList">Chargement...</div></div>
+</section>
+
+<section id="section-products" class="page-section">
 <div class="card" id="productsManager">
 <h2>🛍️ Gestion des produits du site</h2>
 <p class="hint">Modifiez les produits affichés sur la page d’accueil. Ces données sont séparées des fiches clients.</p>
@@ -178,9 +244,16 @@ Français — Courant"></textarea>
 </div>
 </div>
 <div class="section"><h2>Produits enregistrés</h2><div id="productsList">Chargement...</div></div>
+</section>
+<section id="section-settings" class="page-section">
+ <div class="card"><h2>Paramètres</h2><p class="page-intro">Informations générales de l’administration.</p>
+  <div class="client"><strong>Authentification</strong><p><small>Connexion Supabase avec vérification de l’identifiant administrateur autorisé.</small></p></div>
+  <div class="client"><strong>Base de données</strong><p><small>Les cartes sont enregistrées dans <code>clients</code> et les produits dans <code>site_products</code>.</small></p></div>
+  <div class="client"><strong>Stockage</strong><p><small>Photos, CV PDF et images des projets utilisent les buckets déjà configurés dans votre projet.</small></p></div>
+ </div>
+</section>
 </div>
-
-</div>
+</main>
 </div>
 
 <div id="qrModal"><div id="qrBox"><h2>QR CODE</h2><div id="qrcode"></div><p id="qrLink" style="font-size:12px;word-break:break-all"></p><button onclick="downloadQR()">Télécharger PNG</button><button class="secondary" onclick="closeQR()">Fermer</button></div></div>
@@ -189,7 +262,7 @@ Français — Courant"></textarea>
 const SUPABASE_URL="https://qgrrgvqeveqcusvzaump.supabase.co";
 const SUPABASE_KEY="sb_publishable_MZaIjhV4gLUkOV4E9iZb0w_Y12deY0J";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const fields=["full_name","business_name","job_title","slug","photo_url","phone","whatsapp","instagram","facebook","tiktok","maps_url","review_url","email","website"];
+const fields=["full_name","business_name","job_title","slug","photo_url","phone","whatsapp","instagram","facebook","tiktok","maps_url","review_url","email","website","wifi_ssid","wifi_password","wifi_security","whatsapp_complaint_message"];
 const cvTextFields=["professional_summary","experiences","education","skills","languages","certifications","linkedin_url","portfolio_url","cv_pdf_url"];
 const arrayFields=["experiences","education","skills","languages","certifications"];
 const defaultColors={background_color:"#050505",card_color:"#101010",border_color:"#D4AF37",button_color:"#202020",text_color:"#FFFFFF",title_color:"#F1D477",accent_color:"#D4AF37",button_text_color:"#E9CD75"};
@@ -197,13 +270,29 @@ const colorFields=Object.keys(defaultColors);
 let currentQR="";
 let portfolioProjects=[];
 let portfolioTouched=false;
+let allClients=[];
+let allProducts=[];
 function el(id){return document.getElementById(id)}
 function setStatus(message){el("status").textContent=message}
 function resetColors(){colorFields.forEach(f=>el(f).value=defaultColors[f])}
 function updateCardTypeFields(){
  const type=el("card_type").value;
  el("businessFields").hidden=type==="cv";
- el("cvFields").hidden=type==="business";
+ el("cvFields").hidden=type==="business"||type==="restaurant";
+ el("restaurantFields").hidden=type!=="restaurant";
+}
+function showSection(name,button){
+ document.querySelectorAll(".page-section").forEach(section=>section.classList.remove("active"));
+ const target=el("section-"+name);if(target)target.classList.add("active");
+ document.querySelectorAll(".nav-btn").forEach(nav=>nav.classList.toggle("active",nav.dataset.section===name));
+ if(button?.dataset?.section)button.classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function updateDashboard(){
+ el("statTotalCards").textContent=allClients.length;
+ el("statPublishedCards").textContent=allClients.filter(c=>c.is_published).length;
+ el("statRestaurantCards").textContent=allClients.filter(c=>c.card_type==="restaurant").length;
+ el("statProducts").textContent=allProducts.length;
 }
 function linesToArray(value){return value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)}
 function arrayToLines(value){
@@ -232,14 +321,14 @@ async function loginAdmin(){
    :"Erreur inattendue : "+message;
  }finally{if(button)button.disabled=false}
 }
-async function logoutAdmin(){await db.auth.signOut();el("app").style.display="none";el("login").style.display="block"}
+async function logoutAdmin(){await db.auth.signOut();document.body.classList.remove("authenticated");el("app").style.display="none";el("login").style.display="block"}
 async function showApp(){
  const {data,error}=await db.auth.getUser();
  if(error||!data?.user||data.user.id!==ADMIN_UID){
   await db.auth.signOut();el("app").style.display="none";el("login").style.display="block";
   el("loginStatus").textContent="Accès refusé : ce compte n’est pas autorisé à gérer CARTE DIGITAL.";return;
  }
- el("login").style.display="none";el("app").style.display="block";await loadClients();await loadProducts();
+ document.body.classList.add("authenticated");el("login").style.display="none";el("app").style.display="block";await loadClients();await loadProducts();
 }
 function newCard(){
  const typeSelect=el("card_type");
@@ -248,6 +337,7 @@ function newCard(){
  el("client_id").value="";
  [...fields,...cvTextFields].forEach(f=>el(f).value="");
  el("card_type").value="business";
+ el("wifi_security").value="WPA";
  updateCardTypeFields();
  el("photo_file").value="";
  el("cv_pdf_file").value="";
@@ -350,25 +440,40 @@ async function loadClients(){
  el("clientsList").textContent="Chargement...";
  const {data,error}=await db.from("clients").select("*").order("created_at",{ascending:false});
  if(error){el("clientsList").textContent="Erreur : "+error.message;return}
- if(!data||!data.length){el("clientsList").textContent="Aucun client pour le moment.";return}
- el("clientsList").innerHTML="";
+ allClients=data||[];updateDashboard();renderClients();
+}
+function renderClients(){
+ const box=el("clientsList");if(!box)return;
+ const q=(el("clientSearch")?.value||"").trim().toLowerCase();
+ const typeFilter=el("clientTypeFilter")?.value||"all";
+ const statusFilter=el("clientStatusFilter")?.value||"all";
+ const data=allClients.filter(client=>{
+  const type=client.card_type||"business";
+  const matchesType=typeFilter==="all"||type===typeFilter;
+  const matchesStatus=statusFilter==="all"||(statusFilter==="published"?!!client.is_published:!client.is_published);
+  const haystack=[client.full_name,client.business_name,client.slug,client.phone].join(" ").toLowerCase();
+  return matchesType&&matchesStatus&&haystack.includes(q);
+ });
+ if(!data.length){box.textContent=allClients.length?"Aucun résultat pour cette recherche.":"Aucun client pour le moment.";return}
+ box.innerHTML="";
  data.forEach(client=>{
   const baseUrl=window.location.origin+window.location.pathname.replace("admin.html","");
   const publicPage=(client.card_type==="cv"||client.card_type==="both")?"index-cv.html":"";
   const url=baseUrl+publicPage+"?id="+encodeURIComponent(client.slug);
   const div=document.createElement("div");div.className="client";
-  const title=document.createElement("strong");title.textContent=client.full_name||"Sans nom";
+  const title=document.createElement("strong");title.textContent=client.full_name||client.business_name||"Sans nom";
   const details=document.createElement("div"),small=document.createElement("small");
   const type=client.card_type||"business";
-  small.textContent=" — "+(client.business_name||"")+" | Type : "+type.toUpperCase()+" | "+(client.is_published?"Publié":"Non publié");
+  const typeNames={business:"BUSINESS CARD",cv:"CV CARD",restaurant:"RESTAURANT CARD",both:"BUSINESS + CV"};
+  small.textContent=" — "+(client.business_name||"")+" | "+(typeNames[type]||type.toUpperCase())+" | "+(client.is_published?"Publié":"Non publié");
   details.appendChild(small);
   const link=document.createElement("p"),anchor=document.createElement("a");
   anchor.href=url;anchor.target="_blank";anchor.rel="noopener";anchor.textContent="Ouvrir la fiche";anchor.style.color="#d5ad55";link.appendChild(anchor);
-  const edit=document.createElement("button");edit.textContent="Modifier";edit.onclick=()=>editClient(client);
+  const edit=document.createElement("button");edit.textContent="Modifier";edit.onclick=()=>{showSection("cards");editClient(client)};
   const qr=document.createElement("button");qr.textContent="QR Code";qr.onclick=()=>showQR(url);
   const copy=document.createElement("button");copy.className="secondary";copy.textContent="Copier lien NFC";copy.onclick=()=>navigator.clipboard.writeText(url).then(()=>alert("Lien copié !")).catch(()=>prompt("Copiez le lien :",url));
   const del=document.createElement("button");del.textContent="Supprimer";del.className="danger";del.onclick=()=>deleteClient(client.id);
-  div.append(title,details,link,edit,qr,copy,del);el("clientsList").appendChild(div);
+  div.append(title,details,link,edit,qr,copy,del);box.appendChild(div);
  });
 }
 async function editClient(client){
@@ -382,6 +487,7 @@ async function editClient(client){
   const legacy=document.createElement("option");legacy.value="both";legacy.textContent="Ancienne carte Business + CV (historique)";typeSelect.appendChild(legacy);
  }
  typeSelect.value=data.card_type||"business";
+ el("wifi_security").value=data.wifi_security||"WPA";
  updateCardTypeFields();
  el("professional_summary").value=data.professional_summary||"";
  el("linkedin_url").value=data.linkedin_url||"";
@@ -432,6 +538,7 @@ async function loadProducts(){
  const box=el("productsList");box.textContent="Chargement des produits...";
  const {data,error}=await db.from("site_products").select("*").order("display_order",{ascending:true});
  if(error){box.textContent="Erreur de chargement : "+error.message;return}
+ allProducts=data||[];updateDashboard();
  if(!data?.length){box.textContent="Aucun produit enregistré.";return}
  box.innerHTML="";
  data.forEach(product=>{
