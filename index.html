@@ -642,15 +642,15 @@ header{
   line-height:1.8;
 }
 
-/* ORIGINAL SERVICE CARDS */
+/* FOUR SERVICE CARDS */
 .services{
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:20px;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:18px;
 }
 .service-card{
   min-height:390px;
-  padding:30px;
+  padding:25px 22px;
   border:1px solid rgba(212,175,55,.2);
   background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.008));
   position:relative;
@@ -684,9 +684,9 @@ header{
   font-size:24px;
   margin:22px 0;
 }
-.service-card h3{font-family:'Playfair Display',serif;font-size:25px;margin-bottom:13px}
-.service-card p{color:#99958b;font-size:13px;line-height:1.8;max-width:410px}
-.service-price{color:var(--gold-light);font-size:25px;font-weight:800;margin-top:20px}
+.service-card h3{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:13px}
+.service-card p{color:#99958b;font-size:12px;line-height:1.8;max-width:410px}
+.service-price{color:var(--gold-light);font-size:23px;font-weight:800;margin-top:20px}
 .service-price small{
   display:block;
   color:#99958b;
@@ -699,18 +699,18 @@ header{
   display:inline-block;
   margin-top:12px;
   color:#d8c27f;
-  font-size:10px;
+  font-size:9px;
   letter-spacing:1px;
 }
 .service-link{
   display:inline-flex;
   align-items:center;
-  gap:15px;
-  margin-top:27px;
+  gap:10px;
+  margin-top:25px;
   color:var(--gold-light);
-  font-size:10px;
+  font-size:9px;
   font-weight:800;
-  letter-spacing:2px;
+  letter-spacing:1.5px;
   text-transform:uppercase;
 }
 .service-link span{transition:.3s}
@@ -822,7 +822,7 @@ footer{border-top:1px solid rgba(212,175,55,.15);padding:35px 7%}
 }
 .admin-link:hover{color:var(--gold-light);border-color:var(--gold)}
 
-/* WHATSAPP - BIGGER & HIGH PRIORITY */
+/* WHATSAPP */
 .floating-whatsapp{
   position:fixed !important;
   right:24px !important;
@@ -905,7 +905,6 @@ footer{border-top:1px solid rgba(212,175,55,.15);padding:35px 7%}
     text-align:center;
     flex-direction:column;
   }
-
   .floating-whatsapp{
     width:70px !important;
     height:70px !important;
@@ -1115,19 +1114,20 @@ footer{border-top:1px solid rgba(212,175,55,.15);padding:35px 7%}
   </div>
 </section>
 
-<!-- ORIGINAL SERVICES: KEEP EXISTING LINKS -->
+<!-- FOUR SERVICES -->
 <section class="section" id="services">
   <div class="section-inner">
     <div class="section-heading reveal">
       <div class="eyebrow">Nos solutions digitales</div>
-      <h2>Trois solutions.<br><span>Une seule vision.</span></h2>
+      <h2>Quatre solutions.<br><span>Une seule vision.</span></h2>
       <p>
-        Des cartes digitales intelligentes adaptées à votre activité,
-        votre parcours et votre établissement.
+        Des solutions digitales intelligentes adaptées à votre activité,
+        votre parcours, votre établissement et votre entreprise.
       </p>
     </div>
 
     <div class="services">
+
       <article class="service-card reveal">
         <div class="service-number">01</div>
         <div class="service-icon">✦</div>
@@ -1169,6 +1169,23 @@ footer{border-top:1px solid rgba(212,175,55,.15);padding:35px 7%}
         <div class="delivery-note">✦ LIVRAISON GRATUITE</div>
         <a href="restaurant.html" class="service-link">DEMANDER UNE COMMANDE <span>→</span></a>
       </article>
+
+      <article class="service-card reveal">
+        <div class="service-number">04</div>
+        <div class="service-icon">⌘</div>
+        <h3>Création de Sites Web</h3>
+        <p>
+          Un site web professionnel et moderne pour présenter votre entreprise,
+          vos services, vos projets et développer votre présence en ligne.
+        </p>
+        <div class="service-price">
+          À partir de 250 DT
+          <small>Landing Page, Site Vitrine, Site Professionnel et E-commerce.</small>
+        </div>
+        <div class="delivery-note">✦ DESIGN & DÉVELOPPEMENT SUR MESURE</div>
+        <a href="creation-site.html" class="service-link">DÉCOUVRIR NOS MODÈLES <span>→</span></a>
+      </article>
+
     </div>
   </div>
 </section>
@@ -1389,5 +1406,6 @@ nfcCard.addEventListener("mouseenter",()=>{
 
 </body>
 </html>
+
 
 
