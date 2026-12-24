@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -6,7 +7,9 @@
 <meta name="theme-color" content="#080808">
 <title>Création de sites web | CARTE DIGITAL</title>
 <meta name="description" content="Choisissez le modèle et la formule de votre futur site web avec CARTE DIGITAL.">
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
@@ -38,7 +41,7 @@ a{color:inherit;text-decoration:none}
 
 header{
 border-bottom:1px solid var(--line);
-background:#080808eF;
+background:#080808ef;
 position:sticky;
 top:0;
 z-index:10;
@@ -57,6 +60,7 @@ justify-content:space-between
 .back{color:var(--gold2);font-size:13px}
 
 .hero{text-align:center;padding:70px 0 38px}
+
 .eyebrow{
 color:var(--gold2);
 letter-spacing:3px;
@@ -66,19 +70,24 @@ font-weight:800
 }
 
 h1,h2,h3,p{margin-top:0}
+
 h1{
 font:700 clamp(36px,6vw,62px)/1.1 'Playfair Display',serif;
 margin:14px 0
 }
+
 h1 span{color:var(--gold2)}
 .hero p{max-width:700px;margin:0 auto;color:var(--muted)}
 
 section{padding:34px 0 58px}
+
 .section-title{text-align:center;margin-bottom:28px}
+
 .section-title h2{
 font:700 clamp(26px,4vw,38px) 'Playfair Display',serif;
 margin:8px 0
 }
+
 .section-title p{color:var(--muted);margin:0}
 
 .models{
@@ -94,60 +103,68 @@ border-radius:15px;
 padding:12px;
 cursor:pointer;
 transition:.2s;
-position:relative
+position:relative;
+min-width:0
 }
 
-.model:hover{transform:translateY(-4px);border-color:var(--gold)}
+.model:hover{
+transform:translateY(-4px);
+border-color:var(--gold)
+}
+
 .model.selected{
 border:2px solid var(--gold);
 padding:11px;
 box-shadow:0 0 0 3px #d4af3720
 }
 
-.model input{position:absolute;opacity:0;pointer-events:none}
+.model input{
+position:absolute;
+opacity:0;
+pointer-events:none
+}
 
 .preview{
-height:178px;
+height:200px;
 border-radius:9px;
-background:#e9e7e1;
+background-color:#25221b;
 padding:12px;
 overflow:hidden;
 color:#222;
 position:relative;
 background-size:cover;
-background-position:center
+background-position:center;
+transition:background-image .2s
 }
 
-/* صور مختلفة لكل نموذج */
-.model .preview .browser,
-.model .preview .mock{display:none}
-
+/* Images de secours */
 .model[data-model="immobilier"] .preview{
-background-image:linear-gradient(0deg,rgba(0,0,0,.12),rgba(0,0,0,.05)),url('https://images.unsplash.com/photo-1600599524-6e3d5f5f7f3b?auto=format&fit=crop&w=900&q=85')
+background-image:url('https://images.unsplash.com/photo-1600599524-6e3d5f5f7f3b?auto=format&fit=crop&w=900&q=85')
 }
 
 .model[data-model="restaurant"] .preview{
-background-image:linear-gradient(0deg,rgba(0,0,0,.12),rgba(0,0,0,.05)),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=85')
+background-image:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=85')
 }
 
 .model[data-model="entreprise"] .preview{
-background-image:linear-gradient(0deg,rgba(0,0,0,.12),rgba(0,0,0,.05)),url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85')
+background-image:url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85')
 }
 
 .model[data-model="ecommerce"] .preview{
-background-image:linear-gradient(0deg,rgba(0,0,0,.12),rgba(0,0,0,.05)),url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=85')
+background-image:url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=85')
 }
 
 .model[data-model="portfolio"] .preview{
-background-image:linear-gradient(0deg,rgba(0,0,0,.12),rgba(0,0,0,.05)),url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=85')
+background-image:url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=85')
 }
 
 .model[data-model="sur-mesure"] .preview{
-background-image:linear-gradient(0deg,rgba(0,0,0,.12),rgba(0,0,0,.05)),url('https://images.unsplash.com/photo-1460925895917-afdados?auto=format&fit=crop&w=900&q=85')
+background-image:url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=85')
 }
 
 .model h3{font-size:16px;margin:12px 3px 2px}
 .model p{font-size:12px;color:var(--muted);margin:0 3px 7px}
+
 .choose{
 font-size:11px;
 color:var(--gold2);
@@ -171,104 +188,11 @@ color:var(--muted);
 margin:6px 0 12px
 }
 
-.activity-preview{
-max-width:850px;
-margin:0 auto 8px;
-border:1px solid var(--line);
-border-radius:16px;
-overflow:hidden;
-background:#101010
-}
-
-.preview-top{
-padding:12px 16px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-border-bottom:1px solid #34302a;
+.recommendation{
+font-size:12px;
 color:var(--gold2);
-font-size:11px;
-letter-spacing:1px
+margin:10px 0 0
 }
-
-.preview-site{
-min-height:280px;
-display:grid;
-grid-template-columns:1.05fr .95fr;
-align-items:stretch
-}
-
-.preview-copy{
-padding:clamp(20px,4vw,42px);
-display:flex;
-flex-direction:column;
-justify-content:center;
-align-items:flex-start
-}
-
-.preview-kicker{
-font-size:10px;
-letter-spacing:2px;
-text-transform:uppercase;
-color:var(--gold2);
-font-weight:800
-}
-
-.preview-copy h3{
-font:700 clamp(24px,4vw,38px)/1.12 'Playfair Display',serif;
-margin:12px 0;
-color:#fff
-}
-
-.preview-copy p{
-font-size:13px;
-color:#c5c0b5;
-margin:0 0 18px;
-max-width:380px
-}
-
-.preview-cta{
-display:inline-block;
-background:var(--gold2);
-color:#17120a;
-padding:9px 14px;
-border-radius:5px;
-font-size:10px;
-font-weight:900;
-letter-spacing:.5px
-}
-
-.preview-photo{
-min-height:280px;
-background-size:cover;
-background-position:center;
-position:relative
-}
-
-.preview-photo:after{
-content:"";
-position:absolute;
-inset:0;
-background:linear-gradient(90deg,rgba(10,10,10,.18),transparent 55%)
-}
-
-.preview-meta{
-display:flex;
-gap:8px;
-flex-wrap:wrap;
-padding:12px 16px;
-border-top:1px solid #34302a
-}
-
-.preview-meta span{
-font-size:10px;
-color:#d8d1c2;
-border:1px solid #51452b;
-padding:5px 9px;
-border-radius:30px
-}
-
-.recommendation{font-size:12px;color:var(--gold2);margin:10px 0 0}
 
 .packages{
 display:grid;
@@ -281,8 +205,11 @@ border:1px solid #393123;
 border-radius:12px;
 padding:17px;
 background:#101010;
-cursor:pointer
+cursor:pointer;
+transition:.2s
 }
+
+.package:hover{border-color:var(--gold)}
 
 .package.selected{
 border:2px solid var(--gold);
@@ -291,6 +218,7 @@ background:#19160f
 }
 
 .package input{accent-color:var(--gold)}
+
 .package-head{
 display:flex;
 justify-content:space-between;
@@ -361,6 +289,7 @@ font-size:14px
 }
 
 button:disabled{opacity:.55;cursor:wait}
+
 .notice{font-size:12px;color:var(--muted);margin:12px 0}
 
 .message{
@@ -395,18 +324,16 @@ flex-wrap:wrap
 
 @media(max-width:560px){
 .models,.packages,.form-grid{grid-template-columns:1fr}
-.preview-site{grid-template-columns:1fr}
-.preview-photo{min-height:190px;grid-row:1}
-.preview-copy{padding:22px}
 .field.full{grid-column:auto}
 .hero{padding:48px 0 25px}
-.preview{height:165px}
+.preview{height:190px}
 .form-card{padding:17px}
 }
 </style>
-</head> .model[data-model="sur-mesure"] .preview{
-background-image:linear-gradient(0deg,rgba(0,0,0,.12),rgba(0,0,0,.05)),url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=85')
-} <body>
+</head>
+
+<body>
+
 <header>
 <div class="container">
 <nav>
@@ -426,6 +353,7 @@ background-image:linear-gradient(0deg,rgba(0,0,0,.12),rgba(0,0,0,.05)),url('http
 </section>
 
 <section>
+
 <div class="section-title">
 <div class="eyebrow">Étape 01</div>
 <h2>Choisissez un modèle visuel</h2>
@@ -433,50 +361,25 @@ background-image:linear-gradient(0deg,rgba(0,0,0,.12),rgba(0,0,0,.05)),url('http
 </div>
 
 <div class="activity-panel">
+
 <div class="field">
 <label for="activity">Votre métier / activité</label>
 <input id="activity" name="activity" maxlength="120" placeholder="Ex : agence immobilière, restaurant, salon de beauté, boutique de vêtements...">
 </div>
-<p class="hint">Écrivez votre activité en français ou en arabe. L'aperçu et le modèle conseillé s'adaptent automatiquement.</p>
-<div class="recommendation" id="recommendation">Modèle conseillé : Immobilier</div>
+
+<p class="hint">Écrivez votre activité en français ou en arabe. Le modèle conseillé s'adapte automatiquement.</p>
+
+<div class="recommendation" id="recommendation">
+Modèle conseillé : Immobilier
 </div>
 
-<div class="activity-preview" aria-live="polite">
-<div class="preview-top">
-<span>APERÇU DE VOTRE FUTUR SITE</span>
-<span id="previewType">IMMOBILIER</span>
-</div>
-
-<div class="preview-site">
-<div class="preview-copy">
-<span class="preview-kicker" id="previewKicker">VOTRE AGENCE IMMOBILIÈRE</span>
-<h3 id="previewTitle">Trouvez le bien qui vous ressemble.</h3>
-<p id="previewDescription">Découvrez une sélection de biens, explorez les détails et contactez notre équipe.</p>
-<span class="preview-cta" id="previewCta">DÉCOUVRIR NOS BIENS</span>
-</div>
-<div class="preview-photo" id="previewPhoto"></div>
-</div>
-
-<div class="preview-meta" id="previewMeta">
-<span>Présentation</span>
-<span>Galerie photos</span>
-<span>Contact direct</span>
-</div>
 </div>
 
 <div class="models" id="models">
 
 <label class="model selected" data-model="immobilier">
 <input type="radio" name="model" value="immobilier" checked>
-<div class="preview">
-<div class="browser"><i></i><i></i><i></i></div>
-<div class="mock estate">
-<div class="mockbar"></div>
-<div class="mockline"></div>
-<div class="mockline short"></div>
-<div class="mockgrid"><span></span><span></span><span></span></div>
-</div>
-</div>
+<div class="preview"></div>
 <h3>Immobilier</h3>
 <p>Agences, vente et location.</p>
 <div class="choose">CHOISIR CE MODÈLE</div>
@@ -484,14 +387,7 @@ background-image:linear-gradient(0deg,rgba(0,0,0,.12),rgba(0,0,0,.05)),url('http
 
 <label class="model" data-model="restaurant">
 <input type="radio" name="model" value="restaurant">
-<div class="preview">
-<div class="browser"><i></i><i></i><i></i></div>
-<div class="mock food">
-<div class="mockbar"></div>
-<div class="mockline"></div>
-<div class="mockline short"></div>
-</div>
-</div>
+<div class="preview"></div>
 <h3>Restaurant & Café</h3>
 <p>Présentation, réservation et contact.</p>
 <div class="choose">CHOISIR CE MODÈLE</div>
@@ -499,15 +395,7 @@ background-image:linear-gradient(0deg,rgba(0,0,0,.12),rgba(0,0,0,.05)),url('http
 
 <label class="model" data-model="entreprise">
 <input type="radio" name="model" value="entreprise">
-<div class="preview">
-<div class="browser"><i></i><i></i><i></i></div>
-<div class="mock corporate">
-<div class="mockbar"></div>
-<div class="mockline"></div>
-<div class="mockline short"></div>
-<div class="mockgrid"><span></span><span></span><span></span></div>
-</div>
-</div>
+<div class="preview"></div>
 <h3>Entreprise</h3>
 <p>Site vitrine et services professionnels.</p>
 <div class="choose">CHOISIR CE MODÈLE</div>
@@ -515,14 +403,7 @@ background-image:linear-gradient(0deg,rgba(0,0,0,.12),rgba(0,0,0,.05)),url('http
 
 <label class="model" data-model="ecommerce">
 <input type="radio" name="model" value="ecommerce">
-<div class="preview">
-<div class="browser"><i></i><i></i><i></i></div>
-<div class="mock shop">
-<div class="mockbar"></div>
-<div class="mockline"></div>
-<div class="mockgrid"><span></span><span></span><span></span></div>
-</div>
-</div>
+<div class="preview"></div>
 <h3>E-commerce</h3>
 <p>Boutique et catalogue de produits.</p>
 <div class="choose">CHOISIR CE MODÈLE</div>
@@ -530,15 +411,7 @@ background-image:linear-gradient(0deg,rgba(0,0,0,.12),rgba(0,0,0,.05)),url('http
 
 <label class="model" data-model="portfolio">
 <input type="radio" name="model" value="portfolio">
-<div class="preview">
-<div class="browser"><i></i><i></i><i></i></div>
-<div class="mock portfolio">
-<div class="mockbar"></div>
-<div class="mockline"></div>
-<div class="mockline short"></div>
-<div class="mockgrid"><span></span><span></span><span></span></div>
-</div>
-</div>
+<div class="preview"></div>
 <h3>Portfolio / Personnel</h3>
 <p>Freelance, créatif et professionnel.</p>
 <div class="choose">CHOISIR CE MODÈLE</div>
@@ -546,22 +419,17 @@ background-image:linear-gradient(0deg,rgba(0,0,0,.12),rgba(0,0,0,.05)),url('http
 
 <label class="model" data-model="sur-mesure">
 <input type="radio" name="model" value="sur-mesure">
-<div class="preview">
-<div class="browser"><i></i><i></i><i></i></div>
-<div class="mock custom">
-<div class="mockbar"></div>
-<div class="mockline"></div>
-<div class="mockline short"></div>
-<div class="mockgrid"><span></span><span></span><span></span></div>
-</div>
-</div>
+<div class="preview"></div>
 <h3>Design sur mesure</h3>
 <p>Une direction visuelle personnalisée.</p>
 <div class="choose">CHOISIR CE MODÈLE</div>
 </label>
 
 </div>
-</section> <section>
+</section>
+
+<section>
+
 <div class="section-title">
 <div class="eyebrow">Étape 02</div>
 <h2>Choisissez votre formule</h2>
@@ -628,6 +496,7 @@ background-image:linear-gradient(0deg,rgba(0,0,0,.12),rgba(0,0,0,.05)),url('http
 </section>
 
 <section>
+
 <div class="section-title">
 <div class="eyebrow">Étape 03</div>
 <h2>Vos coordonnées</h2>
@@ -635,6 +504,7 @@ background-image:linear-gradient(0deg,rgba(0,0,0,.12),rgba(0,0,0,.05)),url('http
 </div>
 
 <div class="form-card">
+
 <form id="websiteOrderForm">
 
 <div class="form-grid">
@@ -697,11 +567,16 @@ En envoyant ce formulaire, vous acceptez que CARTE DIGITAL utilise ces informati
 <span><b style="color:var(--gold2)">CARTE DIGITAL</b> — Votre présence digitale.</span>
 <a href="index.html">Accueil</a>
 </div>
-</footer> <script>
+</footer>
+
+<script>
 const SUPABASE_URL = "https://qgrrgvqeveqcusvzaump.supabase.co";
 const SUPABASE_KEY = "sb_publishable_MZaIjhV4gLUkOV4E9iZb0w_Y12deY0J";
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
 let selectedModel = "immobilier";
 let selectedPackage = "Landing Page";
@@ -709,366 +584,523 @@ let selectedPrice = "250";
 let selectedPriceLabel = "250 DT";
 
 const modelNames = {
-  immobilier:"Immobilier",
-  restaurant:"Restaurant & Café",
-  entreprise:"Entreprise",
-  ecommerce:"E-commerce",
-  portfolio:"Portfolio / Personnel",
-  "sur-mesure":"Design sur mesure"
+  immobilier: "Immobilier",
+  restaurant: "Restaurant & Café",
+  entreprise: "Entreprise",
+  ecommerce: "E-commerce",
+  portfolio: "Portfolio / Personnel",
+  "sur-mesure": "Design sur mesure"
 };
+
+/* =====================================
+   IMAGES DES MODELES - SUPABASE STORAGE
+===================================== */
+
+const WEBSITE_MODEL_IMAGES = {
+  immobilier: "immobilier",
+  restaurant: "restaurant",
+  entreprise: "entreprise",
+  ecommerce: "ecommerce",
+  portfolio: "portfolio",
+  "sur-mesure": "surmesure"
+};
+
+const modelImageUrls = {};
+
+function getModelImageUrl(key) {
+  return db.storage
+    .from("client-photos")
+    .getPublicUrl("website-models/" + key)
+    .data.publicUrl;
+}
+
+function loadModelImages() {
+
+  Object.entries(WEBSITE_MODEL_IMAGES).forEach(([model, storageKey]) => {
+
+    const url = getModelImageUrl(storageKey) + "?t=" + Date.now();
+
+    const img = new Image();
+
+    img.onload = () => {
+      modelImageUrls[model] = url;
+      applyModelImages();
+    };
+
+    img.onerror = () => {
+      console.warn("Image non disponible :", storageKey);
+    };
+
+    img.src = url;
+
+  });
+
+}
+
+function applyModelImages() {
+
+  document.querySelectorAll(".model").forEach(card => {
+
+    const model = card.dataset.model;
+    const url = modelImageUrls[model];
+
+    if (!url) return;
+
+    const preview = card.querySelector(".preview");
+
+    if (preview) {
+      preview.style.backgroundImage = `url("${url}")`;
+    }
+
+  });
+
+}
+
+/* =====================================
+   ELEMENTS
+===================================== */
 
 const summary = document.getElementById("summary");
 const activityInput = document.getElementById("activity");
 const activityForm = document.getElementById("activityForm");
 
+/* =====================================
+   ACTIVITE ET RECOMMANDATION
+===================================== */
+
 const businessPreviews = {
 
-  immobilier:{
-    model:"immobilier",
-    name:"Immobilier",
-    tag:"AGENCE IMMOBILIÈRE",
-    title:"Trouvez le bien qui vous ressemble.",
-    desc:"Découvrez nos biens à vendre et à louer, consultez les photos et contactez notre agence.",
-    cta:"DÉCOUVRIR NOS BIENS",
-    photo:"https://images.unsplash.com/photo-1600599524-6e3d5f5f7f3b?auto=format&fit=crop&w=1200&q=85",
-    chips:["Biens à vendre","Location","Visite & contact"]
+  immobilier: {
+    model: "immobilier",
+    name: "Immobilier"
   },
 
-  restaurant:{
-    model:"restaurant",
-    name:"Restaurant & Café",
-    tag:"RESTAURANT & CAFÉ",
-    title:"Une expérience qui donne envie.",
-    desc:"Présentez votre établissement, vos spécialités, vos horaires et permettez aux clients de vous contacter.",
-    cta:"DÉCOUVRIR NOTRE CARTE",
-    photo:"https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85",
-    chips:["Spécialités","Galerie photos","Réservation"]
+  restaurant: {
+    model: "restaurant",
+    name: "Restaurant & Café"
   },
 
-  vetements:{
-    model:"ecommerce",
-    name:"Boutique / Vêtements",
-    tag:"BOUTIQUE & MODE",
-    title:"Votre collection, mise en valeur.",
-    desc:"Un aperçu élégant de vos collections, nouveautés, catégories et moyens de commande.",
-    cta:"VOIR LA COLLECTION",
-    photo:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85",
-    chips:["Collections","Nouveautés","Commande"]
+  vetements: {
+    model: "ecommerce",
+    name: "Boutique / Vêtements"
   },
 
-  clinique:{
-    model:"entreprise",
-    name:"Clinique / Santé",
-    tag:"CENTRE MÉDICAL",
-    title:"La santé, au cœur de vos priorités.",
-    desc:"Présentez vos spécialités, votre équipe, les horaires et les moyens de prise de rendez-vous.",
-    cta:"PRENDRE RENDEZ-VOUS",
-    photo:"https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=85",
-    chips:["Spécialités","Équipe médicale","Rendez-vous"]
+  clinique: {
+    model: "entreprise",
+    name: "Clinique / Santé"
   },
 
-  pharmacie:{
-    model:"entreprise",
-    name:"Pharmacie",
-    tag:"PHARMACIE",
-    title:"Votre pharmacie de proximité.",
-    desc:"Affichez les services, les horaires, l'adresse et les informations utiles pour vos clients.",
-    cta:"NOUS CONTACTER",
-    photo:"https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=1200&q=85",
-    chips:["Nos services","Horaires","Localisation"]
+  pharmacie: {
+    model: "entreprise",
+    name: "Pharmacie"
   },
 
-  automobile:{
-    model:"entreprise",
-    name:"Automobile",
-    tag:"AUTOMOBILE",
-    title:"Trouvez votre prochain véhicule.",
-    desc:"Présentez vos véhicules, services, photos, caractéristiques et coordonnées.",
-    cta:"VOIR NOS VÉHICULES",
-    photo:"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=85",
-    chips:["Véhicules","Fiches détaillées","Contact"]
+  automobile: {
+    model: "entreprise",
+    name: "Automobile"
   },
 
-  beaute:{
-    model:"portfolio",
-    name:"Beauté & Bien-être",
-    tag:"BEAUTÉ & BIEN-ÊTRE",
-    title:"Révélez votre univers beauté.",
-    desc:"Mettez en avant vos prestations, vos réalisations, vos tarifs et la prise de rendez-vous.",
-    cta:"DÉCOUVRIR NOS SOINS",
-    photo:"https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=85",
-    chips:["Prestations","Galerie","Réservation"]
+  beaute: {
+    model: "portfolio",
+    name: "Beauté & Bien-être"
   },
 
-  education:{
-    model:"entreprise",
-    name:"Éducation / Formation",
-    tag:"ÉDUCATION & FORMATION",
-    title:"Apprendre et progresser ensemble.",
-    desc:"Présentez vos formations, programmes, enseignants et modalités d'inscription.",
-    cta:"DÉCOUVRIR LES FORMATIONS",
-    photo:"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=85",
-    chips:["Formations","Programmes","Inscription"]
+  education: {
+    model: "entreprise",
+    name: "Éducation / Formation"
   },
 
-  construction:{
-    model:"entreprise",
-    name:"Construction / Bâtiment",
-    tag:"CONSTRUCTION & BÂTIMENT",
-    title:"Construisons vos projets ensemble.",
-    desc:"Valorisez vos réalisations, vos services, votre expertise et demandez un devis.",
-    cta:"VOIR NOS RÉALISATIONS",
-    photo:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=85",
-    chips:["Réalisations","Services","Demande de devis"]
+  construction: {
+    model: "entreprise",
+    name: "Construction / Bâtiment"
   },
 
-  voyage:{
-    model:"entreprise",
-    name:"Voyage / Tourisme",
-    tag:"VOYAGE & TOURISME",
-    title:"Le départ vers votre prochaine aventure.",
-    desc:"Présentez vos destinations, séjours, offres et moyens de réservation.",
-    cta:"EXPLORER LES DESTINATIONS",
-    photo:"https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1200&q=85",
-    chips:["Destinations","Séjours","Réservation"]
+  voyage: {
+    model: "entreprise",
+    name: "Voyage / Tourisme"
   },
 
-  entreprise:{
-    model:"entreprise",
-    name:"Entreprise / Services",
-    tag:"VOTRE ENTREPRISE",
-    title:"Une présence professionnelle qui inspire confiance.",
-    desc:"Présentez votre entreprise, vos services, vos projets et facilitez la prise de contact.",
-    cta:"DÉCOUVRIR NOS SERVICES",
-    photo:"https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85",
-    chips:["À propos","Nos services","Contact"]
+  entreprise: {
+    model: "entreprise",
+    name: "Entreprise / Services"
   },
 
-  portfolio:{
-    model:"portfolio",
-    name:"Freelance / Portfolio",
-    tag:"PORTFOLIO PROFESSIONNEL",
-    title:"Donnez de la visibilité à votre savoir-faire.",
-    desc:"Un portfolio clair pour présenter vos projets, vos compétences et vos réalisations.",
-    cta:"VOIR MES PROJETS",
-    photo:"https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85",
-    chips:["Portfolio","Compétences","Contact"]
+  portfolio: {
+    model: "portfolio",
+    name: "Freelance / Portfolio"
   }
 
 };
 
-function detectBusiness(value){
-  const v=(value||"").toLowerCase();
+function detectBusiness(value) {
 
-  if(/immob|immobilier|agence immo|عقار|كراء|بيع وشراء/.test(v))return "immobilier";
-  if(/restaurant|cafe|café|coffee|fast.?food|pizzeria|مطعم|مقهى|حلويات/.test(v))return "restaurant";
-  if(/vetement|vêtement|mode|boutique|habillement|clothing|ملابس|حوايج/.test(v))return "vetements";
-  if(/clinique|cabinet medical|médical|medecin|médecin|dent|doct|صحة|طبيب|عيادة/.test(v))return "clinique";
-  if(/pharm|para.?pharm|صيدلية/.test(v))return "pharmacie";
-  if(/auto|voiture|garage|location voiture|car rental|سيارات|كراء سيارات/.test(v))return "automobile";
-  if(/beaut|coiff|esthet|esthét|spa|barber|salon|حلاقة|تجميل/.test(v))return "beaute";
-  if(/ecole|école|formation|education|éducation|school|مدرسة|تكوين/.test(v))return "education";
-  if(/construction|bâtiment|batiment|architecture|architecte|مقاولات|بناء/.test(v))return "construction";
-  if(/voyage|tourisme|travel|hotel|hôtel|agence de voyage|سياحة|سفر/.test(v))return "voyage";
-  if(/freelance|photographe|designer|portfolio|créatif|creative|مصمم|مصور/.test(v))return "portfolio";
+  const v = (value || "").toLowerCase();
 
-  if(v.trim())return "entreprise";
+  if (/immob|immobilier|agence immo|عقار|كراء|بيع وشراء/.test(v))
+    return "immobilier";
+
+  if (/restaurant|cafe|café|coffee|fast.?food|pizzeria|مطعم|مقهى|حلويات/.test(v))
+    return "restaurant";
+
+  if (/vetement|vêtement|mode|boutique|habillement|clothing|ملابس|حوايج/.test(v))
+    return "vetements";
+
+  if (/clinique|cabinet medical|médical|medecin|médecin|dent|doct|صحة|طبيب|عيادة/.test(v))
+    return "clinique";
+
+  if (/pharm|para.?pharm|صيدلية/.test(v))
+    return "pharmacie";
+
+  if (/auto|voiture|garage|location voiture|car rental|سيارات|كراء سيارات/.test(v))
+    return "automobile";
+
+  if (/beaut|coiff|esthet|esthét|spa|barber|salon|حلاقة|تجميل/.test(v))
+    return "beaute";
+
+  if (/ecole|école|formation|education|éducation|school|مدرسة|تكوين/.test(v))
+    return "education";
+
+  if (/construction|bâtiment|batiment|architecture|architecte|مقاولات|بناء/.test(v))
+    return "construction";
+
+  if (/voyage|tourisme|travel|hotel|hôtel|agence de voyage|سياحة|سفر/.test(v))
+    return "voyage";
+
+  if (/freelance|photographe|designer|portfolio|créatif|creative|مصمم|مصور/.test(v))
+    return "portfolio";
+
+  if (v.trim()) return "entreprise";
 
   return "immobilier";
 }
 
-function selectModel(model){
-  selectedModel=model;
+/* =====================================
+   SELECTION DU MODELE
+===================================== */
 
-  document.querySelectorAll(".model").forEach(x=>{
-    const active=x.dataset.model===model;
-    x.classList.toggle("selected",active);
-    x.querySelector("input").checked=active;
+function selectModel(model) {
+
+  selectedModel = model;
+
+  document.querySelectorAll(".model").forEach(card => {
+
+    const active = card.dataset.model === model;
+
+    card.classList.toggle("selected", active);
+
+    const radio = card.querySelector("input");
+
+    if (radio) radio.checked = active;
+
   });
+
+  applyModelImages();
+
 }
 
-function updateBusinessPreview(key){
-  const d=businessPreviews[key]||businessPreviews.entreprise;
+function updateBusinessPreview(key) {
+
+  const d = businessPreviews[key] || businessPreviews.entreprise;
 
   selectModel(d.model);
 
-  document.getElementById("previewType").textContent=d.name.toUpperCase();
-  document.getElementById("previewKicker").textContent=d.tag;
-  document.getElementById("previewTitle").textContent=d.title;
-  document.getElementById("previewDescription").textContent=d.desc;
-  document.getElementById("previewCta").textContent=d.cta;
-  document.getElementById("previewPhoto").style.backgroundImage=`url("${d.photo}")`;
-
-  document.getElementById("previewMeta").innerHTML=d.chips.map(x=>`<span>${x}</span>`).join("");
-
-  document.getElementById("recommendation").textContent="Modèle conseillé : "+d.name+" — aperçu indicatif personnalisable.";
+  document.getElementById("recommendation").textContent =
+    "Modèle conseillé : " + d.name +
+    " — modèle personnalisable selon votre activité.";
 
   updateSummary();
+
 }
 
-function updateSummary(){
-  summary.innerHTML="<b>Votre sélection :</b> "+modelNames[selectedModel]+" · "+selectedPackage+" · "+selectedPriceLabel;
+/* =====================================
+   RESUME DE LA COMMANDE
+===================================== */
+
+function updateSummary() {
+
+  summary.innerHTML =
+    "<b>Votre sélection :</b> " +
+    modelNames[selectedModel] +
+    " · " +
+    selectedPackage +
+    " · " +
+    selectedPriceLabel;
+
 }
 
-async function loadPackagePrices(){
-  try{
-    const {data,error}=await db.from("site_products").select("name,price_label");
+/* =====================================
+   PRIX DEPUIS SUPABASE
+===================================== */
 
-    if(error)throw error;
+async function loadPackagePrices() {
 
-    const normalize=s=>(s||"").toString().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+  try {
 
-    const rows=new Map((data||[]).map(r=>[normalize(r.name),r]));
+    const { data, error } = await db
+      .from("site_products")
+      .select("name,price_label");
 
-    document.querySelectorAll(".package").forEach(card=>{
-      const row=rows.get(normalize(card.dataset.package));
+    if (error) throw error;
 
-      if(!row||!row.price_label)return;
+    const normalize = s =>
+      (s || "")
+        .toString()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim();
 
-      const label=String(row.price_label).trim();
-      const match=label.match(/[0-9]+(?:[.,][0-9]+)?/);
+    const rows = new Map(
+      (data || []).map(r => [normalize(r.name), r])
+    );
 
-      card.dataset.price=/devis/i.test(label)?"0":(match?match[0].replace(",","."):card.dataset.price);
+    document.querySelectorAll(".package").forEach(card => {
 
-      card.querySelector(".price").textContent=label;
+      const row = rows.get(normalize(card.dataset.package));
 
-      if(card.dataset.package===selectedPackage){
-        selectedPrice=card.dataset.price;
-        selectedPriceLabel=label;
+      if (!row || !row.price_label) return;
+
+      const label = String(row.price_label).trim();
+
+      const match = label.match(/[0-9]+(?:[.,][0-9]+)?/);
+
+      card.dataset.price = /devis/i.test(label)
+        ? "0"
+        : (match ? match[0].replace(",", ".") : card.dataset.price);
+
+      card.querySelector(".price").textContent = label;
+
+      if (card.dataset.package === selectedPackage) {
+
+        selectedPrice = card.dataset.price;
+        selectedPriceLabel = label;
+
         updateSummary();
+
       }
+
     });
 
-  }catch(e){
-    console.warn("Prix Supabase indisponibles, utilisation des prix de secours.",e);
+  } catch (e) {
+
+    console.warn(
+      "Prix Supabase indisponibles, utilisation des prix de secours.",
+      e
+    );
+
   }
+
 }
 
-activityInput.addEventListener("input",()=>{
-  activityForm.value=activityInput.value.trim();
-  updateBusinessPreview(detectBusiness(activityInput.value));
+/* =====================================
+   CHANGEMENT ACTIVITE
+===================================== */
+
+activityInput.addEventListener("input", () => {
+
+  activityForm.value = activityInput.value.trim();
+
+  updateBusinessPreview(
+    detectBusiness(activityInput.value)
+  );
+
 });
 
-document.querySelectorAll(".model").forEach(card=>{
-  card.addEventListener("click",()=>{
-    document.querySelectorAll(".model").forEach(x=>x.classList.remove("selected"));
+/* =====================================
+   CLIC SUR LES MODELES
+===================================== */
 
-    card.classList.add("selected");
-    card.querySelector("input").checked=true;
+document.querySelectorAll(".model").forEach(card => {
 
-    selectedModel=card.dataset.model;
+  card.addEventListener("click", () => {
 
-    const previewKey={
-      immobilier:"immobilier",
-      restaurant:"restaurant",
-      entreprise:"entreprise",
-      ecommerce:"vetements",
-      portfolio:"portfolio",
-      "sur-mesure":"entreprise"
-    }[selectedModel]||"entreprise";
+    selectModel(card.dataset.model);
+
+    const previewKey = {
+      immobilier: "immobilier",
+      restaurant: "restaurant",
+      entreprise: "entreprise",
+      ecommerce: "vetements",
+      portfolio: "portfolio",
+      "sur-mesure": "entreprise"
+    }[selectedModel] || "entreprise";
 
     updateBusinessPreview(previewKey);
+
   });
+
 });
 
-document.querySelectorAll(".package").forEach(card=>{
-  card.addEventListener("click",()=>{
-    document.querySelectorAll(".package").forEach(x=>x.classList.remove("selected"));
+/* =====================================
+   SELECTION DES FORMULES
+===================================== */
+
+document.querySelectorAll(".package").forEach(card => {
+
+  card.addEventListener("click", () => {
+
+    document.querySelectorAll(".package").forEach(x => {
+      x.classList.remove("selected");
+    });
 
     card.classList.add("selected");
-    card.querySelector("input").checked=true;
 
-    selectedPackage=card.dataset.package;
-    selectedPrice=card.dataset.price;
-    selectedPriceLabel=card.querySelector(".price").textContent.trim();
+    card.querySelector("input").checked = true;
+
+    selectedPackage = card.dataset.package;
+    selectedPrice = card.dataset.price;
+
+    selectedPriceLabel =
+      card.querySelector(".price").textContent.trim();
 
     updateSummary();
+
   });
+
 });
 
-const form=document.getElementById("websiteOrderForm");
-const submitBtn=document.getElementById("submitBtn");
-const formMessage=document.getElementById("formMessage");
+/* =====================================
+   FORMULAIRE DE COMMANDE
+===================================== */
 
-form.addEventListener("submit",async event=>{
+const form = document.getElementById("websiteOrderForm");
+const submitBtn = document.getElementById("submitBtn");
+const formMessage = document.getElementById("formMessage");
+
+form.addEventListener("submit", async event => {
+
   event.preventDefault();
 
-  formMessage.className="message";
-  formMessage.textContent="";
+  formMessage.className = "message";
+  formMessage.textContent = "";
 
-  if(!form.reportValidity())return;
+  if (!form.reportValidity()) return;
 
-  const fd=new FormData(form);
-  fd.set("activity",activityInput.value.trim());
+  const fd = new FormData(form);
 
-  const order={
-    service_type:"website",
-    website_model:selectedModel,
-    website_package:selectedPackage,
-    website_price:selectedPrice==="0"?null:Number(selectedPrice),
-    full_name:String(fd.get("full_name")||"").trim(),
-    phone:String(fd.get("phone")||"").trim(),
-    email:String(fd.get("email")||"").trim()||null,
-    company:String(fd.get("company")||"").trim()||null,
-    city:String(fd.get("city")||"").trim(),
-    activity:String(fd.get("activity")||"").trim()||null,
-    message:String(fd.get("message")||"").trim()||null,
-    status:"new"
+  fd.set("activity", activityInput.value.trim());
+
+  const order = {
+
+    service_type: "website",
+
+    website_model: selectedModel,
+
+    website_package: selectedPackage,
+
+    website_price: selectedPrice === "0"
+      ? null
+      : Number(selectedPrice),
+
+    full_name: String(fd.get("full_name") || "").trim(),
+
+    phone: String(fd.get("phone") || "").trim(),
+
+    email: String(fd.get("email") || "").trim() || null,
+
+    company: String(fd.get("company") || "").trim() || null,
+
+    city: String(fd.get("city") || "").trim(),
+
+    activity: String(fd.get("activity") || "").trim() || null,
+
+    message: String(fd.get("message") || "").trim() || null,
+
+    status: "new"
+
   };
 
-  submitBtn.disabled=true;
-  submitBtn.textContent="Envoi en cours...";
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Envoi en cours...";
 
-  try{
-    const {error}=await db.from("service_orders").insert([order]);
+  try {
 
-    if(error)throw error;
+    const { error } = await db
+      .from("service_orders")
+      .insert([order]);
+
+    if (error) throw error;
 
     form.reset();
 
-    document.querySelectorAll(".model").forEach(x=>x.classList.remove("selected"));
+    document.querySelectorAll(".model").forEach(x => {
+      x.classList.remove("selected");
+    });
 
-    document.querySelector('.model[data-model="immobilier"]').classList.add("selected");
-    document.querySelector('.model[data-model="immobilier"] input').checked=true;
+    const firstModel = document.querySelector(
+      '.model[data-model="immobilier"]'
+    );
 
-    document.querySelectorAll(".package").forEach(x=>x.classList.remove("selected"));
+    firstModel.classList.add("selected");
+    firstModel.querySelector("input").checked = true;
 
-    document.querySelector('.package[data-package="Landing Page"]').classList.add("selected");
-    document.querySelector('.package[data-package="Landing Page"] input').checked=true;
+    document.querySelectorAll(".package").forEach(x => {
+      x.classList.remove("selected");
+    });
 
-    selectedModel="immobilier";
-    selectedPackage="Landing Page";
+    const landingCard = document.querySelector(
+      '.package[data-package="Landing Page"]'
+    );
 
-    const landingCard=document.querySelector('.package[data-package="Landing Page"]');
+    landingCard.classList.add("selected");
+    landingCard.querySelector("input").checked = true;
 
-    selectedPrice=landingCard.dataset.price;
-    selectedPriceLabel=landingCard.querySelector(".price").textContent.trim();
+    selectedModel = "immobilier";
+    selectedPackage = "Landing Page";
 
-    activityInput.value="";
-    activityForm.value="";
+    selectedPrice = landingCard.dataset.price;
+
+    selectedPriceLabel =
+      landingCard.querySelector(".price").textContent.trim();
+
+    activityInput.value = "";
+    activityForm.value = "";
 
     updateBusinessPreview("immobilier");
 
-    formMessage.className="message ok";
-    formMessage.textContent="Votre demande a été enregistrée avec succès. CARTE DIGITAL vous contactera prochainement.";
+    formMessage.className = "message ok";
 
-  }catch(error){
+    formMessage.textContent =
+      "Votre demande a été enregistrée avec succès. CARTE DIGITAL vous contactera prochainement.";
+
+    window.scrollTo({
+      top: formMessage.getBoundingClientRect().top + window.scrollY - 120,
+      behavior: "smooth"
+    });
+
+  } catch (error) {
+
     console.error(error);
 
-    formMessage.className="message err";
-    formMessage.textContent="Impossible d'enregistrer votre demande. Vérifiez la configuration de la base de données puis réessayez.";
+    formMessage.className = "message err";
 
-  }finally{
-    submitBtn.disabled=false;
-    submitBtn.textContent="Envoyer ma demande";
+    formMessage.textContent =
+      "Impossible d'enregistrer votre demande. Vérifiez la configuration de la base de données puis réessayez.";
+
+  } finally {
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Envoyer ma demande";
+
   }
+
 });
 
-activityForm.value=activityInput.value.trim();
+/* =====================================
+   INITIALISATION
+===================================== */
+
+activityForm.value = activityInput.value.trim();
 
 updateBusinessPreview("immobilier");
+
 loadPackagePrices();
 
+loadModelImages();
+
 </script>
+
 </body>
 </html>
+
