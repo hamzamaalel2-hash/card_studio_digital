@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -488,8 +489,7 @@ body{
   .photo{height:240px}
 }
 
-/* Hide floating WhatsApp on all Business, CV and Restaurant cards.
-   WhatsApp buttons inside each card remain unchanged. */
+/* Hide floating WhatsApp on all Business, CV and Restaurant cards. */
 .floating-whatsapp {
   display: none !important;
 }
@@ -543,7 +543,6 @@ body{
 
 <div id="message">Chargement de la carte...</div>
 
-<!-- WHATSAPP BUSINESS CARTE DIGITAL -->
 <a
   class="floating-whatsapp"
   href="https://wa.me/21626999597"
@@ -561,9 +560,21 @@ body{
 const SUPABASE_URL="https://qgrrgvqeveqcusvzaump.supabase.co";
 const SUPABASE_KEY="sb_publishable_MZaIjhV4gLUkOV4E9iZb0w_Y12deY0J";
 
+/*
+  IMPORTANT:
+  This public customer-card page uses an isolated Supabase client.
+  It does not read, save, refresh, or modify the Admin login session.
+*/
 const db=window.supabase.createClient(
   SUPABASE_URL,
-  SUPABASE_KEY
+  SUPABASE_KEY,
+  {
+    auth:{
+      persistSession:false,
+      autoRefreshToken:false,
+      detectSessionInUrl:false
+    }
+  }
 );
 
 let clientData=null;
@@ -1302,3 +1313,4 @@ loadCard();
 
 </body>
 </html>
+
