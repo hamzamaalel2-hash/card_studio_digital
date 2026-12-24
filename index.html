@@ -1,7 +1,8 @@
 
 <!DOCTYPE html>
 <html lang="fr">
-<head><meta name="google-site-verification" content="XlUoiN4Iv5O3_ahPy8SsMdyNTUG1DMtlfs8jDaTdFJg" />
+<head>
+<meta name="google-site-verification" content="XlUoiN4Iv5O3_ahPy8SsMdyNTUG1DMtlfs8jDaTdFJg" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
@@ -821,25 +822,31 @@ footer{border-top:1px solid rgba(212,175,55,.15);padding:35px 7%}
 }
 .admin-link:hover{color:var(--gold-light);border-color:var(--gold)}
 
-/* WHATSAPP */
+/* WHATSAPP - BIGGER & HIGH PRIORITY */
 .floating-whatsapp{
-  position:fixed;
-  right:22px;bottom:22px;
-  width:58px;height:58px;
+  position:fixed !important;
+  right:24px !important;
+  bottom:24px !important;
+  width:76px !important;
+  height:76px !important;
   border-radius:50%;
   background:#25D366;
   color:white;
   display:flex;
   align-items:center;
   justify-content:center;
-  z-index:100;
-  box-shadow:0 5px 25px rgba(37,211,102,.3);
+  z-index:2147483647 !important;
+  border:3px solid white;
+  box-shadow:0 6px 30px rgba(37,211,102,.55);
   transition:transform .3s,box-shadow .3s;
 }
-.floating-whatsapp svg{width:31px;height:31px}
+.floating-whatsapp svg{
+  width:43px !important;
+  height:43px !important;
+}
 .floating-whatsapp:hover{
-  transform:translateY(-5px) scale(1.06);
-  box-shadow:0 9px 30px rgba(37,211,102,.45);
+  transform:translateY(-5px) scale(1.08);
+  box-shadow:0 10px 35px rgba(37,211,102,.7);
 }
 
 /* REVEAL */
@@ -898,7 +905,17 @@ footer{border-top:1px solid rgba(212,175,55,.15);padding:35px 7%}
     text-align:center;
     flex-direction:column;
   }
-  .floating-whatsapp{width:53px;height:53px;right:16px;bottom:16px}
+
+  .floating-whatsapp{
+    width:70px !important;
+    height:70px !important;
+    right:16px !important;
+    bottom:16px !important;
+  }
+  .floating-whatsapp svg{
+    width:40px !important;
+    height:40px !important;
+  }
 }
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{
@@ -1372,4 +1389,5 @@ nfcCard.addEventListener("mouseenter",()=>{
 
 </body>
 </html>
+
 
