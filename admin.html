@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -34,6 +33,7 @@ h1{
   margin:8px 0 24px;
 }
 h2{color:var(--gold2);font-size:20px;margin:4px 0 18px}
+h3{color:var(--gold2)}
 .card{
   background:linear-gradient(145deg,#191919,#111);
   border:1px solid var(--line);
@@ -249,18 +249,90 @@ body{padding:0}
   margin:12px 0 18px;
 }
 .toolbar input,.toolbar select{margin:0;max-width:320px}
+
+/* FORM LAYOUT */
 .form-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:0 16px;
 }
-.form-grid .full{grid-column:1/-1}
+.form-grid .field{min-width:0}
+.form-grid .field.full{grid-column:1/-1}
+.form-grid>h2,
+.form-grid>.hint,
+.form-grid>.section,
+.form-grid>button,
+.form-grid>.menu-section-list,
+.form-grid>.color-grid{
+  grid-column:1/-1;
+}
+.form-grid input,
+.form-grid textarea,
+.form-grid select{
+  margin-top:8px;
+}
+.form-section-title{
+  grid-column:1/-1;
+}
+.form-field-hint{
+  display:block;
+  margin:-9px 0 12px;
+}
 body:not(.authenticated) .admin-shell{display:block}
 body:not(.authenticated) .sidebar,
 body:not(.authenticated) .topbar{display:none}
 body.authenticated .admin-shell{
   grid-template-columns:255px minmax(0,1fr);
 }
+
+/* RESTAURANT MENU SECTIONS */
+.menu-section-card{
+  background:#202020;
+  border:1px solid #51452c;
+  border-radius:13px;
+  padding:15px;
+  margin:14px 0;
+}
+.menu-section-card h3{
+  margin:0 0 12px;
+  font-size:15px;
+}
+.menu-section-card input[type=file]{
+  width:100%;
+  display:block;
+  font-size:12px;
+}
+.menu-section-preview{
+  width:100%;
+  max-height:260px;
+  min-height:100px;
+  border:1px dashed #74613a;
+  border-radius:10px;
+  background:#111;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  margin:8px 0 12px;
+}
+.menu-section-preview img{
+  width:100%;
+  max-height:260px;
+  object-fit:contain;
+  display:block;
+}
+.menu-section-preview span{
+  color:#888;
+  font-size:12px;
+  padding:15px;
+  text-align:center;
+}
+.menu-section-actions{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+}
+.menu-section-actions button{margin:3px 0}
 
 /* WEBSITE MODEL IMAGES */
 .model-images-grid{
@@ -356,7 +428,13 @@ body.authenticated .admin-shell{
   .main-area{padding:18px 12px 35px}
   .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .form-grid{grid-template-columns:1fr}
-  .form-grid .full{grid-column:auto}
+  .form-grid .field.full{grid-column:auto}
+  .form-grid>h2,
+  .form-grid>.hint,
+  .form-grid>.section,
+  .form-grid>button,
+  .form-grid>.menu-section-list,
+  .form-grid>.color-grid{grid-column:auto}
   .model-images-grid{grid-template-columns:1fr}
 }
 </style>
@@ -447,160 +525,258 @@ body.authenticated .admin-shell{
   <button onclick="newCard()">+ Ajouter une carte</button>
 </div>
 
-<div class="card">
+<div class="card" id="clientFormCard">
   <h2 id="formTitle">Nouvelle carte</h2>
   <input type="hidden" id="client_id">
 
-  <label>Type de carte *</label>
-  <select id="card_type" onchange="updateCardTypeFields()">
-    <option value="business">Business Card</option>
-    <option value="cv">CV</option>
-    <option value="restaurant">Restaurant Card</option>
-  </select>
+  <div class="form-grid">
 
-  <p class="hint">
-    Les clients existants sans type sont automatiquement considérés comme Business Card.
-    Les anciennes cartes combinées restent modifiables, mais ne sont plus proposées pour une nouvelle création.
-  </p>
+    <div class="field full">
+      <label>Type de carte *</label>
+      <select id="card_type" onchange="updateCardTypeFields()">
+        <option value="business">Business Card</option>
+        <option value="cv">CV</option>
+        <option value="restaurant">Restaurant Card</option>
+      </select>
+      <p class="hint">Les anciennes cartes combinées restent modifiables. Les liens des cartes existantes sont conservés.</p>
+    </div>
 
-  <label>Nom complet *</label>
-  <input id="full_name" placeholder="Nom du client">
+    <div class="field">
+      <label>Nom complet *</label>
+      <input id="full_name" placeholder="Nom du client">
+    </div>
 
-  <label>Fonction / Profession</label>
-  <input id="job_title" placeholder="Ex: Développeur web">
+    <div class="field">
+      <label>Fonction / Profession</label>
+      <input id="job_title" placeholder="Ex: Développeur web">
+    </div>
 
-  <label>Lien personnalisé (slug) *</label>
-  <input id="slug" placeholder="ex: hamza">
+    <div class="field">
+      <label>Lien personnalisé (slug) *</label>
+      <input id="slug" placeholder="ex: hamza">
+    </div>
 
-  <label>Photo depuis votre ordinateur</label>
-  <input id="photo_file" type="file" accept="image/*">
-  <small>Image JPG, PNG ou WEBP — maximum 5 Mo.</small>
+    <div class="field">
+      <label>Photo URL (optionnel)</label>
+      <input id="photo_url" placeholder="Lien de la photo">
+    </div>
 
-  <label>Photo URL (optionnel)</label>
-  <input id="photo_url" placeholder="Lien de la photo">
+    <div class="field full">
+      <label>Photo depuis votre ordinateur</label>
+      <input id="photo_file" type="file" accept="image/*">
+      <small>Image JPG, PNG ou WEBP — maximum 5 Mo.</small>
+    </div>
 
-  <div class="section" id="sharedFields">
+  </div>
+
+  <div class="section form-grid" id="sharedFields">
     <h2>📞 Coordonnées communes</h2>
     <p class="hint">Ces informations peuvent apparaître sur une Business Card ou un CV.</p>
 
-    <label>Téléphone</label>
-    <input id="phone" placeholder="+216 ...">
+    <div class="field">
+      <label>Téléphone</label>
+      <input id="phone" placeholder="+216 ...">
+    </div>
 
-    <label>WhatsApp</label>
-    <input id="whatsapp" placeholder="+216 ...">
+    <div class="field">
+      <label>WhatsApp</label>
+      <input id="whatsapp" placeholder="+216 ...">
+    </div>
 
-    <label>Email</label>
-    <input id="email" type="email" placeholder="email@example.com">
+    <div class="field full">
+      <label>Email</label>
+      <input id="email" type="email" placeholder="email@example.com">
+    </div>
   </div>
 
-  <div class="section" id="businessFields">
+  <!-- BUSINESS CARD -->
+  <div class="section form-grid" id="businessFields">
     <h2>📇 Informations Business Card</h2>
 
-    <label>Nom du commerce</label>
-    <input id="business_name" placeholder="Nom de l'entreprise">
+    <div class="field">
+      <label>Nom du commerce</label>
+      <input id="business_name" placeholder="Nom de l'entreprise">
+    </div>
 
-    <label>Instagram</label>
-    <input id="instagram" placeholder="https://instagram.com/...">
+    <div class="field">
+      <label>Instagram</label>
+      <input id="instagram" placeholder="https://instagram.com/...">
+    </div>
 
-    <label>Facebook</label>
-    <input id="facebook" placeholder="https://facebook.com/...">
+    <div class="field">
+      <label>Facebook</label>
+      <input id="facebook" placeholder="https://facebook.com/...">
+    </div>
 
-    <label>TikTok</label>
-    <input id="tiktok" placeholder="https://tiktok.com/@...">
+    <div class="field">
+      <label>TikTok</label>
+      <input id="tiktok" placeholder="https://tiktok.com/@...">
+    </div>
 
-    <label>Google Maps</label>
-    <input id="maps_url" placeholder="Lien Google Maps">
+    <div class="field">
+      <label>Google Maps</label>
+      <input id="maps_url" placeholder="Lien Google Maps">
+    </div>
 
-    <label>Google Review</label>
-    <input id="review_url" placeholder="Lien Google Review">
+    <div class="field">
+      <label>Google Review</label>
+      <input id="review_url" placeholder="Lien Google Review">
+    </div>
 
-    <label>Site web</label>
-    <input id="website" placeholder="https://...">
+    <div class="field full">
+      <label>Site web</label>
+      <input id="website" placeholder="https://...">
+    </div>
   </div>
 
-  <div class="section" id="restaurantFields" hidden>
+  <!-- RESTAURANT CARD -->
+  <div class="section form-grid" id="restaurantFields" hidden>
     <h2>🍽️ Informations Restaurant Card</h2>
     <p class="hint">Ces informations sont utilisées uniquement pour les cartes Restaurant.</p>
 
-    <label>Nom du réseau Wi-Fi (SSID)</label>
-    <input id="wifi_ssid" placeholder="Nom du réseau Wi-Fi">
+    <div class="field">
+      <label>Nom du réseau Wi-Fi (SSID)</label>
+      <input id="wifi_ssid" placeholder="Nom du réseau Wi-Fi">
+    </div>
 
-    <label>Mot de passe Wi-Fi</label>
-    <input id="wifi_password" type="password" placeholder="Mot de passe Wi-Fi">
+    <div class="field">
+      <label>Mot de passe Wi-Fi</label>
+      <input id="wifi_password" type="password" placeholder="Mot de passe Wi-Fi">
+    </div>
 
-    <label>Type de sécurité Wi-Fi</label>
-    <select id="wifi_security">
-      <option value="WPA">WPA / WPA2</option>
-      <option value="NOPASS">Réseau sans mot de passe</option>
-    </select>
+    <div class="field">
+      <label>Type de sécurité Wi-Fi</label>
+      <select id="wifi_security">
+        <option value="WPA">WPA / WPA2</option>
+        <option value="NOPASS">Réseau sans mot de passe</option>
+      </select>
+    </div>
 
-    <label>Message WhatsApp pour les réclamations</label>
-    <textarea id="whatsapp_complaint_message" placeholder="Bonjour, je souhaite faire une réclamation."></textarea>
+    <div class="field full">
+      <label>Message WhatsApp pour les réclamations</label>
+      <textarea id="whatsapp_complaint_message" placeholder="Bonjour, je souhaite faire une réclamation."></textarea>
+      <p class="hint">Le mot de passe Wi-Fi n’est pas affiché en texte sur la carte. Le bouton de connexion ouvre le QR Wi-Fi.</p>
+    </div>
 
-    <p class="hint">Le mot de passe Wi-Fi n’est pas affiché en texte sur la carte. Le bouton de connexion ouvre le QR Wi-Fi.</p>
+    <!-- RESTAURANT MENU IMAGES -->
+    <div class="section full">
+      <h2>🍽️ Images du menu du restaurant</h2>
+      <p class="hint">
+        Téléversez une image complète de chaque partie du menu depuis votre ordinateur.
+        Vous pouvez écrire le titre de chaque section et ajouter autant de sections que vous voulez.
+        Il n'est pas nécessaire d'ajouter les plats un par un.
+      </p>
+
+      <div id="restaurantMenuSections"></div>
+
+      <button type="button" onclick="addRestaurantMenuSection()">
+        + Ajouter une section du menu
+      </button>
+
+      <p class="hint">
+        Exemples : Menu Entrées, Menu Plats, Menu Desserts, Boissons...
+        Formats JPG, PNG et WEBP — maximum 5 Mo par image.
+      </p>
+    </div>
   </div>
 
-  <div class="section" id="cvFields">
+  <!-- CV -->
+  <div class="section form-grid" id="cvFields" hidden>
     <h2>📄 Informations CV</h2>
 
-    <label>Résumé professionnel / À propos</label>
-    <textarea id="professional_summary" placeholder="Présentez le profil professionnel du client..."></textarea>
+    <div class="field full">
+      <label>Résumé professionnel / À propos</label>
+      <textarea id="professional_summary" placeholder="Présentez le profil professionnel du client..."></textarea>
+    </div>
 
-    <label>Expériences professionnelles</label>
-    <textarea id="experiences" placeholder="Une expérience par ligne. Exemple : 2023–2025 | Développeur web | Société ABC | Création de sites web"></textarea>
+    <div class="field">
+      <label>Expériences professionnelles</label>
+      <textarea id="experiences" placeholder="Une expérience par ligne. Exemple : 2023–2025 | Développeur web | Société ABC | Création de sites web"></textarea>
+    </div>
 
-    <label>Formation / Études</label>
-    <textarea id="education" placeholder="Une formation par ligne. Exemple : 2020–2023 | Licence informatique | Université..."></textarea>
+    <div class="field">
+      <label>Formation / Études</label>
+      <textarea id="education" placeholder="Une formation par ligne. Exemple : 2020–2023 | Licence informatique | Université..."></textarea>
+    </div>
 
-    <label>Compétences</label>
-    <textarea id="skills" placeholder="Une compétence par ligne ou séparée par des virgules"></textarea>
+    <div class="field">
+      <label>Compétences</label>
+      <textarea id="skills" placeholder="Une compétence par ligne ou séparée par des virgules"></textarea>
+    </div>
 
-    <label>Langues</label>
-    <textarea id="languages" placeholder="Une langue par ligne. Exemple : Arabe — Langue maternelle Français — Courant"></textarea>
+    <div class="field">
+      <label>Langues</label>
+      <textarea id="languages" placeholder="Une langue par ligne. Exemple : Arabe — Langue maternelle Français — Courant"></textarea>
+    </div>
 
-    <label>Certifications</label>
-    <textarea id="certifications" placeholder="Une certification par ligne"></textarea>
+    <div class="field full">
+      <label>Certifications</label>
+      <textarea id="certifications" placeholder="Une certification par ligne"></textarea>
+    </div>
 
-    <label>LinkedIn</label>
-    <input id="linkedin_url" placeholder="https://linkedin.com/in/...">
+    <div class="field">
+      <label>LinkedIn</label>
+      <input id="linkedin_url" placeholder="https://linkedin.com/in/...">
+    </div>
 
-    <label>Portfolio externe (optionnel)</label>
-    <input id="portfolio_url" placeholder="https://...">
+    <div class="field">
+      <label>Portfolio externe (optionnel)</label>
+      <input id="portfolio_url" placeholder="https://...">
+    </div>
 
-    <p class="hint">Si le client possède déjà un portfolio externe, ajoutez son lien. Le bouton apparaîtra automatiquement sur sa carte.</p>
+    <div class="field full">
+      <p class="hint">Si le client possède déjà un portfolio externe, ajoutez son lien. Le bouton apparaîtra automatiquement sur sa carte.</p>
+    </div>
 
-    <div class="section">
+    <div class="section full">
       <h2>🗂️ Projets affichés dans la carte</h2>
       <p class="hint">Ajoutez ici les projets du client. Vous seul pouvez les gérer depuis l'administration.</p>
 
-      <label>Titre du projet</label>
-      <input id="project_title" placeholder="Ex : Site web immobilier">
+      <div class="form-grid">
+        <div class="field">
+          <label>Titre du projet</label>
+          <input id="project_title" placeholder="Ex : Site web immobilier">
+        </div>
 
-      <label>Description</label>
-      <textarea id="project_description" placeholder="Décrivez brièvement le projet..."></textarea>
+        <div class="field">
+          <label>Lien du projet (optionnel)</label>
+          <input id="project_url" placeholder="https://...">
+        </div>
 
-      <label>Lien du projet (optionnel)</label>
-      <input id="project_url" placeholder="https://...">
+        <div class="field full">
+          <label>Description</label>
+          <textarea id="project_description" placeholder="Décrivez brièvement le projet..."></textarea>
+        </div>
 
-      <label>Image du projet (URL optionnelle)</label>
-      <input id="project_image_url" placeholder="https://...">
+        <div class="field">
+          <label>Image du projet (URL optionnelle)</label>
+          <input id="project_image_url" placeholder="https://...">
+        </div>
 
-      <label>Ou téléverser une image</label>
-      <input id="project_image_file" type="file" accept="image/*">
+        <div class="field">
+          <label>Ou téléverser une image</label>
+          <input id="project_image_file" type="file" accept="image/*">
+        </div>
+      </div>
 
       <button type="button" onclick="addPortfolioProject()">+ Ajouter ce projet</button>
       <div id="portfolioProjectsList" class="hint">Aucun projet ajouté.</div>
     </div>
 
-    <label>Téléverser le CV PDF depuis votre ordinateur</label>
-    <input id="cv_pdf_file" type="file" accept="application/pdf,.pdf">
-    <p class="hint">PDF uniquement — maximum 10 Mo. Le fichier sera envoyé vers Supabase Storage.</p>
+    <div class="field">
+      <label>Téléverser le CV PDF depuis votre ordinateur</label>
+      <input id="cv_pdf_file" type="file" accept="application/pdf,.pdf">
+      <p class="hint">PDF uniquement — maximum 10 Mo.</p>
+    </div>
 
-    <label>Lien public du CV PDF (optionnel)</label>
-    <input id="cv_pdf_url" placeholder="https://.../mon-cv.pdf">
-    <p class="hint">Vous pouvez téléverser un fichier depuis votre PC ou coller un lien public.</p>
+    <div class="field">
+      <label>Lien public du CV PDF (optionnel)</label>
+      <input id="cv_pdf_url" placeholder="https://.../mon-cv.pdf">
+      <p class="hint">Vous pouvez téléverser un fichier depuis votre PC ou coller un lien public.</p>
+    </div>
   </div>
 
+  <!-- COLORS -->
   <div class="color-heading">
     <h2>🎨 Personnalisation des couleurs</h2>
     <p class="color-note">Chaque client peut avoir son propre design.</p>
@@ -661,27 +837,43 @@ body.authenticated .admin-shell{
   <input type="hidden" id="product_original_id">
 
   <div class="section">
-    <label>Identifiant unique *</label>
-    <input id="product_id" placeholder="ex: business-card">
+    <div class="form-grid">
+      <div class="field">
+        <label>Identifiant unique *</label>
+        <input id="product_id" placeholder="ex: business-card">
+      </div>
 
-    <label>Nom du produit *</label>
-    <input id="product_name" placeholder="Nom affiché">
+      <div class="field">
+        <label>Nom du produit *</label>
+        <input id="product_name" placeholder="Nom affiché">
+      </div>
 
-    <label>Description</label>
-    <textarea id="product_description" placeholder="Description du produit"></textarea>
+      <div class="field full">
+        <label>Description</label>
+        <textarea id="product_description" placeholder="Description du produit"></textarea>
+      </div>
 
-    <label>Prix affiché</label>
-    <input id="product_price" placeholder="69 DT / À partir de 800 DT / Sur devis">
+      <div class="field">
+        <label>Prix affiché</label>
+        <input id="product_price" placeholder="69 DT / À partir de 800 DT / Sur devis">
+      </div>
 
-    <label>Promotion / Mention commerciale</label>
-    <input id="product_promo" placeholder="Prix de lancement / Livraison gratuite">
+      <div class="field">
+        <label>Promotion / Mention commerciale</label>
+        <input id="product_promo" placeholder="Prix de lancement / Livraison gratuite">
+      </div>
 
-    <label>Image (URL publique, optionnel)</label>
-    <input id="product_image" type="url" placeholder="https://...">
+      <div class="field">
+        <label>Image (URL publique, optionnel)</label>
+        <input id="product_image" type="url" placeholder="https://...">
+      </div>
 
-    <label>Ou téléverser une image depuis votre ordinateur</label>
-    <input id="product_image_file" type="file" accept="image/*">
-    <p class="hint">Image JPG, PNG ou WEBP — maximum 5 Mo. Le fichier sera placé dans le stockage client-photos de Supabase.</p>
+      <div class="field">
+        <label>Ou téléverser une image depuis votre ordinateur</label>
+        <input id="product_image_file" type="file" accept="image/*">
+        <p class="hint">Image JPG, PNG ou WEBP — maximum 5 Mo.</p>
+      </div>
+    </div>
 
     <div class="color-heading"><h2>🎨 Couleurs de ce produit</h2></div>
 
@@ -697,12 +889,17 @@ body.authenticated .admin-shell{
     </div>
 
     <div class="section">
-      <label>Ordre d’affichage</label>
-      <input id="product_order" type="number" value="0">
-
-      <label style="display:flex;align-items:center;gap:9px">
-        <input id="product_visible" type="checkbox" checked> Afficher ce produit sur le site
-      </label>
+      <div class="form-grid">
+        <div class="field">
+          <label>Ordre d’affichage</label>
+          <input id="product_order" type="number" value="0">
+        </div>
+        <div class="field">
+          <label style="display:flex;align-items:center;gap:9px;margin-top:25px">
+            <input id="product_visible" type="checkbox" checked> Afficher ce produit sur le site
+          </label>
+        </div>
+      </div>
 
       <button type="button" onclick="saveProduct()">Enregistrer le produit</button>
       <button type="button" class="secondary" onclick="resetProductForm()">Nouveau / Réinitialiser</button>
@@ -734,9 +931,7 @@ body.authenticated .admin-shell{
         3. L’image sera stockée dans le bucket client-photos.<br>
         4. La même URL publique restera disponible pour la page creation-site.html.
       </p>
-      <p class="hint">
-        Formats acceptés : JPG, PNG et WEBP. Taille maximale : 5 Mo par image.
-      </p>
+      <p class="hint">Formats acceptés : JPG, PNG et WEBP. Taille maximale : 5 Mo par image.</p>
     </div>
 
     <div id="modelImagesGrid" class="model-images-grid">
@@ -843,7 +1038,7 @@ body.authenticated .admin-shell{
 
     <div class="client">
       <strong>Stockage</strong>
-      <p><small>Photos, CV PDF, images des projets et images des modèles de sites web utilisent les buckets Supabase configurés.</small></p>
+      <p><small>Photos, CV PDF, images des projets, images des menus et images des modèles de sites web utilisent les buckets Supabase configurés.</small></p>
     </div>
   </div>
 </section>
@@ -908,6 +1103,10 @@ let portfolioTouched=false;
 let allClients=[];
 let allProducts=[];
 
+/* Restaurant menu data */
+let restaurantMenuSections=[];
+let restaurantMenuSectionCounter=0;
+
 function el(id){
   return document.getElementById(id);
 }
@@ -920,6 +1119,50 @@ function resetColors(){
   colorFields.forEach(f=>{
     el(f).value=defaultColors[f];
   });
+}
+
+/* =========================================================
+   FORM FIELD LAYOUT
+   Regroupe automatiquement chaque label avec son champ.
+========================================================= */
+
+function prepareFormGrid(container){
+  if(!container)return;
+
+  const children=[...container.children];
+
+  children.forEach(node=>{
+    if(node.classList.contains("field"))return;
+    if(node.tagName!=="LABEL")return;
+
+    const control=node.nextElementSibling;
+
+    if(!control||!["INPUT","TEXTAREA","SELECT"].includes(control.tagName))return;
+
+    const wrapper=document.createElement("div");
+    wrapper.className="field";
+
+    container.insertBefore(wrapper,node);
+    wrapper.appendChild(node);
+    wrapper.appendChild(control);
+
+    const next=wrapper.nextElementSibling;
+
+    if(next&&next.tagName==="SMALL"){
+      wrapper.appendChild(next);
+      next.classList.add("form-field-hint");
+    }
+  });
+}
+
+function initializeFormLayout(){
+  [
+    "clientFormCard",
+    "sharedFields",
+    "businessFields",
+    "restaurantFields",
+    "cvFields"
+  ].forEach(id=>prepareFormGrid(el(id)));
 }
 
 /* =========================================================
@@ -956,9 +1199,231 @@ function showSection(name,button){
 function updateCardTypeFields(){
   const type=el("card_type").value;
 
-  el("businessFields").hidden=type==="cv";
-  el("cvFields").hidden=type==="business"||type==="restaurant";
+  el("businessFields").hidden=!(type==="business"||type==="both");
+  el("cvFields").hidden=!(type==="cv"||type==="both");
   el("restaurantFields").hidden=type!=="restaurant";
+
+  if(type==="restaurant"&&!el("client_id").value&&!restaurantMenuSections.length){
+    setDefaultRestaurantMenuSections();
+  }
+
+  renderRestaurantMenuSections();
+}
+
+/* =========================================================
+   RESTAURANT MENU SECTIONS
+========================================================= */
+
+function setDefaultRestaurantMenuSections(){
+  restaurantMenuSections=[
+    {localId:++restaurantMenuSectionCounter,title:"Menu Entrées",image_url:"",file:null},
+    {localId:++restaurantMenuSectionCounter,title:"Menu Plats",image_url:"",file:null},
+    {localId:++restaurantMenuSectionCounter,title:"Menu Desserts",image_url:"",file:null}
+  ];
+
+  renderRestaurantMenuSections();
+}
+
+function addRestaurantMenuSection(){
+  restaurantMenuSections.push({
+    localId:++restaurantMenuSectionCounter,
+    title:"",
+    image_url:"",
+    file:null
+  });
+
+  renderRestaurantMenuSections();
+}
+
+function renderRestaurantMenuSections(){
+  const box=el("restaurantMenuSections");
+  if(!box)return;
+
+  box.innerHTML="";
+
+  if(!restaurantMenuSections.length){
+    const empty=document.createElement("p");
+    empty.className="hint";
+    empty.textContent="Aucune section ajoutée. Cliquez sur « Ajouter une section du menu ».";
+    box.appendChild(empty);
+    return;
+  }
+
+  restaurantMenuSections.forEach((section,index)=>{
+    const card=document.createElement("div");
+    card.className="menu-section-card";
+
+    const heading=document.createElement("h3");
+    heading.textContent="Section "+(index+1);
+    card.appendChild(heading);
+
+    const titleLabel=document.createElement("label");
+    titleLabel.textContent="Titre de la section";
+    card.appendChild(titleLabel);
+
+    const titleInput=document.createElement("input");
+    titleInput.type="text";
+    titleInput.placeholder="Ex : Menu Entrées";
+    titleInput.value=section.title||"";
+    titleInput.addEventListener("input",()=>{
+      section.title=titleInput.value;
+    });
+    card.appendChild(titleInput);
+
+    const imageLabel=document.createElement("label");
+    imageLabel.textContent="Image du menu depuis votre ordinateur";
+    card.appendChild(imageLabel);
+
+    const fileInput=document.createElement("input");
+    fileInput.type="file";
+    fileInput.accept="image/jpeg,image/png,image/webp";
+    fileInput.addEventListener("change",()=>{
+      const file=fileInput.files[0];
+      if(!file)return;
+
+      if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+        alert("Format non accepté. Choisissez JPG, PNG ou WEBP.");
+        fileInput.value="";
+        return;
+      }
+
+      if(file.size>5*1024*1024){
+        alert("L’image ne doit pas dépasser 5 Mo.");
+        fileInput.value="";
+        return;
+      }
+
+      section.file=file;
+
+      const reader=new FileReader();
+      reader.onload=()=>{
+        preview.innerHTML="";
+        const img=document.createElement("img");
+        img.src=reader.result;
+        img.alt=section.title||"Image du menu";
+        preview.appendChild(img);
+      };
+      reader.readAsDataURL(file);
+    });
+    card.appendChild(fileInput);
+
+    const preview=document.createElement("div");
+    preview.className="menu-section-preview";
+
+    if(section.file){
+      const reader=new FileReader();
+      reader.onload=()=>{
+        preview.innerHTML="";
+        const img=document.createElement("img");
+        img.src=reader.result;
+        img.alt=section.title||"Image du menu";
+        preview.appendChild(img);
+      };
+      reader.readAsDataURL(section.file);
+    }else if(section.image_url){
+      const img=document.createElement("img");
+      img.src=section.image_url;
+      img.alt=section.title||"Image du menu";
+      img.onerror=()=>{
+        preview.innerHTML="";
+        const span=document.createElement("span");
+        span.textContent="Impossible de charger l’image.";
+        preview.appendChild(span);
+      };
+      preview.appendChild(img);
+    }else{
+      const span=document.createElement("span");
+      span.textContent="Aucune image sélectionnée";
+      preview.appendChild(span);
+    }
+
+    card.appendChild(preview);
+
+    const actions=document.createElement("div");
+    actions.className="menu-section-actions";
+
+    const remove=document.createElement("button");
+    remove.type="button";
+    remove.className="danger";
+    remove.textContent="Supprimer cette section";
+    remove.onclick=()=>{
+      restaurantMenuSections=restaurantMenuSections.filter(
+        item=>item.localId!==section.localId
+      );
+      renderRestaurantMenuSections();
+    };
+
+    actions.appendChild(remove);
+    card.appendChild(actions);
+    box.appendChild(card);
+  });
+}
+
+async function uploadRestaurantMenuImage(file,slug){
+  if(!file)return null;
+
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+    throw new Error("Format d’image du menu non accepté.");
+  }
+
+  if(file.size>5*1024*1024){
+    throw new Error("Chaque image du menu doit faire maximum 5 Mo.");
+  }
+
+  const ext=(file.name.split(".").pop()||"jpg")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g,"");
+
+  const safeSlug=(slug||"restaurant")
+    .toLowerCase()
+    .replace(/[^a-z0-9-]/g,"-");
+
+  const path=
+    "restaurant-menus/"+safeSlug+"/"+
+    Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
+
+  const {error}=await db.storage.from("client-photos").upload(
+    path,
+    file,
+    {
+      contentType:file.type,
+      cacheControl:"3600",
+      upsert:false
+    }
+  );
+
+  if(error)throw error;
+
+  return db.storage.from("client-photos").getPublicUrl(path).data.publicUrl;
+}
+
+async function prepareRestaurantMenuForSave(slug){
+  const saved=[];
+
+  for(let i=0;i<restaurantMenuSections.length;i++){
+    const section=restaurantMenuSections[i];
+    const title=(section.title||"").trim();
+
+    if(!title&&!section.image_url&&!section.file)continue;
+
+    let imageUrl=section.image_url||"";
+
+    if(section.file){
+      setStatus("Téléchargement de l’image du menu "+(i+1)+"...");
+      imageUrl=await uploadRestaurantMenuImage(section.file,slug);
+    }
+
+    if(!imageUrl){
+      throw new Error("Ajoutez une image pour la section : "+(title||"Sans titre"));
+    }
+
+    saved.push({
+      title:title||"Menu",
+      image_url:imageUrl
+    });
+  }
+
+  return saved;
 }
 
 /* =========================================================
@@ -1083,8 +1548,6 @@ function newCard(){
   el("card_type").value="business";
   el("wifi_security").value="WPA";
 
-  updateCardTypeFields();
-
   el("photo_file").value="";
   el("cv_pdf_file").value="";
   el("project_title").value="";
@@ -1096,7 +1559,11 @@ function newCard(){
   portfolioProjects=[];
   portfolioTouched=false;
 
+  restaurantMenuSections=[];
+
   renderPortfolioProjects();
+  renderRestaurantMenuSections();
+  updateCardTypeFields();
 
   el("is_published").checked=true;
   el("formTitle").textContent="Nouvelle carte";
@@ -1271,11 +1738,16 @@ async function uploadPhoto(file,slug){
 ========================================================= */
 
 async function saveClient(){
+  const saveButton=el("clientFormCard").querySelector('button[onclick="saveClient()"]');
+
   try{
+    if(saveButton)saveButton.disabled=true;
+
     setStatus("Vérification des données...");
 
     const id=el("client_id").value;
     const enteredSlug=el("slug").value.trim();
+    const cardType=el("card_type").value;
 
     if(!el("full_name").value.trim()||!enteredSlug){
       setStatus("Veuillez remplir le nom et le lien personnalisé.");
@@ -1285,7 +1757,7 @@ async function saveClient(){
     let existing=null;
 
     if(id){
-      const found=await db.from("clients").select("id,slug,photo_url").eq("id",id).single();
+      const found=await db.from("clients").select("*").eq("id",id).single();
 
       if(found.error)throw found.error;
 
@@ -1308,7 +1780,7 @@ async function saveClient(){
       record[f]=el(f).value||defaultColors[f];
     });
 
-    record.card_type=el("card_type").value;
+    record.card_type=cardType;
     record.is_published=el("is_published").checked;
 
     record.professional_summary=el("professional_summary").value.trim();
@@ -1340,6 +1812,15 @@ async function saveClient(){
       record.photo_url=el("photo_url").value.trim();
     }
 
+    /*
+      On sauvegarde les sections du menu uniquement pour une Restaurant Card.
+      Pour les Business Cards et CV, on ne modifie pas la valeur existante.
+    */
+    if(cardType==="restaurant"){
+      record.restaurant_menu_sections=
+        await prepareRestaurantMenuForSave(existing?.slug||enteredSlug);
+    }
+
     setStatus("Sauvegarde de la carte...");
 
     const result=id
@@ -1355,6 +1836,8 @@ async function saveClient(){
 
   }catch(error){
     setStatus("Erreur : "+(error.message||String(error)));
+  }finally{
+    if(saveButton)saveButton.disabled=false;
   }
 }
 
@@ -1520,7 +2003,17 @@ async function editClient(client){
 
   el("wifi_security").value=data.wifi_security||"WPA";
 
+  restaurantMenuSections=Array.isArray(data.restaurant_menu_sections)
+    ?data.restaurant_menu_sections.map(section=>({
+      localId:++restaurantMenuSectionCounter,
+      title:section.title||"",
+      image_url:section.image_url||"",
+      file:null
+    }))
+    :[];
+
   updateCardTypeFields();
+  renderRestaurantMenuSections();
 
   el("professional_summary").value=data.professional_summary||"";
   el("linkedin_url").value=data.linkedin_url||"";
@@ -1891,13 +2384,6 @@ async function deleteProduct(id){
 /* =========================================================
    WEBSITE MODEL IMAGES
    Supabase bucket: client-photos
-   Storage paths:
-   website-models/immobilier
-   website-models/restaurant
-   website-models/entreprise
-   website-models/ecommerce
-   website-models/portfolio
-   website-models/surmesure
 ========================================================= */
 
 const WEBSITE_MODEL_KEYS=[
@@ -2069,7 +2555,9 @@ async function saveModelImage(key){
    INITIALIZATION
 ========================================================= */
 
+initializeFormLayout();
 updateCardTypeFields();
+renderRestaurantMenuSections();
 
 db.auth.getSession()
 .then(({data,error})=>{
