@@ -6,7 +6,6 @@
 <title>Digital Card | CARTE DIGITAL</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -391,64 +390,94 @@ body{
 
 .wifi-panel{
   display:none;
-  margin-top:15px;
-  padding:17px;
-  background:#fff;
-  border-radius:13px;
-  color:#111;
+  margin-top:13px;
+  padding:18px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:#171717;
+  color:var(--text);
   text-align:center;
 }
 
-.wifi-panel h3{
-  font-size:16px;
-  margin-bottom:12px;
-}
-
-#wifiQR{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  min-height:180px;
-  margin:10px auto;
-}
-
-#wifiQR img,
-#wifiQR canvas{
-  max-width:100%;
-  height:auto;
-}
-
-.wifi-note{
-  font-size:11px;
-  line-height:1.6;
-  color:#555;
-  margin-top:10px;
-}
-
-.wifi-actions{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:8px;
-  margin-top:12px;
-}
-
-.wifi-action{
-  border:0;
-  border-radius:8px;
-  padding:11px 8px;
-  background:#171717;
-  color:#f1d477;
+.wifi-network-label,
+.wifi-password-label{
+  color:var(--title);
+  font-size:10px;
   font-weight:bold;
-  font-size:12px;
+  letter-spacing:2px;
+}
+
+.wifi-panel h3{
+  color:var(--text);
+  font-size:19px;
+  margin:8px 0 18px;
+  overflow-wrap:anywhere;
+}
+
+.wifi-password-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin:9px 0 15px;
+  padding:10px;
+  border:1px solid rgba(212,175,55,.45);
+  border-radius:10px;
+  background:#080808;
+}
+
+.wifi-password{
+  min-width:0;
+  flex:1;
+  color:#fff;
+  font-size:15px;
+  font-weight:bold;
+  overflow-wrap:anywhere;
+  text-align:left;
+  user-select:text;
+}
+
+.wifi-copy{
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:10px 13px;
+  background:var(--accent);
+  color:#111;
+  font-size:11px;
+  font-weight:bold;
   cursor:pointer;
 }
 
+.wifi-settings-button{
+  width:100%;
+  border:0;
+  border-radius:10px;
+  padding:14px 10px;
+  background:var(--accent);
+  color:#111;
+  font-size:13px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.wifi-settings-button:hover{
+  filter:brightness(1.12);
+}
+
 .wifi-help{
+  color:#ddd;
   font-size:12px;
-  line-height:1.6;
-  color:#444;
-  margin-top:12px;
+  line-height:1.7;
+  margin-top:13px;
   white-space:pre-line;
+}
+
+.wifi-copy-status{
+  min-height:17px;
+  color:var(--title);
+  font-size:11px;
+  margin-top:7px;
 }
 
 /* RESTAURANT MENU SECTIONS */
@@ -604,7 +633,7 @@ body{
 @media(max-width:360px){
   .buttons{grid-template-columns:1fr}
   .photo{height:240px}
-  .wifi-actions{grid-template-columns:1fr}
+  .wifi-password-row{flex-wrap:wrap}
 }
 </style>
 </head>
@@ -621,28 +650,44 @@ body{
 
   <div class="gold-line"></div>
 
+  <!-- WIFI -->
   <div class="wifi-area" id="wifiArea" style="display:none">
+
     <button class="wifi-button" id="wifiButton" type="button">
-      📶 Connect to Wi-Fi
+      📶 CONNECT TO WI-FI
     </button>
 
     <div class="wifi-panel" id="wifiPanel">
-      <h3 id="wifiPanelTitle">Connect to Wi-Fi</h3>
-      <div id="wifiQR"></div>
 
-      <div class="wifi-actions">
-        <button class="wifi-action" id="wifiUsePhone" type="button">
-          USE ON THIS PHONE
-        </button>
+      <div class="wifi-network-label">WI-FI NETWORK</div>
+      <h3 id="wifiNetworkName"></h3>
 
-        <button class="wifi-action" id="wifiDownload" type="button">
-          DOWNLOAD QR
-        </button>
+      <div id="wifiPasswordArea">
+
+        <div class="wifi-password-label">PASSWORD</div>
+
+        <div class="wifi-password-row">
+          <span class="wifi-password" id="wifiPasswordText"></span>
+
+          <button class="wifi-copy" id="wifiCopy" type="button">
+            COPY
+          </button>
+        </div>
+
       </div>
 
-      <div class="wifi-help" id="wifiHelp">
-        La connexion nécessite votre confirmation.
+      <div class="wifi-free" id="wifiFree" style="display:none">
+        🎉 FREE WI-FI – NO PASSWORD
       </div>
+
+      <button class="wifi-settings-button" id="wifiSettings" type="button">
+        ⚙️ OPEN WI-FI SETTINGS
+      </button>
+
+      <div class="wifi-help" id="wifiHelp"></div>
+
+      <div class="wifi-copy-status" id="wifiCopyStatus" aria-live="polite"></div>
+
     </div>
   </div>
 
@@ -1165,17 +1210,7 @@ function renderSocial(data){
   area.style.display=icons.children.length ? "block":"none";
 }
 
-/* RESTAURANT WIFI QR */
-
-function escapeWifiValue(value){
-
-  return String(value)
-    .replace(/\\/g,"\\\\")
-    .replace(/;/g,"\\;")
-    .replace(/,/g,"\\,")
-    .replace(/:/g,"\\:")
-    .replace(/"/g,'\\"');
-}
+/* RESTAURANT WIFI - NEW SYSTEM */
 
 function renderWifi(data){
 
@@ -1188,222 +1223,165 @@ function renderWifi(data){
   const area=document.getElementById("wifiArea");
   const button=document.getElementById("wifiButton");
   const panel=document.getElementById("wifiPanel");
-  const qrBox=document.getElementById("wifiQR");
-  const help=document.getElementById("wifiHelp");
-  const usePhoneButton=document.getElementById("wifiUsePhone");
-  const downloadButton=document.getElementById("wifiDownload");
 
-  const isOpen=security==="NOPASS";
+  const networkName=document.getElementById("wifiNetworkName");
+  const passwordText=document.getElementById("wifiPasswordText");
+
+  const passwordArea=document.getElementById("wifiPasswordArea");
+  const freeMessage=document.getElementById("wifiFree");
+
+  const copyButton=document.getElementById("wifiCopy");
+  const settingsButton=document.getElementById("wifiSettings");
+
+  const help=document.getElementById("wifiHelp");
+  const copyStatus=document.getElementById("wifiCopyStatus");
+
+  const isOpen=
+    security==="NOPASS" ||
+    security==="OPEN" ||
+    security==="NONE" ||
+    !password.trim();
 
   area.style.display="block";
 
-  document.getElementById("wifiPanelTitle").textContent=
-    "Wi-Fi : "+ssid;
+  networkName.textContent=ssid;
 
-  function createWifiQR(){
+  if(isOpen){
 
-    if(typeof QRCode==="undefined"){
+    passwordArea.style.display="none";
+    freeMessage.style.display="block";
 
-      help.textContent=
-        "Impossible de charger le générateur QR. Vérifiez votre connexion Internet.";
+  }else{
 
-      return false;
-    }
+    passwordArea.style.display="block";
+    freeMessage.style.display="none";
 
-    qrBox.innerHTML="";
+    passwordText.textContent=password;
 
-    const wifiString=isOpen
-      ? "WIFI:T:nopass;S:"+escapeWifiValue(ssid)+";;"
-      : "WIFI:T:"+security+";S:"+escapeWifiValue(ssid)+";P:"+escapeWifiValue(password)+";;";
-
-    new QRCode(qrBox,{
-      text:wifiString,
-      width:180,
-      height:180,
-      colorDark:"#000000",
-      colorLight:"#ffffff",
-      correctLevel:QRCode.CorrectLevel.M
-    });
-
-    return true;
   }
 
-  function qrImageData(){
-
-    const canvas=qrBox.querySelector("canvas");
-
-    if(canvas)return canvas.toDataURL("image/png");
-
-    const img=qrBox.querySelector("img");
-
-    return img?img.src:"";
-  }
-
-  downloadButton.onclick=()=>{
-
-    const dataUrl=qrImageData();
-
-    if(!dataUrl){
-
-      help.textContent="Le QR n’est pas encore prêt.";
-      return;
-    }
-
-    const a=document.createElement("a");
-
-    a.href=dataUrl;
-    a.download="wifi-"+(ssid.replace(/[^a-z0-9_-]/gi,"-")||"network")+".png";
-    a.click();
-  };
-
-  usePhoneButton.onclick=async()=>{
-
-    const dataUrl=qrImageData();
-
-    if(!dataUrl){
-
-      help.textContent="Le QR n’est pas encore prêt.";
-      return;
-    }
-
-    try{
-
-      const response=await fetch(dataUrl);
-      const blob=await response.blob();
-      const file=new File([blob],"wifi-qr.png",{type:"image/png"});
-
-      if(
-        navigator.share &&
-        navigator.canShare &&
-        navigator.canShare({files:[file]})
-      ){
-
-        await navigator.share({
-          files:[file],
-          title:"Wi-Fi QR Code"
-        });
-
-        help.textContent=
-          "Ouvrez l’image partagée avec Google Lens (Android) ou Photos (iPhone) pour lire le QR. La confirmation de connexion reste nécessaire.";
-
-        return;
-      }
-
-    }catch(e){
-
-      console.warn("Wi-Fi QR share unavailable",e);
-    }
-
-    const a=document.createElement("a");
-
-    a.href=dataUrl;
-    a.download="wifi-qr.png";
-    a.click();
-
-    help.textContent=
-      "Le QR a été téléchargé. Ouvrez l’image dans Google Photos / Lens (Android) ou Photos (iPhone), puis choisissez l’option de lecture du QR si elle est proposée.";
-  };
+  /* OPEN / CLOSE WIFI PANEL */
 
   button.onclick=()=>{
 
-    const visible=panel.style.display==="block";
+    const isVisible=panel.style.display==="block";
 
-    if(visible){
+    panel.style.display=isVisible?"none":"block";
 
-      panel.style.display="none";
-      return;
+  };
+
+  /* COPY PASSWORD */
+
+  copyButton.onclick=async()=>{
+
+    if(isOpen)return;
+
+    try{
+
+      if(navigator.clipboard && window.isSecureContext){
+
+        await navigator.clipboard.writeText(password);
+
+      }else{
+
+        const temporaryInput=document.createElement("textarea");
+
+        temporaryInput.value=password;
+        temporaryInput.style.position="fixed";
+        temporaryInput.style.opacity="0";
+
+        document.body.appendChild(temporaryInput);
+
+        temporaryInput.select();
+
+        const copied=document.execCommand("copy");
+
+        temporaryInput.remove();
+
+        if(!copied){
+          throw new Error("Copy failed");
+        }
+      }
+
+      copyStatus.textContent="✓ Mot de passe copié !";
+      copyButton.textContent="COPIED ✓";
+
+      setTimeout(()=>{
+
+        copyButton.textContent="COPY";
+        copyStatus.textContent="";
+
+      },2200);
+
+    }catch(error){
+
+      copyStatus.textContent=
+        "La copie automatique a échoué. Sélectionnez le mot de passe pour le copier.";
+
     }
 
-    panel.style.display="block";
+  };
 
-    if(!createWifiQR())return;
+  /* OPEN WIFI SETTINGS */
 
-    if(isOpen){
+  settingsButton.onclick=()=>{
+
+    const ua=navigator.userAgent || "";
+
+    const isAndroid=/Android/i.test(ua);
+    const isIOS=/iPhone|iPad|iPod/i.test(ua);
+
+    if(isAndroid){
 
       help.textContent=
-        "Réseau ouvert : le QR peut être lu depuis un autre appareil. Sur ce téléphone, utilisez le bouton ci-dessous pour tenter d’ouvrir les réglages Wi-Fi Android. Si rien ne s’ouvre, ouvrez Réglages > Wi-Fi et choisissez : "+ssid+". Le site ne peut pas forcer la connexion.";
+        "Ouverture des paramètres Wi-Fi... Choisissez le réseau : "+ssid;
 
-      usePhoneButton.textContent="OPEN WI-FI SETTINGS";
+      window.location.href=
+        "intent:#Intent;action=android.settings.WIFI_SETTINGS;end";
 
-      usePhoneButton.onclick=()=>{
+      setTimeout(()=>{
 
-        const ua=navigator.userAgent||"";
+        help.textContent=
+          "Si les paramètres ne se sont pas ouverts automatiquement : allez dans Paramètres > Wi-Fi et sélectionnez : "+ssid;
 
-        if(/Android/i.test(ua)){
+      },1800);
 
-          window.location.href=
-            "intent:#Intent;action=android.settings.WIFI_SETTINGS;end";
+    }else if(isIOS){
 
-          setTimeout(()=>{
-
-            help.textContent=
-              "Si les réglages ne se sont pas ouverts, allez manuellement dans Réglages > Wi-Fi et sélectionnez : "+ssid;
-
-          },1200);
-
-        }else{
-
-          help.textContent=
-            "Sur iPhone, ouvrez Réglages > Wi-Fi et choisissez : "+ssid+". Une page web ne peut pas ouvrir directement ce réglage.";
-        }
-      };
+      help.textContent=
+        "Pour vous connecter sur iPhone : ouvrez Réglages > Wi-Fi, puis sélectionnez : "+ssid+
+        (isOpen
+          ? ". Ce réseau est gratuit et ne demande aucun mot de passe."
+          : ". Copiez le mot de passe affiché sur cette carte et utilisez-le pour vous connecter."
+        );
 
     }else{
 
       help.textContent=
-        "Pour ce même téléphone : utilisez USE ON THIS PHONE pour partager/télécharger l’image, puis ouvrez-la avec Google Lens (Android) ou Photos (iPhone) si votre appareil reconnaît le QR. Sinon, faites scanner ce QR par un autre téléphone. La connexion demande toujours confirmation.";
+        "Ouvrez les paramètres Wi-Fi de votre appareil, puis sélectionnez : "+ssid+
+        (isOpen
+          ? ". Aucun mot de passe n'est nécessaire."
+          : ". Entrez le mot de passe affiché sur cette carte."
+        );
 
-      usePhoneButton.textContent="USE ON THIS PHONE";
-
-      usePhoneButton.onclick=async()=>{
-
-        const dataUrl=qrImageData();
-
-        if(!dataUrl){
-
-          help.textContent="Le QR n’est pas encore prêt.";
-          return;
-        }
-
-        try{
-
-          const response=await fetch(dataUrl);
-          const blob=await response.blob();
-          const file=new File([blob],"wifi-qr.png",{type:"image/png"});
-
-          if(
-            navigator.share &&
-            navigator.canShare &&
-            navigator.canShare({files:[file]})
-          ){
-
-            await navigator.share({
-              files:[file],
-              title:"Wi-Fi QR Code"
-            });
-
-            help.textContent=
-              "Ouvrez l’image partagée avec Google Lens (Android) ou Photos (iPhone) pour lire le QR. La connexion nécessite votre confirmation.";
-
-            return;
-          }
-
-        }catch(e){
-
-          console.warn("Wi-Fi QR share unavailable",e);
-        }
-
-        const a=document.createElement("a");
-
-        a.href=dataUrl;
-        a.download="wifi-qr.png";
-        a.click();
-
-        help.textContent=
-          "Le QR a été téléchargé. Ouvrez-le avec Google Lens ou Photos pour lire le code.";
-      };
     }
+
   };
+
+  /* INITIAL MESSAGE */
+
+  if(isOpen){
+
+    help.textContent=
+      "🎉 Wi-Fi gratuit ! Aucun mot de passe n'est nécessaire. Appuyez sur OPEN WI-FI SETTINGS, choisissez notre réseau et profitez de votre connexion.";
+
+  }else{
+
+    help.textContent=
+      "Bienvenue ! Le nom du réseau et son mot de passe sont affichés ici. Copiez le mot de passe puis ouvrez les paramètres Wi-Fi pour vous connecter.";
+
+  }
+
 }
 
 /* RESTAURANT MENU SECTIONS */
