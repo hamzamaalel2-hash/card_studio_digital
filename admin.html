@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -148,7 +150,6 @@ small{color:#bbb}
 }
 [hidden]{display:none!important}
 a{color:var(--gold2)}
-
 body{padding:0}
 .admin-shell{
   min-height:100vh;
@@ -248,7 +249,6 @@ body{padding:0}
   margin:12px 0 18px;
 }
 .toolbar input,.toolbar select{margin:0;max-width:320px}
-
 .form-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -266,9 +266,7 @@ body{padding:0}
 }
 .form-grid input,
 .form-grid textarea,
-.form-grid select{
-  margin-top:8px;
-}
+.form-grid select{margin-top:8px}
 .form-section-title{grid-column:1/-1}
 .form-field-hint{
   display:block;
@@ -280,7 +278,6 @@ body:not(.authenticated) .topbar{display:none}
 body.authenticated .admin-shell{
   grid-template-columns:255px minmax(0,1fr);
 }
-
 .menu-section-card{
   background:#202020;
   border:1px solid #51452c;
@@ -328,7 +325,6 @@ body.authenticated .admin-shell{
   flex-wrap:wrap;
 }
 .menu-section-actions button{margin:3px 0}
-
 .model-images-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -467,10 +463,8 @@ body.authenticated .admin-shell{
   <h2>Connexion Admin</h2>
   <label>Email</label>
   <input id="loginEmail" type="email" placeholder="Votre email">
-
   <label>Mot de passe</label>
   <input id="loginPassword" type="password" placeholder="Votre mot de passe">
-
   <button onclick="loginAdmin()">Se connecter</button>
   <div id="loginStatus"></div>
 </div>
@@ -482,22 +476,10 @@ body.authenticated .admin-shell{
   <p class="page-intro">Suivez rapidement l’activité de votre espace CARTE DIGITAL.</p>
 
   <div class="stats-grid">
-    <div class="stat-card">
-      <div class="stat-label">Total des cartes</div>
-      <div class="stat-value" id="statTotalCards">—</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Cartes publiées</div>
-      <div class="stat-value" id="statPublishedCards">—</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Cartes Restaurant</div>
-      <div class="stat-value" id="statRestaurantCards">—</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Produits enregistrés</div>
-      <div class="stat-value" id="statProducts">—</div>
-    </div>
+    <div class="stat-card"><div class="stat-label">Total des cartes</div><div class="stat-value" id="statTotalCards">—</div></div>
+    <div class="stat-card"><div class="stat-label">Cartes publiées</div><div class="stat-value" id="statPublishedCards">—</div></div>
+    <div class="stat-card"><div class="stat-label">Cartes Restaurant</div><div class="stat-value" id="statRestaurantCards">—</div></div>
+    <div class="stat-card"><div class="stat-label">Produits enregistrés</div><div class="stat-value" id="statProducts">—</div></div>
   </div>
 
   <div class="card">
@@ -522,7 +504,6 @@ body.authenticated .admin-shell{
   <input type="hidden" id="client_id">
 
   <div class="form-grid">
-
     <div class="field full">
       <label>Type de carte *</label>
       <select id="card_type" onchange="updateCardTypeFields()">
@@ -558,12 +539,12 @@ body.authenticated .admin-shell{
       <input id="photo_file" type="file" accept="image/*">
       <small>Image JPG, PNG ou WEBP — maximum 5 Mo.</small>
     </div>
-
   </div>
 
+  <!-- COORDONNEES ET RESEAUX SOCIAUX COMMUNS -->
   <div class="section form-grid" id="sharedFields">
     <h2>📞 Coordonnées communes</h2>
-    <p class="hint">Ces informations peuvent apparaître sur une Business Card ou un CV.</p>
+    <p class="hint">Ces informations sont disponibles pour les Business Cards et les Restaurant Cards.</p>
 
     <div class="field">
       <label>Téléphone</label>
@@ -579,14 +560,9 @@ body.authenticated .admin-shell{
       <label>Email</label>
       <input id="email" type="email" placeholder="email@example.com">
     </div>
-  </div>
 
-  <div class="section form-grid" id="businessFields">
-    <h2>📇 Informations Business Card</h2>
-
-    <div class="field">
-      <label>Nom du commerce</label>
-      <input id="business_name" placeholder="Nom de l'entreprise">
+    <div class="section full">
+      <h2>🌐 Réseaux sociaux</h2>
     </div>
 
     <div class="field">
@@ -604,14 +580,27 @@ body.authenticated .admin-shell{
       <input id="tiktok" placeholder="https://tiktok.com/@...">
     </div>
 
-    <div class="field">
-      <label>Google Maps</label>
-      <input id="maps_url" placeholder="Lien Google Maps">
+    <div class="section full">
+      <h2>📍 Localisation et Google Reviews</h2>
     </div>
 
+    <div class="field full">
+      <label>Localisation Google Maps</label>
+      <input id="maps_url" placeholder="Collez le lien Google Maps du commerce">
+    </div>
+
+    <div class="field full">
+      <label>Lien Google Reviews</label>
+      <input id="review_url" placeholder="Collez le lien pour laisser un avis Google">
+    </div>
+  </div>
+
+  <div class="section form-grid" id="businessFields">
+    <h2>📇 Informations Business Card</h2>
+
     <div class="field">
-      <label>Google Review</label>
-      <input id="review_url" placeholder="Lien Google Review">
+      <label>Nom du commerce</label>
+      <input id="business_name" placeholder="Nom de l'entreprise">
     </div>
 
     <div class="field full">
@@ -622,7 +611,7 @@ body.authenticated .admin-shell{
 
   <div class="section form-grid" id="restaurantFields" hidden>
     <h2>🍽️ Informations Restaurant Card</h2>
-    <p class="hint">Ces informations sont utilisées uniquement pour les cartes Restaurant.</p>
+    <p class="hint">Informations Wi-Fi et réclamations utilisées uniquement pour les cartes Restaurant.</p>
 
     <div class="field">
       <label>Nom du réseau Wi-Fi (SSID)</label>
@@ -658,14 +647,9 @@ body.authenticated .admin-shell{
 
       <div id="restaurantMenuSections"></div>
 
-      <button type="button" onclick="addRestaurantMenuSection()">
-        + Ajouter une section du menu
-      </button>
+      <button type="button" onclick="addRestaurantMenuSection()">+ Ajouter une section du menu</button>
 
-      <p class="hint">
-        Exemples : Menu Entrées, Menu Plats, Menu Desserts, Boissons...
-        Formats JPG, PNG et WEBP — maximum 5 Mo par image.
-      </p>
+      <p class="hint">Exemples : Menu Entrées, Menu Plats, Menu Desserts, Boissons... Formats JPG, PNG et WEBP — maximum 5 Mo par image.</p>
     </div>
   </div>
 
@@ -725,22 +709,18 @@ body.authenticated .admin-shell{
           <label>Titre du projet</label>
           <input id="project_title" placeholder="Ex : Site web immobilier">
         </div>
-
         <div class="field">
           <label>Lien du projet (optionnel)</label>
           <input id="project_url" placeholder="https://...">
         </div>
-
         <div class="field full">
           <label>Description</label>
           <textarea id="project_description" placeholder="Décrivez brièvement le projet..."></textarea>
         </div>
-
         <div class="field">
           <label>Image du projet (URL optionnelle)</label>
           <input id="project_image_url" placeholder="https://...">
         </div>
-
         <div class="field">
           <label>Ou téléverser une image</label>
           <input id="project_image_file" type="file" accept="image/*">
@@ -795,7 +775,6 @@ body.authenticated .admin-shell{
   <h2>Mes cartes</h2>
   <div class="toolbar">
     <input id="clientSearch" type="search" placeholder="Rechercher un client..." oninput="renderClients()">
-
     <select id="clientTypeFilter" onchange="renderClients()">
       <option value="all">Tous les types</option>
       <option value="business">Business Cards</option>
@@ -803,14 +782,12 @@ body.authenticated .admin-shell{
       <option value="restaurant">Restaurant Cards</option>
       <option value="both">Business + CV (anciennes)</option>
     </select>
-
     <select id="clientStatusFilter" onchange="renderClients()">
       <option value="all">Tous les statuts</option>
       <option value="published">Publiées</option>
       <option value="draft">Non publiées</option>
     </select>
   </div>
-
   <div id="clientsList">Chargement...</div>
 </div>
 </section>
@@ -819,7 +796,6 @@ body.authenticated .admin-shell{
 <div class="card" id="productsManager">
   <h2>🛍️ Gestion des produits du site</h2>
   <p class="hint">Modifiez les produits affichés sur la page d’accueil. Ces données sont séparées des fiches clients.</p>
-
   <input type="hidden" id="product_original_id">
 
   <div class="section">
@@ -828,32 +804,26 @@ body.authenticated .admin-shell{
         <label>Identifiant unique *</label>
         <input id="product_id" placeholder="ex: business-card">
       </div>
-
       <div class="field">
         <label>Nom du produit *</label>
         <input id="product_name" placeholder="Nom affiché">
       </div>
-
       <div class="field full">
         <label>Description</label>
         <textarea id="product_description" placeholder="Description du produit"></textarea>
       </div>
-
       <div class="field">
         <label>Prix affiché</label>
         <input id="product_price" placeholder="69 DT / À partir de 800 DT / Sur devis">
       </div>
-
       <div class="field">
         <label>Promotion / Mention commerciale</label>
         <input id="product_promo" placeholder="Prix de lancement / Livraison gratuite">
       </div>
-
       <div class="field">
         <label>Image (URL publique, optionnel)</label>
         <input id="product_image" type="url" placeholder="https://...">
       </div>
-
       <div class="field">
         <label>Ou téléverser une image depuis votre ordinateur</label>
         <input id="product_image_file" type="file" accept="image/*">
@@ -862,7 +832,6 @@ body.authenticated .admin-shell{
     </div>
 
     <div class="color-heading"><h2>🎨 Couleurs de ce produit</h2></div>
-
     <div class="color-grid">
       <div class="color-item"><label>Arrière-plan</label><input type="color" id="product_background" value="#080808"></div>
       <div class="color-item"><label>Fond de la carte</label><input type="color" id="product_card" value="#101010"></div>
@@ -886,7 +855,6 @@ body.authenticated .admin-shell{
           </label>
         </div>
       </div>
-
       <button type="button" onclick="saveProduct()">Enregistrer le produit</button>
       <button type="button" class="secondary" onclick="resetProductForm()">Nouveau / Réinitialiser</button>
       <div id="productStatus" role="status"></div>
@@ -920,13 +888,10 @@ body.authenticated .admin-shell{
     </div>
 
     <div id="modelImagesGrid" class="model-images-grid">
-
       <div class="model-image-card" data-model="immobilier">
         <h3>01 — Immobilier</h3>
         <p>Modèle de site web pour agences immobilières et promoteurs.</p>
-        <div class="model-image-preview" id="preview-immobilier">
-          <div class="model-image-placeholder">Aucune image enregistrée</div>
-        </div>
+        <div class="model-image-preview" id="preview-immobilier"><div class="model-image-placeholder">Aucune image enregistrée</div></div>
         <label>Choisir une image</label>
         <input type="file" id="file-immobilier" accept="image/jpeg,image/png,image/webp">
         <button onclick="saveModelImage('immobilier')">Enregistrer cette image</button>
@@ -937,9 +902,7 @@ body.authenticated .admin-shell{
       <div class="model-image-card" data-model="restaurant">
         <h3>02 — Restaurant</h3>
         <p>Modèle de site web pour restaurants, cafés et salons de thé.</p>
-        <div class="model-image-preview" id="preview-restaurant">
-          <div class="model-image-placeholder">Aucune image enregistrée</div>
-        </div>
+        <div class="model-image-preview" id="preview-restaurant"><div class="model-image-placeholder">Aucune image enregistrée</div></div>
         <label>Choisir une image</label>
         <input type="file" id="file-restaurant" accept="image/jpeg,image/png,image/webp">
         <button onclick="saveModelImage('restaurant')">Enregistrer cette image</button>
@@ -950,9 +913,7 @@ body.authenticated .admin-shell{
       <div class="model-image-card" data-model="entreprise">
         <h3>03 — Entreprise</h3>
         <p>Modèle de site web professionnel pour entreprises et sociétés.</p>
-        <div class="model-image-preview" id="preview-entreprise">
-          <div class="model-image-placeholder">Aucune image enregistrée</div>
-        </div>
+        <div class="model-image-preview" id="preview-entreprise"><div class="model-image-placeholder">Aucune image enregistrée</div></div>
         <label>Choisir une image</label>
         <input type="file" id="file-entreprise" accept="image/jpeg,image/png,image/webp">
         <button onclick="saveModelImage('entreprise')">Enregistrer cette image</button>
@@ -963,9 +924,7 @@ body.authenticated .admin-shell{
       <div class="model-image-card" data-model="ecommerce">
         <h3>04 — E-commerce</h3>
         <p>Modèle de boutique en ligne et présentation de produits.</p>
-        <div class="model-image-preview" id="preview-ecommerce">
-          <div class="model-image-placeholder">Aucune image enregistrée</div>
-        </div>
+        <div class="model-image-preview" id="preview-ecommerce"><div class="model-image-placeholder">Aucune image enregistrée</div></div>
         <label>Choisir une image</label>
         <input type="file" id="file-ecommerce" accept="image/jpeg,image/png,image/webp">
         <button onclick="saveModelImage('ecommerce')">Enregistrer cette image</button>
@@ -976,9 +935,7 @@ body.authenticated .admin-shell{
       <div class="model-image-card" data-model="portfolio">
         <h3>05 — Portfolio</h3>
         <p>Modèle de portfolio personnel et présentation de réalisations.</p>
-        <div class="model-image-preview" id="preview-portfolio">
-          <div class="model-image-placeholder">Aucune image enregistrée</div>
-        </div>
+        <div class="model-image-preview" id="preview-portfolio"><div class="model-image-placeholder">Aucune image enregistrée</div></div>
         <label>Choisir une image</label>
         <input type="file" id="file-portfolio" accept="image/jpeg,image/png,image/webp">
         <button onclick="saveModelImage('portfolio')">Enregistrer cette image</button>
@@ -989,18 +946,14 @@ body.authenticated .admin-shell{
       <div class="model-image-card" data-model="surmesure">
         <h3>06 — Sur mesure</h3>
         <p>Modèle personnalisé pour les projets web spécifiques.</p>
-        <div class="model-image-preview" id="preview-surmesure">
-          <div class="model-image-placeholder">Aucune image enregistrée</div>
-        </div>
+        <div class="model-image-preview" id="preview-surmesure"><div class="model-image-placeholder">Aucune image enregistrée</div></div>
         <label>Choisir une image</label>
         <input type="file" id="file-surmesure" accept="image/jpeg,image/png,image/webp">
         <button onclick="saveModelImage('surmesure')">Enregistrer cette image</button>
         <div class="model-image-url" id="url-surmesure"></div>
         <div id="status-surmesure" class="hint"></div>
       </div>
-
     </div>
-
     <div id="modelImagesStatus"></div>
   </div>
 </section>
@@ -1009,17 +962,14 @@ body.authenticated .admin-shell{
   <div class="card">
     <h2>Paramètres</h2>
     <p class="page-intro">Informations générales de l’administration.</p>
-
     <div class="client">
       <strong>Authentification</strong>
       <p><small>Connexion Supabase avec vérification de l’identifiant administrateur autorisé.</small></p>
     </div>
-
     <div class="client">
       <strong>Base de données</strong>
       <p><small>Les cartes sont enregistrées dans <code>clients</code> et les produits dans <code>site_products</code>.</small></p>
     </div>
-
     <div class="client">
       <strong>Stockage</strong>
       <p><small>Photos, CV PDF, images des projets, images des menus et images des modèles de sites web utilisent les buckets Supabase configurés.</small></p>
@@ -1086,7 +1036,6 @@ let portfolioProjects=[];
 let portfolioTouched=false;
 let allClients=[];
 let allProducts=[];
-
 let restaurantMenuSections=[];
 let restaurantMenuSectionCounter=0;
 
@@ -1176,11 +1125,16 @@ function showSection(name,button){
 
 /* =========================================================
    CARD TYPE
-   لا تتم إضافة أقسام Menu تلقائياً.
 ========================================================= */
 
 function updateCardTypeFields(){
   const type=el("card_type").value;
+
+  /*
+    Les coordonnées, réseaux sociaux, localisation et Google Reviews
+    restent accessibles pour Business et Restaurant.
+  */
+  el("sharedFields").hidden=!(type==="business"||type==="restaurant"||type==="both");
 
   el("businessFields").hidden=!(type==="business"||type==="both");
   el("cvFields").hidden=!(type==="cv"||type==="both");
@@ -1193,7 +1147,6 @@ function updateCardTypeFields(){
    RESTAURANT MENU SECTIONS
 ========================================================= */
 
-/* لا توجد أقسام افتراضية. القائمة تبدأ فارغة. */
 function setDefaultRestaurantMenuSections(){
   restaurantMenuSections=[];
   renderRestaurantMenuSections();
@@ -1274,7 +1227,6 @@ function renderRestaurantMenuSections(){
       section.file=file;
 
       const reader=new FileReader();
-
       reader.onload=()=>{
         preview.innerHTML="";
         const img=document.createElement("img");
@@ -1282,7 +1234,6 @@ function renderRestaurantMenuSections(){
         img.alt=section.title||"Image du menu";
         preview.appendChild(img);
       };
-
       reader.readAsDataURL(file);
     });
 
@@ -1293,7 +1244,6 @@ function renderRestaurantMenuSections(){
 
     if(section.file){
       const reader=new FileReader();
-
       reader.onload=()=>{
         preview.innerHTML="";
         const img=document.createElement("img");
@@ -1301,7 +1251,6 @@ function renderRestaurantMenuSections(){
         img.alt=section.title||"Image du menu";
         preview.appendChild(img);
       };
-
       reader.readAsDataURL(section.file);
 
     }else if(section.image_url){
@@ -1317,7 +1266,6 @@ function renderRestaurantMenuSections(){
       };
 
       preview.appendChild(img);
-
     }else{
       const span=document.createElement("span");
       span.textContent="Aucune image sélectionnée — vous pouvez garder cette section sans image.";
@@ -1338,13 +1286,11 @@ function renderRestaurantMenuSections(){
       restaurantMenuSections=restaurantMenuSections.filter(
         item=>item.localId!==section.localId
       );
-
       renderRestaurantMenuSections();
     };
 
     actions.appendChild(remove);
     card.appendChild(actions);
-
     box.appendChild(card);
   });
 }
@@ -1360,22 +1306,13 @@ async function uploadRestaurantMenuImage(file,slug){
     throw new Error("Chaque image du menu doit faire maximum 5 Mo.");
   }
 
-  const ext=(file.name.split(".").pop()||"jpg")
-    .toLowerCase()
-    .replace(/[^a-z0-9]/g,"");
+  const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
+  const safeSlug=(slug||"restaurant").toLowerCase().replace(/[^a-z0-9-]/g,"-");
 
-  const safeSlug=(slug||"restaurant")
-    .toLowerCase()
-    .replace(/[^a-z0-9-]/g,"-");
-
-  const path=
-    "restaurant-menus/"+safeSlug+"/"+
-    Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
+  const path="restaurant-menus/"+safeSlug+"/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
 
   const {error}=await db.storage.from("client-photos").upload(
-    path,
-    file,
-    {
+    path,file,{
       contentType:file.type,
       cacheControl:"3600",
       upsert:false
@@ -1387,22 +1324,12 @@ async function uploadRestaurantMenuImage(file,slug){
   return db.storage.from("client-photos").getPublicUrl(path).data.publicUrl;
 }
 
-/*
-  MENU FACULTATIF :
-  - [] si aucune section.
-  - titre seul accepté.
-  - image seule acceptée.
-  - titre + image acceptés.
-  - aucune image n'est obligatoire.
-*/
 async function prepareRestaurantMenuForSave(slug){
   const saved=[];
 
   for(let i=0;i<restaurantMenuSections.length;i++){
     const section=restaurantMenuSections[i];
-
     const title=(section.title||"").trim();
-
     let imageUrl=section.image_url||"";
 
     if(section.file){
@@ -1410,10 +1337,7 @@ async function prepareRestaurantMenuForSave(slug){
       imageUrl=await uploadRestaurantMenuImage(section.file,slug);
     }
 
-    /* Section complètement vide : on l'ignore. */
-    if(!title&&!imageUrl){
-      continue;
-    }
+    if(!title&&!imageUrl)continue;
 
     saved.push({
       title:title||"Menu",
@@ -1444,11 +1368,9 @@ function arrayToLines(value){
 
   return value.map(item=>{
     if(typeof item==="string")return item;
-
     if(item&&typeof item==="object"){
       return Object.entries(item).map(([k,v])=>k+": "+v).join(" | ");
     }
-
     return String(item);
   }).join("\n");
 }
@@ -1459,9 +1381,7 @@ function arrayToLines(value){
 
 async function loginAdmin(){
   const button=el("login").querySelector("button");
-
   el("loginStatus").textContent="Connexion à Supabase...";
-
   if(button)button.disabled=true;
 
   try{
@@ -1497,7 +1417,6 @@ async function loginAdmin(){
 
 async function logoutAdmin(){
   await db.auth.signOut();
-
   document.body.classList.remove("authenticated");
   el("app").style.display="none";
   el("login").style.display="block";
@@ -1508,18 +1427,13 @@ async function showApp(){
 
   if(error||!data?.user||data.user.id!==ADMIN_UID){
     await db.auth.signOut();
-
     el("app").style.display="none";
     el("login").style.display="block";
-
-    el("loginStatus").textContent=
-      "Accès refusé : ce compte n’est pas autorisé à gérer CARTE DIGITAL.";
-
+    el("loginStatus").textContent="Accès refusé : ce compte n’est pas autorisé à gérer CARTE DIGITAL.";
     return;
   }
 
   document.body.classList.add("authenticated");
-
   el("login").style.display="none";
   el("app").style.display="block";
 
@@ -1534,7 +1448,6 @@ async function showApp(){
 function newCard(){
   const typeSelect=el("card_type");
   const legacyOption=typeSelect.querySelector('option[value="both"]');
-
   if(legacyOption)legacyOption.remove();
 
   el("client_id").value="";
@@ -1556,8 +1469,6 @@ function newCard(){
 
   portfolioProjects=[];
   portfolioTouched=false;
-
-  /* Menu vide pour toute nouvelle carte. */
   restaurantMenuSections=[];
 
   renderPortfolioProjects();
@@ -1569,7 +1480,6 @@ function newCard(){
 
   resetColors();
   setStatus("");
-
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -1579,7 +1489,6 @@ function newCard(){
 
 function renderPortfolioProjects(){
   const box=el("portfolioProjectsList");
-
   box.innerHTML="";
 
   if(!portfolioProjects.length){
@@ -1589,9 +1498,7 @@ function renderPortfolioProjects(){
 
   portfolioProjects.forEach((project,index)=>{
     const item=document.createElement("div");
-
-    item.style.cssText=
-      "border:1px solid #51452c;border-radius:9px;padding:10px;margin:9px 0;background:#242424";
+    item.style.cssText="border:1px solid #51452c;border-radius:9px;padding:10px;margin:9px 0;background:#242424";
 
     const title=document.createElement("strong");
     title.textContent=project.title||"Projet sans titre";
@@ -1637,21 +1544,14 @@ async function addPortfolioProject(){
     const file=el("project_image_file").files[0];
 
     if(file){
-      if(!file.type.startsWith("image/")){
-        throw new Error("Veuillez choisir une image valide.");
-      }
-
-      if(file.size>5*1024*1024){
-        throw new Error("L'image du projet ne doit pas dépasser 5 Mo.");
-      }
+      if(!file.type.startsWith("image/"))throw new Error("Veuillez choisir une image valide.");
+      if(file.size>5*1024*1024)throw new Error("L'image du projet ne doit pas dépasser 5 Mo.");
 
       const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
       const path="portfolio/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
 
       const {error}=await db.storage.from("portfolio-projects").upload(
-        path,
-        file,
-        {contentType:file.type,cacheControl:"3600",upsert:false}
+        path,file,{contentType:file.type,cacheControl:"3600",upsert:false}
       );
 
       if(error)throw error;
@@ -1669,7 +1569,6 @@ async function addPortfolioProject(){
     el("project_image_file").value="";
 
     renderPortfolioProjects();
-
     setStatus("Projet ajouté. N'oubliez pas d'enregistrer la carte.");
 
   }catch(error){
@@ -1685,50 +1584,35 @@ async function uploadCvPdf(file,slug){
   if(!file)return null;
 
   const isPdf=file.type==="application/pdf"||file.name.toLowerCase().endsWith(".pdf");
-
   if(!isPdf)throw new Error("Veuillez choisir un fichier PDF.");
-
-  if(file.size>10*1024*1024){
-    throw new Error("Le CV PDF ne doit pas dépasser 10 Mo.");
-  }
+  if(file.size>10*1024*1024)throw new Error("Le CV PDF ne doit pas dépasser 10 Mo.");
 
   const safeSlug=(slug||"client").toLowerCase().replace(/[^a-z0-9-]/g,"-");
   const path=safeSlug+"/cv-"+Date.now()+"-"+Math.random().toString(36).slice(2)+".pdf";
 
   const {error}=await db.storage.from("client-cvs").upload(
-    path,
-    file,
-    {contentType:"application/pdf",cacheControl:"3600",upsert:false}
+    path,file,{contentType:"application/pdf",cacheControl:"3600",upsert:false}
   );
 
   if(error)throw error;
-
   return db.storage.from("client-cvs").getPublicUrl(path).data.publicUrl;
 }
 
 async function uploadPhoto(file,slug){
   if(!file)return null;
 
-  if(!file.type.startsWith("image/")){
-    throw new Error("Veuillez choisir une image.");
-  }
-
-  if(file.size>5*1024*1024){
-    throw new Error("La photo ne doit pas dépasser 5 Mo.");
-  }
+  if(!file.type.startsWith("image/"))throw new Error("Veuillez choisir une image.");
+  if(file.size>5*1024*1024)throw new Error("La photo ne doit pas dépasser 5 Mo.");
 
   const extension=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
   const safeSlug=(slug||"client").toLowerCase().replace(/[^a-z0-9-]/g,"-");
   const path=safeSlug+"/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+extension;
 
   const {error}=await db.storage.from("client-photos").upload(
-    path,
-    file,
-    {contentType:file.type,cacheControl:"3600",upsert:false}
+    path,file,{contentType:file.type,cacheControl:"3600",upsert:false}
   );
 
   if(error)throw error;
-
   return db.storage.from("client-photos").getPublicUrl(path).data.publicUrl;
 }
 
@@ -1757,7 +1641,6 @@ async function saveClient(){
 
     if(id){
       const found=await db.from("clients").select("*").eq("id",id).single();
-
       if(found.error)throw found.error;
 
       existing=found.data;
@@ -1811,13 +1694,6 @@ async function saveClient(){
       record.photo_url=el("photo_url").value.trim();
     }
 
-    /*
-      Menu Restaurant :
-      - sauvegarde [] si aucun menu.
-      - accepte les sections sans image.
-      - conserve les images existantes.
-      - ne modifie pas les données menu des Business/CV.
-    */
     if(cardType==="restaurant"){
       record.restaurant_menu_sections=
         await prepareRestaurantMenuForSave(existing?.slug||enteredSlug);
@@ -1826,13 +1702,12 @@ async function saveClient(){
     setStatus("Sauvegarde de la carte...");
 
     const result=id
-      ? await db.from("clients").update(record).eq("id",id)
-      : await db.from("clients").insert([{...record,slug:enteredSlug}]);
+      ?await db.from("clients").update(record).eq("id",id)
+      :await db.from("clients").insert([{...record,slug:enteredSlug}]);
 
     if(result.error)throw result.error;
 
     setStatus("Carte enregistrée avec succès !");
-
     newCard();
     await loadClients();
 
@@ -1858,14 +1733,12 @@ async function loadClients(){
   }
 
   allClients=data||[];
-
   updateDashboard();
   renderClients();
 }
 
 function renderClients(){
   const box=el("clientsList");
-
   if(!box)return;
 
   const q=(el("clientSearch")?.value||"").trim().toLowerCase();
@@ -1874,7 +1747,6 @@ function renderClients(){
 
   const data=allClients.filter(client=>{
     const type=client.card_type||"business";
-
     const matchesType=typeFilter==="all"||type===typeFilter;
 
     const matchesStatus=
@@ -1882,10 +1754,7 @@ function renderClients(){
       (statusFilter==="published"?!!client.is_published:!client.is_published);
 
     const haystack=[
-      client.full_name,
-      client.business_name,
-      client.slug,
-      client.phone
+      client.full_name,client.business_name,client.slug,client.phone
     ].join(" ").toLowerCase();
 
     return matchesType&&matchesStatus&&haystack.includes(q);
@@ -1913,7 +1782,6 @@ function renderClients(){
 
     const details=document.createElement("div");
     const small=document.createElement("small");
-
     const type=client.card_type||"business";
 
     const typeNames={
@@ -1923,22 +1791,16 @@ function renderClients(){
       both:"BUSINESS + CV"
     };
 
-    small.textContent=
-      " — "+(client.business_name||"")+
-      " | "+(typeNames[type]||type.toUpperCase())+
-      " | "+(client.is_published?"Publié":"Non publié");
-
+    small.textContent=" — "+(client.business_name||"")+" | "+(typeNames[type]||type.toUpperCase())+" | "+(client.is_published?"Publié":"Non publié");
     details.appendChild(small);
 
     const link=document.createElement("p");
     const anchor=document.createElement("a");
-
     anchor.href=url;
     anchor.target="_blank";
     anchor.rel="noopener";
     anchor.textContent="Ouvrir la fiche";
     anchor.style.color="#d5ad55";
-
     link.appendChild(anchor);
 
     const edit=document.createElement("button");
@@ -1955,7 +1817,6 @@ function renderClients(){
     const copy=document.createElement("button");
     copy.className="secondary";
     copy.textContent="Copier lien NFC";
-
     copy.onclick=()=>{
       navigator.clipboard.writeText(url)
         .then(()=>alert("Lien copié !"))
@@ -2002,7 +1863,6 @@ async function editClient(client){
   }
 
   typeSelect.value=data.card_type||"business";
-
   el("wifi_security").value=data.wifi_security||"WPA";
 
   restaurantMenuSections=Array.isArray(data.restaurant_menu_sections)
@@ -2023,11 +1883,10 @@ async function editClient(client){
   el("cv_pdf_url").value=data.cv_pdf_url||"";
 
   portfolioProjects=Array.isArray(data.portfolio_projects)
-    ? data.portfolio_projects.map(p=>({...p}))
-    : [];
+    ?data.portfolio_projects.map(p=>({...p}))
+    :[];
 
   portfolioTouched=false;
-
   renderPortfolioProjects();
 
   el("project_title").value="";
@@ -2042,22 +1901,16 @@ async function editClient(client){
 
   colorFields.forEach(f=>{
     const v=data[f];
-
-    el(f).value=
-      (typeof v==="string"&&/^#[0-9a-fA-F]{6}$/.test(v))
-      ?v
-      :defaultColors[f];
+    el(f).value=(typeof v==="string"&&/^#[0-9a-fA-F]{6}$/.test(v))
+      ?v:defaultColors[f];
   });
 
   el("photo_file").value="";
   el("cv_pdf_file").value="";
-
   el("is_published").checked=!!data.is_published;
 
   el("formTitle").textContent="Modifier la carte";
-
   setStatus("Vous modifiez : "+data.full_name);
-
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -2076,7 +1929,6 @@ async function deleteClient(id){
   }
 
   alert("Carte supprimée.");
-
   await loadClients();
 }
 
@@ -2086,7 +1938,6 @@ async function deleteClient(id){
 
 function showQR(url){
   currentQR=url;
-
   el("qrcode").innerHTML="";
   el("qrLink").textContent=url;
 
@@ -2104,11 +1955,7 @@ function downloadQR(){
   const img=el("qrcode").querySelector("img");
   const canvas=el("qrcode").querySelector("canvas");
 
-  const dataUrl=img&&img.src
-    ?img.src
-    :canvas
-      ?canvas.toDataURL("image/png")
-      :"";
+  const dataUrl=img&&img.src?img.src:canvas?canvas.toDataURL("image/png"):"";
 
   if(!dataUrl){
     alert("QR Code non disponible.");
@@ -2146,16 +1993,9 @@ function productStatus(message){
 
 function resetProductForm(){
   [
-    "product_original_id",
-    "product_id",
-    "product_name",
-    "product_description",
-    "product_price",
-    "product_promo",
-    "product_image"
-  ].forEach(id=>{
-    el(id).value="";
-  });
+    "product_original_id","product_id","product_name","product_description",
+    "product_price","product_promo","product_image"
+  ].forEach(id=>el(id).value="");
 
   el("product_id").disabled=false;
   el("product_image_file").value="";
@@ -2182,7 +2022,6 @@ function resetProductForm(){
 
 async function loadProducts(){
   const box=el("productsList");
-
   box.textContent="Chargement des produits...";
 
   const {data,error}=await db.from("site_products").select("*").order("display_order",{ascending:true});
@@ -2193,7 +2032,6 @@ async function loadProducts(){
   }
 
   allProducts=data||[];
-
   updateDashboard();
 
   if(!data?.length){
@@ -2211,7 +2049,6 @@ async function loadProducts(){
     title.textContent=product.name||product.id;
 
     const info=document.createElement("p");
-
     info.textContent=[
       product.price_label,
       product.promo_label,
@@ -2250,7 +2087,6 @@ function editProduct(p){
   el("product_image").value=p.image_url||"";
   el("product_order").value=p.display_order??0;
   el("product_visible").checked=!!p.is_visible;
-
   el("product_image_file").value="";
 
   const vals={
@@ -2265,13 +2101,10 @@ function editProduct(p){
   };
 
   Object.entries(vals).forEach(([id,value])=>{
-    if(/^#[0-9a-fA-F]{6}$/.test(value||"")){
-      el(id).value=value;
-    }
+    if(/^#[0-9a-fA-F]{6}$/.test(value||""))el(id).value=value;
   });
 
   productStatus("Modification : "+p.name);
-
   el("productsManager").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
@@ -2292,17 +2125,11 @@ async function saveProduct(){
     }
 
     let imageUrl=el("product_image").value.trim();
-
     const imageFile=el("product_image_file").files[0];
 
     if(imageFile){
-      if(!imageFile.type.startsWith("image/")){
-        throw new Error("Veuillez choisir une image valide.");
-      }
-
-      if(imageFile.size>5*1024*1024){
-        throw new Error("L’image ne doit pas dépasser 5 Mo.");
-      }
+      if(!imageFile.type.startsWith("image/"))throw new Error("Veuillez choisir une image valide.");
+      if(imageFile.size>5*1024*1024)throw new Error("L’image ne doit pas dépasser 5 Mo.");
 
       const ext=(imageFile.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
       const path="products/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
@@ -2310,13 +2137,10 @@ async function saveProduct(){
       productStatus("Téléversement de l’image...");
 
       const upload=await db.storage.from("client-photos").upload(
-        path,
-        imageFile,
-        {contentType:imageFile.type,cacheControl:"3600",upsert:false}
+        path,imageFile,{contentType:imageFile.type,cacheControl:"3600",upsert:false}
       );
 
       if(upload.error)throw upload.error;
-
       imageUrl=db.storage.from("client-photos").getPublicUrl(path).data.publicUrl;
     }
 
@@ -2345,7 +2169,6 @@ async function saveProduct(){
     if(result.error)throw result.error;
 
     productStatus("Produit enregistré avec succès.");
-
     resetProductForm();
     await loadProducts();
 
@@ -2388,17 +2211,11 @@ async function deleteProduct(id){
 ========================================================= */
 
 const WEBSITE_MODEL_KEYS=[
-  "immobilier",
-  "restaurant",
-  "entreprise",
-  "ecommerce",
-  "portfolio",
-  "surmesure"
+  "immobilier","restaurant","entreprise","ecommerce","portfolio","surmesure"
 ];
 
 const MODEL_IMAGE_BUCKET="client-photos";
 const MODEL_IMAGE_FOLDER="website-models";
-
 let modelImageUrls={};
 
 function getModelImagePath(key){
@@ -2407,25 +2224,19 @@ function getModelImagePath(key){
 
 function getModelImagePublicUrl(key){
   const path=getModelImagePath(key);
-
-  const result=db.storage
-    .from(MODEL_IMAGE_BUCKET)
-    .getPublicUrl(path);
-
+  const result=db.storage.from(MODEL_IMAGE_BUCKET).getPublicUrl(path);
   return result.data.publicUrl;
 }
 
 function renderModelImage(key,url){
   const preview=el("preview-"+key);
   const urlBox=el("url-"+key);
-
   if(!preview)return;
 
   preview.innerHTML="";
 
   if(url){
     const img=document.createElement("img");
-
     img.src=url+(url.includes("?")?"&":"?")+"v="+Date.now();
     img.alt="Modèle "+key;
     img.loading="lazy";
@@ -2439,36 +2250,27 @@ function renderModelImage(key,url){
     };
 
     preview.appendChild(img);
-
-    if(urlBox){
-      urlBox.textContent="URL : "+url;
-    }
+    if(urlBox)urlBox.textContent="URL : "+url;
 
   }else{
     const placeholder=document.createElement("div");
     placeholder.className="model-image-placeholder";
     placeholder.textContent="Aucune image enregistrée";
     preview.appendChild(placeholder);
-
-    if(urlBox){
-      urlBox.textContent="Aucune URL enregistrée pour le moment.";
-    }
+    if(urlBox)urlBox.textContent="Aucune URL enregistrée pour le moment.";
   }
 }
 
 async function loadModelImages(){
   WEBSITE_MODEL_KEYS.forEach(key=>{
     const status=el("status-"+key);
-
     if(status)status.textContent="Chargement...";
   });
 
   try{
     for(const key of WEBSITE_MODEL_KEYS){
       const url=getModelImagePublicUrl(key);
-
       modelImageUrls[key]=url;
-
       renderModelImage(key,url);
 
       const status=el("status-"+key);
@@ -2479,8 +2281,7 @@ async function loadModelImages(){
       "Les URL des six modèles ont été préparées. Si une image n'existe pas encore, téléversez-la depuis son bloc.";
 
   }catch(error){
-    el("modelImagesStatus").textContent=
-      "Erreur lors du chargement des images : "+(error.message||String(error));
+    el("modelImagesStatus").textContent="Erreur lors du chargement des images : "+(error.message||String(error));
   }
 }
 
@@ -2488,9 +2289,7 @@ async function saveModelImage(key){
   const status=el("status-"+key);
   const fileInput=el("file-"+key);
 
-  if(!WEBSITE_MODEL_KEYS.includes(key)){
-    return;
-  }
+  if(!WEBSITE_MODEL_KEYS.includes(key))return;
 
   const file=fileInput.files[0];
 
@@ -2511,42 +2310,33 @@ async function saveModelImage(key){
 
   status.textContent="Téléversement en cours...";
 
-  const button=el("preview-"+key)
-    .parentElement.querySelector("button");
-
+  const button=el("preview-"+key).parentElement.querySelector("button");
   if(button)button.disabled=true;
 
   try{
     const path=getModelImagePath(key);
 
-    const {error}=await db.storage
-      .from(MODEL_IMAGE_BUCKET)
-      .upload(path,file,{
+    const {error}=await db.storage.from(MODEL_IMAGE_BUCKET).upload(
+      path,file,{
         contentType:file.type,
         cacheControl:"3600",
         upsert:true
-      });
+      }
+    );
 
     if(error)throw error;
 
     const publicUrl=getModelImagePublicUrl(key);
-
     modelImageUrls[key]=publicUrl;
-
     renderModelImage(key,publicUrl);
 
     fileInput.value="";
-
     status.textContent="Image enregistrée avec succès.";
-
-    el("modelImagesStatus").textContent=
-      "L’image "+key+" a été enregistrée dans Supabase Storage.";
+    el("modelImagesStatus").textContent="L’image "+key+" a été enregistrée dans Supabase Storage.";
 
   }catch(error){
     status.textContent="Erreur : "+(error.message||String(error));
-
-    el("modelImagesStatus").textContent=
-      "Impossible d’enregistrer l’image. Vérifiez les permissions Storage du bucket client-photos.";
+    el("modelImagesStatus").textContent="Impossible d’enregistrer l’image. Vérifiez les permissions Storage du bucket client-photos.";
   }finally{
     if(button)button.disabled=false;
   }
@@ -2572,8 +2362,7 @@ db.auth.getSession()
   }
 })
 .catch(error=>{
-  el("loginStatus").textContent=
-    "Impossible de vérifier la session Supabase. Vérifiez la connexion puis actualisez la page.";
+  el("loginStatus").textContent="Impossible de vérifier la session Supabase. Vérifiez la connexion puis actualisez la page.";
 });
 </script>
 
