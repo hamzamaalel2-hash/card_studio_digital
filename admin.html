@@ -149,7 +149,6 @@ small{color:#bbb}
 [hidden]{display:none!important}
 a{color:var(--gold2)}
 
-/* ADMIN DASHBOARD */
 body{padding:0}
 .admin-shell{
   min-height:100vh;
@@ -250,7 +249,6 @@ body{padding:0}
 }
 .toolbar input,.toolbar select{margin:0;max-width:320px}
 
-/* FORM LAYOUT */
 .form-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -271,9 +269,7 @@ body{padding:0}
 .form-grid select{
   margin-top:8px;
 }
-.form-section-title{
-  grid-column:1/-1;
-}
+.form-section-title{grid-column:1/-1}
 .form-field-hint{
   display:block;
   margin:-9px 0 12px;
@@ -285,7 +281,6 @@ body.authenticated .admin-shell{
   grid-template-columns:255px minmax(0,1fr);
 }
 
-/* RESTAURANT MENU SECTIONS */
 .menu-section-card{
   background:#202020;
   border:1px solid #51452c;
@@ -334,7 +329,6 @@ body.authenticated .admin-shell{
 }
 .menu-section-actions button{margin:3px 0}
 
-/* WEBSITE MODEL IMAGES */
 .model-images-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -483,7 +477,6 @@ body.authenticated .admin-shell{
 
 <div id="app">
 
-<!-- DASHBOARD -->
 <section id="section-dashboard" class="page-section active">
   <h2>Vue d’ensemble</h2>
   <p class="page-intro">Suivez rapidement l’activité de votre espace CARTE DIGITAL.</p>
@@ -516,7 +509,6 @@ body.authenticated .admin-shell{
   </div>
 </section>
 
-<!-- GESTION DES CARTES -->
 <section id="section-cards" class="page-section">
 
 <div class="card">
@@ -589,7 +581,6 @@ body.authenticated .admin-shell{
     </div>
   </div>
 
-  <!-- BUSINESS CARD -->
   <div class="section form-grid" id="businessFields">
     <h2>📇 Informations Business Card</h2>
 
@@ -629,7 +620,6 @@ body.authenticated .admin-shell{
     </div>
   </div>
 
-  <!-- RESTAURANT CARD -->
   <div class="section form-grid" id="restaurantFields" hidden>
     <h2>🍽️ Informations Restaurant Card</h2>
     <p class="hint">Ces informations sont utilisées uniquement pour les cartes Restaurant.</p>
@@ -658,13 +648,12 @@ body.authenticated .admin-shell{
       <p class="hint">Le mot de passe Wi-Fi n’est pas affiché en texte sur la carte. Le bouton de connexion ouvre le QR Wi-Fi.</p>
     </div>
 
-    <!-- RESTAURANT MENU IMAGES -->
     <div class="section full">
       <h2>🍽️ Images du menu du restaurant</h2>
       <p class="hint">
-        Téléversez une image complète de chaque partie du menu depuis votre ordinateur.
-        Vous pouvez écrire le titre de chaque section et ajouter autant de sections que vous voulez.
-        Il n'est pas nécessaire d'ajouter les plats un par un.
+        Le menu est entièrement facultatif. Vous pouvez ne créer aucune section.
+        Vous pouvez aussi ajouter une section avec un titre seulement, sans image.
+        Les images sont facultatives.
       </p>
 
       <div id="restaurantMenuSections"></div>
@@ -680,7 +669,6 @@ body.authenticated .admin-shell{
     </div>
   </div>
 
-  <!-- CV -->
   <div class="section form-grid" id="cvFields" hidden>
     <h2>📄 Informations CV</h2>
 
@@ -776,7 +764,6 @@ body.authenticated .admin-shell{
     </div>
   </div>
 
-  <!-- COLORS -->
   <div class="color-heading">
     <h2>🎨 Personnalisation des couleurs</h2>
     <p class="color-note">Chaque client peut avoir son propre design.</p>
@@ -828,7 +815,6 @@ body.authenticated .admin-shell{
 </div>
 </section>
 
-<!-- GESTION DES PRODUITS -->
 <section id="section-products" class="page-section">
 <div class="card" id="productsManager">
   <h2>🛍️ Gestion des produits du site</h2>
@@ -914,7 +900,6 @@ body.authenticated .admin-shell{
 </div>
 </section>
 
-<!-- IMAGES DES MODELES DE SITES WEB -->
 <section id="section-model-images" class="page-section">
   <div class="card">
     <h2>🖼️ Images des modèles de sites web</h2>
@@ -1020,7 +1005,6 @@ body.authenticated .admin-shell{
   </div>
 </section>
 
-<!-- PARAMETRES -->
 <section id="section-settings" class="page-section">
   <div class="card">
     <h2>Paramètres</h2>
@@ -1103,7 +1087,6 @@ let portfolioTouched=false;
 let allClients=[];
 let allProducts=[];
 
-/* Restaurant menu data */
 let restaurantMenuSections=[];
 let restaurantMenuSectionCounter=0;
 
@@ -1123,7 +1106,6 @@ function resetColors(){
 
 /* =========================================================
    FORM FIELD LAYOUT
-   Regroupe automatiquement chaque label avec son champ.
 ========================================================= */
 
 function prepareFormGrid(container){
@@ -1194,6 +1176,7 @@ function showSection(name,button){
 
 /* =========================================================
    CARD TYPE
+   لا تتم إضافة أقسام Menu تلقائياً.
 ========================================================= */
 
 function updateCardTypeFields(){
@@ -1203,10 +1186,6 @@ function updateCardTypeFields(){
   el("cvFields").hidden=!(type==="cv"||type==="both");
   el("restaurantFields").hidden=type!=="restaurant";
 
-  if(type==="restaurant"&&!el("client_id").value&&!restaurantMenuSections.length){
-    setDefaultRestaurantMenuSections();
-  }
-
   renderRestaurantMenuSections();
 }
 
@@ -1214,13 +1193,9 @@ function updateCardTypeFields(){
    RESTAURANT MENU SECTIONS
 ========================================================= */
 
+/* لا توجد أقسام افتراضية. القائمة تبدأ فارغة. */
 function setDefaultRestaurantMenuSections(){
-  restaurantMenuSections=[
-    {localId:++restaurantMenuSectionCounter,title:"Menu Entrées",image_url:"",file:null},
-    {localId:++restaurantMenuSectionCounter,title:"Menu Plats",image_url:"",file:null},
-    {localId:++restaurantMenuSectionCounter,title:"Menu Desserts",image_url:"",file:null}
-  ];
-
+  restaurantMenuSections=[];
   renderRestaurantMenuSections();
 }
 
@@ -1244,7 +1219,7 @@ function renderRestaurantMenuSections(){
   if(!restaurantMenuSections.length){
     const empty=document.createElement("p");
     empty.className="hint";
-    empty.textContent="Aucune section ajoutée. Cliquez sur « Ajouter une section du menu ».";
+    empty.textContent="Aucune section ajoutée. Le menu est facultatif. Cliquez sur « Ajouter une section du menu » si nécessaire.";
     box.appendChild(empty);
     return;
   }
@@ -1258,25 +1233,28 @@ function renderRestaurantMenuSections(){
     card.appendChild(heading);
 
     const titleLabel=document.createElement("label");
-    titleLabel.textContent="Titre de la section";
+    titleLabel.textContent="Titre de la section (optionnel)";
     card.appendChild(titleLabel);
 
     const titleInput=document.createElement("input");
     titleInput.type="text";
     titleInput.placeholder="Ex : Menu Entrées";
     titleInput.value=section.title||"";
+
     titleInput.addEventListener("input",()=>{
       section.title=titleInput.value;
     });
+
     card.appendChild(titleInput);
 
     const imageLabel=document.createElement("label");
-    imageLabel.textContent="Image du menu depuis votre ordinateur";
+    imageLabel.textContent="Image du menu (optionnelle)";
     card.appendChild(imageLabel);
 
     const fileInput=document.createElement("input");
     fileInput.type="file";
     fileInput.accept="image/jpeg,image/png,image/webp";
+
     fileInput.addEventListener("change",()=>{
       const file=fileInput.files[0];
       if(!file)return;
@@ -1296,6 +1274,7 @@ function renderRestaurantMenuSections(){
       section.file=file;
 
       const reader=new FileReader();
+
       reader.onload=()=>{
         preview.innerHTML="";
         const img=document.createElement("img");
@@ -1303,8 +1282,10 @@ function renderRestaurantMenuSections(){
         img.alt=section.title||"Image du menu";
         preview.appendChild(img);
       };
+
       reader.readAsDataURL(file);
     });
+
     card.appendChild(fileInput);
 
     const preview=document.createElement("div");
@@ -1312,6 +1293,7 @@ function renderRestaurantMenuSections(){
 
     if(section.file){
       const reader=new FileReader();
+
       reader.onload=()=>{
         preview.innerHTML="";
         const img=document.createElement("img");
@@ -1319,21 +1301,26 @@ function renderRestaurantMenuSections(){
         img.alt=section.title||"Image du menu";
         preview.appendChild(img);
       };
+
       reader.readAsDataURL(section.file);
+
     }else if(section.image_url){
       const img=document.createElement("img");
       img.src=section.image_url;
       img.alt=section.title||"Image du menu";
+
       img.onerror=()=>{
         preview.innerHTML="";
         const span=document.createElement("span");
         span.textContent="Impossible de charger l’image.";
         preview.appendChild(span);
       };
+
       preview.appendChild(img);
+
     }else{
       const span=document.createElement("span");
-      span.textContent="Aucune image sélectionnée";
+      span.textContent="Aucune image sélectionnée — vous pouvez garder cette section sans image.";
       preview.appendChild(span);
     }
 
@@ -1346,15 +1333,18 @@ function renderRestaurantMenuSections(){
     remove.type="button";
     remove.className="danger";
     remove.textContent="Supprimer cette section";
+
     remove.onclick=()=>{
       restaurantMenuSections=restaurantMenuSections.filter(
         item=>item.localId!==section.localId
       );
+
       renderRestaurantMenuSections();
     };
 
     actions.appendChild(remove);
     card.appendChild(actions);
+
     box.appendChild(card);
   });
 }
@@ -1397,14 +1387,21 @@ async function uploadRestaurantMenuImage(file,slug){
   return db.storage.from("client-photos").getPublicUrl(path).data.publicUrl;
 }
 
+/*
+  MENU FACULTATIF :
+  - [] si aucune section.
+  - titre seul accepté.
+  - image seule acceptée.
+  - titre + image acceptés.
+  - aucune image n'est obligatoire.
+*/
 async function prepareRestaurantMenuForSave(slug){
   const saved=[];
 
   for(let i=0;i<restaurantMenuSections.length;i++){
     const section=restaurantMenuSections[i];
-    const title=(section.title||"").trim();
 
-    if(!title&&!section.image_url&&!section.file)continue;
+    const title=(section.title||"").trim();
 
     let imageUrl=section.image_url||"";
 
@@ -1413,13 +1410,14 @@ async function prepareRestaurantMenuForSave(slug){
       imageUrl=await uploadRestaurantMenuImage(section.file,slug);
     }
 
-    if(!imageUrl){
-      throw new Error("Ajoutez une image pour la section : "+(title||"Sans titre"));
+    /* Section complètement vide : on l'ignore. */
+    if(!title&&!imageUrl){
+      continue;
     }
 
     saved.push({
       title:title||"Menu",
-      image_url:imageUrl
+      image_url:imageUrl||""
     });
   }
 
@@ -1559,6 +1557,7 @@ function newCard(){
   portfolioProjects=[];
   portfolioTouched=false;
 
+  /* Menu vide pour toute nouvelle carte. */
   restaurantMenuSections=[];
 
   renderPortfolioProjects();
@@ -1813,8 +1812,11 @@ async function saveClient(){
     }
 
     /*
-      On sauvegarde les sections du menu uniquement pour une Restaurant Card.
-      Pour les Business Cards et CV, on ne modifie pas la valeur existante.
+      Menu Restaurant :
+      - sauvegarde [] si aucun menu.
+      - accepte les sections sans image.
+      - conserve les images existantes.
+      - ne modifie pas les données menu des Business/CV.
     */
     if(cardType==="restaurant"){
       record.restaurant_menu_sections=
@@ -2383,7 +2385,6 @@ async function deleteProduct(id){
 
 /* =========================================================
    WEBSITE MODEL IMAGES
-   Supabase bucket: client-photos
 ========================================================= */
 
 const WEBSITE_MODEL_KEYS=[
